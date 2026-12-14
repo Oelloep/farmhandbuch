@@ -15,7 +15,7 @@ Reines HTML, CSS und JavaScript, ohne Build-Schritt. Läuft lokal per Doppelklic
 In `data/farms.js` einen Eintrag in `farms` ergänzen.
 
 **Bauplan** (ohne `typ`):
-- `legende`: Zeichen → `{ block, dir, info, wachstum }`. `dir` ist N, S, O oder W. `wachstum: true` heißt: wächst von selbst und wird nicht mitgezählt.
+- `legende`: Zeichen → `{ block, dir, info, wachstum, umgebung }`. `dir` ist N, S, O oder W. `wachstum: true` heißt: kommt von selbst (wächst, fließt) und wird nicht mitgezählt. `umgebung: true` heißt: vorhandener Fels o. ä., wird blass gezeigt und nicht gezählt.
 - `ebenen`: von unten nach oben. Jede Ebene hat Textzeilen von Nord nach Süd, jedes Zeichen ist ein Block von West nach Ost, `.` ist Luft. Alle Zeilen müssen gleich lang sein.
 - `schritte`: `{ ebene, titel, text }`
 - `extras`: Items, die nicht im Raster stehen (Shears, Schafe …)

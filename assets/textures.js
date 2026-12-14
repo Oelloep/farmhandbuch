@@ -39,7 +39,48 @@ window.TEX = (() => {
   const dust = mk(p => { for (let i = 1; i < 15; i++) { p(i, 7, "#d42a1f", 0.2); p(i, 8, "#a3160f", 0.2); p(7, i, "#d42a1f", 0.2); p(8, i, "#a3160f", 0.2); } fill(p, "#ff4a36", 0, 6, 6, 10, 10); });
   const cobble = mk(p => { fill(p, "#7d7d79", 0.25); for (let i = 0; i < 20; i++) p(rnd() * S | 0, rnd() * S | 0, "#5a5a56"); });
   const dispFront = mk(p => { fill(p, "#7d7d79", 0.25); fill(p, "#4a4a46", 0, 4, 4, 12, 12); fill(p, "#1e1e1c", 0, 5, 5, 11, 11); fill(p, "#3a3a37", 0, 7, 7, 9, 9); });
+  const frame = (p, col) => { for (let i = 0; i < S; i++) { p(i, 0, col); p(i, 15, col); p(0, i, col); p(15, i, col); } };
+  const planks = (base, line) => mk(p => { fill(p, base, 0.12); [3, 7, 11, 15].forEach(y => { for (let x = 0; x < S; x++) p(x, y, line); }); [[5, 0], [12, 4], [2, 8], [9, 12]].forEach(([x, y]) => { for (let k = 0; k < 3; k++) p(x, y + k, line); }); });
+  const stoneT = mk(p => { fill(p, "#7f7f7c", 0.16); for (let i = 0; i < 16; i++) p(rnd() * S | 0, rnd() * S | 0, "#6a6a67"); });
+  const sand = mk(p => { fill(p, "#dccf9a", 0.1); for (let i = 0; i < 14; i++) p(rnd() * S | 0, rnd() * S | 0, "#c4b47e"); });
+  const moss = mk(p => { fill(p, "#5a7a2c", 0.25); for (let i = 0; i < 20; i++) p(rnd() * S | 0, rnd() * S | 0, "#4a6a22"); });
+  const oak = planks("#b08a52", "#8a6a3c"), spruce = planks("#6e4f30", "#553a22");
+  const compSide = mk(p => { fill(p, "#9a7340", 0.12); frame(p, "#5e4422"); for (let y = 1; y < 15; y++) { p(5, y, "#5e4422"); p(10, y, "#5e4422"); } });
+  const compTop = mk(p => { fill(p, "#9a7340", 0.12); frame(p, "#5e4422"); fill(p, "#3e2c18", 0.15, 2, 2, 14, 14); });
+  const ctTop = mk(p => { fill(p, "#a77d48", 0.12); frame(p, "#5e4422"); for (let i = 2; i < 14; i++) { p(i, 7, "#5e4422"); p(7, i, "#5e4422"); } });
+  const ctSide = mk(p => { fill(p, "#8f6a3c", 0.12); fill(p, "#a77d48", 0.1, 0, 0, 16, 3); fill(p, "#7a7a7a", 0, 3, 6, 6, 12); fill(p, "#9b6a3a", 0, 10, 5, 13, 12); });
+  const trap = mk(p => { fill(p, "#6e4f30", 0.12); frame(p, "#45301c"); for (let i = 1; i < 15; i++) p(i, 7, "#45301c"); fill(p, "#2a1d10", 0, 4, 3, 7, 6); fill(p, "#2a1d10", 0, 9, 3, 12, 6); fill(p, "#2a1d10", 0, 4, 10, 7, 13); fill(p, "#2a1d10", 0, 9, 10, 12, 13); });
+  const slab = mk(p => { fill(p, "#8c8c88", 0.18); for (let x = 0; x < S; x++) { p(x, 7, "#5e5e5a"); p(x, 15, "#5e5e5a"); } p(7, 3, "#5e5e5a"); p(3, 11, "#5e5e5a"); });
+  const kelp = mk(p => { for (let y = 0; y < S; y++) { const x = 7 + ((y >> 2) % 2 ? 1 : 0); p(x, y, "#4f8a2a", 0.15); p(x + 1, y, "#3d6e20", 0.15); if (y % 5 === 2) { p(x - 1, y, "#5d9a32"); p(x - 2, y - 1, "#5d9a32"); p(x + 2, y + 1, "#5d9a32"); p(x + 3, y + 2, "#5d9a32"); } } });
+  const farmland = mk(p => { fill(p, "#5a3c22", 0.2); for (let y = 1; y < S; y += 4) for (let x = 0; x < S; x++) p(x, y, "#3f2914"); });
+  const carrots = mk(p => { [3, 8, 12].forEach((x, k) => { for (let y = 6; y < 16; y++) p(x + (y % 3 === 0 ? 1 : 0), y, "#4f9a2a", 0.15); p(x - 1, 8 + k, "#62b236"); p(x + 1, 10, "#62b236"); p(x, 15, "#e07a1f"); }); });
+  const fence = mk(p => { fill(p, "#b08a52", 0.12, 6, 0, 10, 16); for (let y = 0; y < S; y++) p(6, y, "#8a6a3c"); });
+  const campTop = mk(p => { fill(p, "#5a4630", 0.2); fill(p, "#ff9a2a", 0.2, 4, 4, 12, 12); fill(p, "#ffd34a", 0.1, 6, 6, 10, 10); });
+  const campSide = mk(p => { fill(p, "#6b5236", 0.15, 0, 8, 16, 16); for (let x = 0; x < S; x++) p(x, 12, "#3e2c18"); fill(p, "#ff9a2a", 0.25, 3, 0, 13, 8); fill(p, "#ffd34a", 0.2, 6, 2, 10, 8); });
+  const bedTop = mk(p => { fill(p, "#b3262a", 0.12); fill(p, "#eeeeee", 0.05, 2, 1, 14, 6); frame(p, "#7e1a1d"); });
+  const bedSide = mk(p => { fill(p, "#b3262a", 0.12, 0, 0, 16, 9); fill(p, "#8a6a3c", 0.1, 0, 9, 16, 16); });
+  const lecTop = mk(p => { fill(p, "#9a7340", 0.12); fill(p, "#e8e2cf", 0.05, 2, 3, 14, 13); for (let y = 3; y < 13; y++) p(7, y, "#8a7a5a"); });
+  const lecSide = mk(p => { fill(p, "#9a7340", 0.12); frame(p, "#5e4422"); fill(p, "#5e4422", 0, 6, 2, 10, 14); });
+  const hiveFront = mk(p => { fill(p, "#d6a64a", 0.12); [3, 7, 11].forEach(y => { for (let x = 0; x < S; x++) p(x, y, "#a8792a"); }); fill(p, "#3a2a12", 0, 6, 8, 10, 11); });
+  const hiveTop = mk(p => { fill(p, "#d6a64a", 0.12); frame(p, "#a8792a"); fill(p, "#c08f3a", 0.1, 4, 4, 12, 12); });
+  const poppy = mk(p => { for (let y = 7; y < 16; y++) p(7, y, "#3d7a22"); p(6, 11, "#4f9a2a"); p(8, 12, "#4f9a2a"); fill(p, "#d1271c", 0.1, 5, 2, 10, 7); fill(p, "#2b1a14", 0, 7, 4, 8, 5); });
   const blocks = {
+    "Stone": { top: stoneT, side: stoneT },
+    "Sand": { top: sand, side: sand },
+    "Moss Block": { top: moss, side: moss },
+    "Composter": { top: compTop, side: compSide },
+    "Crafting Table": { top: ctTop, side: ctSide, icon: ctTop },
+    "Spruce Trapdoor": { top: trap, side: trap, flat: true },
+    "Stone Brick Slab": { top: slab, side: slab, half: true },
+    "Kelp": { top: kelp, side: kelp, plant: true, icon: kelp },
+    "Farmland": { top: farmland, side: dirt, h: 0.94 },
+    "Carrots": { top: carrots, side: carrots, plant: true, icon: carrots },
+    "Oak Fence": { top: fence, side: fence, post: true, icon: fence },
+    "Campfire": { top: campTop, side: campSide, half: true, icon: campSide },
+    "Red Bed": { top: bedTop, side: bedSide, h: 0.56, icon: bedTop },
+    "Lectern": { top: lecTop, side: lecSide },
+    "Beehive": { top: hiveTop, side: hiveFront, icon: hiveFront },
+    "Poppy": { top: poppy, side: poppy, plant: true, icon: poppy },
     "Grass Block": { top: grassTop, side: grassSide },
     "Glass": { top: glass, side: glass },
     "Rail": { top: rail, side: rail, flat: true },

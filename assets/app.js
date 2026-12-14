@@ -5,7 +5,7 @@ const main = document.getElementById("main");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ARROW = {N:"↑", S:"↓", O:"→", W:"←"}, ROT = {N:0, O:90, S:180, W:270}, DV = {N:[0,0,-1], S:[0,0,1], O:[1,0,0], W:[-1,0,0]};
 const DIRNAME = {N:"Nord", S:"Süd", O:"Ost", W:"West"};
-const KAT = ["Farben & Deko", "Ressourcen", "Mobs", "Essen"];
+const KAT = ["Farben & Deko", "Ressourcen", "Mobs", "Villager", "Essen"];
 
 let F = null, E = [], layer = 0, step = 0, turn = 0, full = false, filter = "", onlyNeed = false;
 
@@ -59,7 +59,7 @@ function buildLayers(){
 function counts(){
   const c = {}, k = full && F.ausbau ? F.ausbau.anzahl : 1;
   E.forEach(e => e.raster.forEach(r => [...r].forEach(ch => {
-    const l = F.legende[ch]; if (!l || l.wachstum) return;
+    const l = F.legende[ch]; if (!l || l.wachstum || l.umgebung) return;
     const b = D.blocks[l.block]; if (b && b.item) return;
     c[l.block] = (c[l.block] || 0) + 1;
   })));
@@ -99,7 +99,7 @@ function viewBau(f){
         <input type="range" id="rng" min="0" max="${E.length - 1}" value="0" aria-label="Ebene">
         <button class="btn" id="up" aria-label="Ebene hoch">▲</button>
       </div>
-      <div class="legend">${used.map(b => `<span><i style="background-image:url(${icon(b)})"></i>${esc(b)}</span>`).join("")}${Object.values(f.legende).some(l => l.wachstum) ? `<span><i style="background-image:url(${icon("Sugar Cane")});opacity:.55"></i>wächst nach</span>` : ""}</div>
+      <div class="legend">${used.map(b => `<span><i style="background-image:url(${icon(b)})"></i>${esc(b)}</span>`).join("")}${(w => w.length ? `<span>Blass: ${esc(w.join(", "))} kommt von selbst, nicht setzen</span>` : "")([...new Set(Object.values(f.legende).filter(l => l.wachstum).map(l => l.block))])}</div>
     </div>
     <div class="panel">
       <h3>Schritt für Schritt</h3>
@@ -158,7 +158,7 @@ function drawGrid(){
     let l = F.legende[ch], ghost = false;
     if (!l && layer > 0) { l = F.legende[cellAt(layer - 1, x, z)]; ghost = !!l; }
     const t = l ? tex(l.block) : null, rot = t && t.rotIcon && l.dir ? ROT[l.dir] : 0;
-    const cls = ["cell", ghost ? "ghost" : "", l && l.wachstum && !ghost ? "grow" : "", t && t.plant ? "plant" : ""].join(" ");
+    const cls = ["cell", ghost || (l && l.umgebung) ? "ghost" : "", l && l.wachstum && !ghost ? "grow" : "", t && t.plant ? "plant" : ""].join(" ");
     h += `<button class="${cls}" data-x="${x}" data-z="${z}" aria-label="${l && !ghost ? esc(l.block) : "Luft"}">${t ? `<i style="background-image:url(${icon(l.block)});transform:rotate(${rot}deg)"></i>` : ""}${l && !ghost && l.dir ? `<b>${ARROW[l.dir]}</b>` : ""}</button>`;
   }));
   g.innerHTML = h;
@@ -193,7 +193,7 @@ function drawIso(){
   cubes.sort((a, b) => a.y - b.y || (a.x + a.z) - (b.x + b.z));
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
   cubes.forEach(({x, y, z, l}) => {
-    const t = tex(l.block), dim = y === layer ? 0 : 0.15, al = (t.alpha ?? 1) * (l.wachstum ? 0.8 : 1);
+    const t = tex(l.block), dim = y === layer ? 0 : 0.15, al = l.umgebung ? 0.1 : (t.alpha ?? 1) * (l.wachstum ? 0.8 : 1);
     if (t.flat) { const h = y + 0.07; face(t.top, [[x, h, z], [x + 1, h, z], [x + 1, h, z + 1], [x, h, z + 1]], dim, al); return; }
     if (t.plant) {
       face(t.side, [[x, y + 1, z], [x + 1, y + 1, z + 1], [x + 1, y, z + 1], [x, y, z]], 0, al);
@@ -201,10 +201,11 @@ function drawIso(){
       return;
     }
     const d = l.dir ? rotV(DV[l.dir]) : null;
+    const in_ = t.post ? 0.375 : 0, X0 = x + in_, X1 = x + 1 - in_, Z0 = z + in_, Z1 = z + 1 - in_, Y1 = y + (t.h || (t.half ? 0.5 : 1));
     [
-      { n: [0, 1, 0], C: [[x, y + 1, z], [x + 1, y + 1, z], [x + 1, y + 1, z + 1], [x, y + 1, z + 1]], sh: 0 },
-      { n: [0, 0, 1], C: [[x, y + 1, z + 1], [x + 1, y + 1, z + 1], [x + 1, y, z + 1], [x, y, z + 1]], sh: 0.18 },
-      { n: [1, 0, 0], C: [[x + 1, y + 1, z + 1], [x + 1, y + 1, z], [x + 1, y, z], [x + 1, y, z + 1]], sh: 0.34 }
+      { n: [0, 1, 0], C: [[X0, Y1, Z0], [X1, Y1, Z0], [X1, Y1, Z1], [X0, Y1, Z1]], sh: 0 },
+      { n: [0, 0, 1], C: [[X0, Y1, Z1], [X1, Y1, Z1], [X1, y, Z1], [X0, y, Z1]], sh: 0.18 },
+      { n: [1, 0, 0], C: [[X1, Y1, Z1], [X1, Y1, Z0], [X1, y, Z0], [X1, y, Z1]], sh: 0.34 }
     ].forEach(fc => {
       const dot = d ? fc.n[0] * d[0] + fc.n[2] * d[2] : 0;
       const img = dot === 1 && t.front ? t.front : dot === -1 && t.back ? t.back : fc.n[1] ? t.top : t.side;
