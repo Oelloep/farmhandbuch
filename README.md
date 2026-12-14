@@ -30,7 +30,7 @@ Neuer Block: in `blocks` eintragen und in `assets/textures.js` eine Textur ergä
 
 ## Auf Vercel veröffentlichen
 1. Auf vercel.com mit GitHub anmelden.
-2. "Add New… → Project", das Repo `farm-handbuch` importieren.
+2. "Add New… → Project", das Repo `farmhandbuch` importieren.
 3. Framework Preset: "Other". Build Command leer lassen, Output Directory leer lassen (Root).
 4. Deploy. Jeder Push auf `main` aktualisiert die Seite automatisch.
-5. Wenn die Seite nicht öffentlich sein soll: im Projekt unter Settings → Deployment Protection den Schutz einschalten (je nach Vercel-Tarif unterschiedlich, dort prüfen).
+5. Achtung: Das GitHub-Repo ist öffentlich, der Code ist also für alle lesbar. Soll auch die Seite nicht öffentlich sein: im Vercel-Projekt unter Settings → Deployment Protection den Schutz einschalten (je nach Tarif unterschiedlich, dort prüfen).
