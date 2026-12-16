@@ -28,7 +28,7 @@ window.HAUS = (() => {
       if (b === "Stone Bricks" && y >= 0) ch.push([x, y, z, r < 0.12 ? "Cracked Stone Bricks" : r < 0.2 ? "Andesite" : r < 0.26 ? "Cobblestone" : b]);
       else if (b === "Bricks" && r < 0.1) ch.push([x, y, z, "Brick Stairs"]);
       else if ((b === "Spruce Stairs" || b === "Stone Brick Stairs") && top(x, y, z)) {
-        ch.push([x, y, z, r < 0.32 ? "Polished Diorite Stairs" : r < 0.5 && b === "Spruce Stairs" ? "Dark Oak Stairs" : b]);
+        ch.push([x, y, z, r < 0.55 ? "Polished Diorite Stairs" : r < 0.8 && b === "Spruce Stairs" ? "Dark Oak Stairs" : b]);
       }
     });
     ch.forEach(([x, y, z, b]) => M.set(x, y, z, b));
@@ -40,7 +40,7 @@ window.HAUS = (() => {
       if (!(x === x0 || x === x1 || z === z0 || z === z1)) continue;
       if (M.get(x, y, z) !== "Spruce Planks") continue;
       const a = (x === x0 || x === x1) ? z - z0 : x - x0, f = Math.floor(a / 4), o = a % 4, h = y - y0;
-      const balken = o === 0 || y === y0 || y === y1 || (f % 2 === 0 && o === h && h > 0 && h < 4);
+      const balken = o === 0 || y === y0 || (y === y1 && y1 - y0 >= 3) || (f % 2 === 0 && o === h && h > 0 && h < 3);
       M.set(x, y, z, balken ? "Dark Oak Log" : "Calcite");
     }
   }
@@ -542,5 +542,5 @@ window.HAUS = (() => {
     { id: "eislaufbahn", kat: "marktplatz", kind: "deko", name: "Eislaufbahn am Markt", m: eislaufbahn, kurz: "Ovale Eisfläche aus Packed Ice mit Holzbande, Laternen, Weihnachtsbaum in der Mitte und kleiner Tribüne.",
       tipp: "Packed Ice schmilzt nie, normales Ice schon bei Licht über 11. Auf Eis rutscht man beim Laufen, das ist der Spaß. Mit Booten wird daraus eine Mini-Rennbahn.", quelle: Q("Packed Ice", "Packed_Ice") }
   ];
-  return { items };
+  return { items, h: { box, ring, dach, fachwerk, verschoenern, schneeBoden, hash, nussknacker, fromRows } };
 })();

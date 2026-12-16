@@ -97,7 +97,7 @@ window.DEKO_VIEW = (() => {
     { id: "santa", name: "Weihnachtsmann & Co. KG", d: "Die Glaskuppel und alles drumherum: Achterbahn, Startbahn, Schlitten." },
     { id: "iceracing", name: "Ice-Racing-Strecke", d: "Bootsrennen auf Eis mit Boxengasse und Startampel." }
   ];
-  const LV = { kirche: 3, toyshop: 3, achterbahn: 3, rennbahn: 3, startampel: 2, wohnstube: 2, steg: 2, eislaufbahn: 2, lebkuchen: 2, startbahn: 2, baeckerei: 2, taverne: 2, schmiede: 2, fischerei: 2, speicher: 2, leuchtturm: 2 };
+  const LV = { kirche: 3, toyshop: 3, taverne: 3, achterbahn: 3, rennbahn: 3, startampel: 2, wohnstube: 2, steg: 2, eislaufbahn: 2, lebkuchen: 2, startbahn: 2, baeckerei: 2, schmiede: 2, fischerei: 2, speicher: 2, leuchtturm: 2 };
   const LVN = ["", "Einsteiger", "Fortgeschritten", "Profi"];
   const lv = i => LV[i.id] || (i.gross ? 3 : i.kind === "haus" ? 2 : 1);
   const lvBadge = n => `<span class="badge lv lv${n}" title="Niveau">${LVN[n]}</span>`;
@@ -157,7 +157,7 @@ window.DEKO_VIEW = (() => {
       <div class="ctrl"><button class="btn" id="d-dn" aria-label="Schicht runter">▼</button><input type="range" id="d-rng" min="0" value="0" aria-label="Schicht"><button class="btn" id="d-up" aria-label="Schicht hoch">▲</button></div>
       <div class="legend" id="d-legend"></div>
     </div>
-    <div class="cols"><div class="panel"><h3>Material</h3><div id="d-mat"></div></div><div class="panel">${it.schritte ? `<h3>Bauablauf</h3><ol class="steps">${it.schritte.map(t => `<li>${esc(t)}</li>`).join("")}</ol>` : ""}<h3>Tipp</h3><p id="d-tipp"></p>${it.quelle ? `<p><a class="src" href="${esc(it.quelle.url)}" target="_blank" rel="noopener">${esc(it.quelle.text)} ↗</a></p>` : ""}<p class="note">Mechanik-Hinweise nach Minecraft Wiki (Java), nicht im Spiel getestet.</p></div></div>`;
+    <div class="cols"><div class="panel"><h3>Material</h3><div id="d-mat"></div></div><div class="panel">${it.schritte ? `<h3>Bauablauf</h3><ol class="steps">${it.schritte.map(t => `<li>${esc(t)}</li>`).join("")}</ol>` : ""}<h3>Tipp</h3><p id="d-tipp"></p>${it.quelle ? `<p><a class="src" href="${esc(it.quelle.url)}" target="_blank" rel="noopener">${esc(it.quelle.text)} ↗</a></p>` : ""}${it.insp ? `<p class="note"><strong>Inspiration:</strong> ${esc(it.insp)}. Eigener Entwurf, nichts 1:1 übernommen.</p>` : ""}<p class="note">Mechanik-Hinweise nach Minecraft Wiki (Java), nicht im Spiel getestet.</p></div></div>`;
     const $ = id => document.getElementById(id);
         $("d-h").oninput = () => { treeH = +$("d-h").value; load(); };
     $("d-deko").onchange = () => { treeDeko = $("d-deko").checked; load(); };

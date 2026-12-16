@@ -11,7 +11,7 @@
     "Block of Iron": ["#d8d8d8", "plain"], "Block of Redstone": ["#a81c0c", "noise"], "Redstone Lamp": ["#c27a3a", "lamp"], "Red Terracotta": ["#8f3d2e", "noise"],
     "White Terracotta": ["#d1b2a1", "noise"], "Brick Stairs": ["#966253", "bricks"], "Cobblestone Stairs": ["#7a7a7a", "noise"], "Green Wool": ["#546d1b", "noise"],
     "Stone Button": ["#8a8a8a", "plain"], "Brown Concrete": ["#603b1f", "plain"], "Cyan Concrete": ["#157788", "plain"], "Purple Wool": ["#7a2aad", "noise"],
-    "Oak Boat": ["#a2834f", "planks"], "Detector Rail": ["#8a6a50", "plain"], "Smooth Quartz": ["#ece6df", "plain"], "Quartz Stairs": ["#ece6df", "plain"]
+    "Oak Boat": ["#a2834f", "planks"], "Mangrove Stairs": ["#7a3a33", "planks"], "Mangrove Planks": ["#763631", "planks"], "Smoker": ["#5a5450", "noise"], "Cauldron": ["#3c3c3c", "plain"], "Cyan Terracotta": ["#565b5b", "noise"], "Stripped Dark Oak Log": ["#5a4128", "log"], "Coarse Dirt": ["#77553b", "noise"], "Dark Oak Fence": ["#3f2a14", "planks"], "Dark Oak Slab": ["#432b14", "planks"], "Light Blue Terracotta": ["#716c89", "noise"], "Glowstone": ["#d9b35a", "lamp"], "Detector Rail": ["#8a6a50", "plain"], "Smooth Quartz": ["#ece6df", "plain"], "Quartz Stairs": ["#ece6df", "plain"]
   };
   const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
   Object.entries(C).forEach(([k, [h, pat]], i) => {
