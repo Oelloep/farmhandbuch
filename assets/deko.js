@@ -51,34 +51,80 @@ window.DEKO_VIEW = (() => {
       [".BBB.", ".B.B.", "....."]
     ]);
   }
+  // Außenanlagen der Weihnachtsmann-Kuppel als eigene Baupläne
+  function SANTA_ITEMS(){
+    const S = window.SANTA, W = (t, p) => ({ text: "Minecraft Wiki: " + t, url: "https://minecraft.wiki/w/" + p });
+    return [
+      { id: "achterbahn", kat: "santa", kind: "haus", name: "Achterbahn „Rentier-Express“", m: () => S.achterbahn(),
+        kurz: "Echte Minecart-Achterbahn als geschlossene Runde (62 Schienen): Station mit Startknopf, 9 Blöcke Gefälle durch einen Geschenk-Tunnel, Lift auf 13 mit Powered Rails, Kamelbuckel, Senke, zurück in die Station. Steht neben der Kuppel.",
+        schritte: [
+          "Fläche etwa 32 × 22 neben der Kuppel. Erst die Stützen setzen, dann die Strecke Schicht für Schicht von unten.",
+          "Station: Bahnsteig aus Spruce Planks auf Höhe 9, Treppe runter nach Westen. Die ersten zwei Schienen nach der Station sind Powered Rails am Hang. Daneben ein Stone-Bricks-Block mit Stone Button obendrauf.",
+          "Erstes Gefälle 9 Blöcke nach Osten, unten durch den Geschenk-Tunnel (Red und Yellow Concrete, innen 3 hoch frei).",
+          "Kurve nach Süden immer auf einem flachen Stück. Powered Rails nie in eine Kurve legen.",
+          "Lift: 12 Blöcke hoch, jede zweite Schiene eine Powered Rail. Unter allen Lift-Schienen ein Block of Redstone, der hält die Powered Rails dauerhaft an.",
+          "Oben Kurve nach Westen, dann Kamelbuckel (3 runter, 2 hoch, 2 runter), Kurve nach Norden, Senke, kurzer Anstieg mit Powered Rails, zurück zur Station.",
+          "Über jeder Schiene 2 Blöcke frei lassen, sonst stößt der Kopf an. Parallele Schienen mit mindestens 1 Block Abstand, sonst verbinden sie sich falsch.",
+          "Deko: Tanne in der Mitte, Soul Lanterns, Dach über der Station."
+        ],
+        tipp: "Fahren: Minecart auf die Station-Schiene stellen, einsteigen, Knopf drücken. Am Ende bremst die ausgeschaltete Powered Rail den Wagen und hält ihn am Hang fest. Nicht auf der Strecke aussteigen (Sneak), oben gibt es kein Geländer. Loopings gehen in Minecraft nicht, Wagen fahren nie über Kopf.",
+        quelle: W("Tutorial Building a rollercoaster", "Tutorial:Building_a_rollercoaster"),
+        fakten: [["Tempo", "Minecarts fahren höchstens 8 Blöcke/s pro Richtung (Minecraft Wiki, Java)."], ["Bergauf", "Bergauf etwa jede 2. Schiene powered (Tutorial: Minecarts). Bergab braucht es keine."], ["Station", "Eine ausgeschaltete Powered Rail hält den Wagen auch am Hang fest. Knopf an = Wagen rollt los."], ["Fallschaden", "Kein Fallschaden, solange der Wagen auf Schienen landet."], ["Grenzen", "Keine Loopings, keine Schrauben. Powered Rails können keine Kurve."]] },
+      { id: "startbahn", kat: "santa", kind: "haus", name: "Startbahn mit Schlitten und Rentieren", m: () => S.startbahn(),
+        kurz: "7 breit, 41 lang, Richtung Süden. Vorne der Schlitten, davor drei Rentiere in einer Reihe, Soul Lanterns am Rand.",
+        tipp: "Soul Lanterns schmelzen keinen Schnee. Die Bahn sieht mit Light Gray Concrete wie eine echte Piste aus.", quelle: W("Soul Lantern", "Lantern") },
+      { id: "geschenkwuerfel", kat: "santa", kind: "haus", name: "Geschenkwürfel-Haus", m: () => S.geschenkwuerfel(),
+        kurz: "7 × 7 × 7, rot-orange kariert mit gelber Schleife und Schneehaube, Tür nach Süden. Innen Platz als Geschenke-Lager.",
+        tipp: "Innen Chests und Barrels in Reihen, dann ist es ein echtes Lager.", quelle: null }
+    ];
+  }
   const ITEMS = [
-    { id: "schneemann", name: "Schneemann", kurz: "Deko-Schneemann, 9 hoch, mit Zylinder und Schal. Snow Blocks schmelzen nicht.", m: schneemann, tipp: "Echter Snow Golem: 2 Snow Blocks übereinander, Carved Pumpkin zuletzt obendrauf. Er hinterlässt eine Schneespur, nimmt aber im Regen Schaden." },
-    { id: "rentier", name: "Rentier (Rudolph)", kurz: "Rentier mit roter Nase und Geweih aus Spruce Fence. Mehrere vor den Schlitten stellen.", m: rentier, tipp: "Spruce Fence verbinden sich mit Nachbarn. Wenn das Geweih seltsam aussieht, einzelne Zaunstücke versetzen." },
-    { id: "schlitten", name: "Schlitten", kurz: "Roter Schlitten mit goldenen Kufen, weißem Fellsitz und Geschenkesack.", m: schlitten, tipp: "Blocks of Gold lassen sich durch Yellow Concrete ersetzen, wenn Gold knapp ist." },
-    { id: "lebkuchen", name: "Lebkuchenhaus", kurz: "7 × 7 Haus aus Terracotta mit Zuckerguss-Dach (White Concrete Stairs, neu in 26.3) und Zuckerstangen an den Ecken.", m: lebkuchenhaus, tipp: "Stairs am Dach zeigen mit der hohen Seite zur Mitte. Bonbons sind Wool-Blöcke an der Front." },
-    { id: "kamin", name: "Kamin", kurz: "Kamin aus Bricks mit Campfire, Sims aus Spruce Slabs und Candles.", m: kamin, tipp: "Campfire-Feuer breitet sich nicht aus, wer drauf steht nimmt aber Schaden. Rauch steigt etwa 10 Blöcke, mit Hay Bale darunter etwa 24. Der Schornstein muss offen sein, damit der Rauch nach oben kann." },
-    { id: "tanne", name: "Tannenbaum", kurz: "Höhe frei wählbar, mit oder ohne Girlanden und Kugeln.", m: null, tipp: "Selbst gesetzte Spruce Leaves verrotten nie, auch ohne Stamm." }
-  ].map(i => ({ kind: "deko", ...i })).concat(window.HAUS ? window.HAUS.items : []);
+    { id: "schneemann", kat: "exterior", name: "Schneemann", kurz: "Deko-Schneemann, 9 hoch, mit Zylinder und Schal. Snow Blocks schmelzen nicht.", m: schneemann, tipp: "Echter Snow Golem: 2 Snow Blocks übereinander, Carved Pumpkin zuletzt obendrauf. Er hinterlässt eine Schneespur, nimmt aber im Regen Schaden." },
+    { id: "rentier", kat: "santa", name: "Rentier (Rudolph)", kurz: "Rentier mit roter Nase und Geweih aus Spruce Fence. Mehrere vor den Schlitten stellen.", m: rentier, tipp: "Spruce Fence verbinden sich mit Nachbarn. Wenn das Geweih seltsam aussieht, einzelne Zaunstücke versetzen." },
+    { id: "schlitten", kat: "santa", name: "Schlitten", kurz: "Roter Schlitten mit goldenen Kufen, weißem Fellsitz und Geschenkesack.", m: schlitten, tipp: "Blocks of Gold lassen sich durch Yellow Concrete ersetzen, wenn Gold knapp ist." },
+    { id: "lebkuchen", kat: "baeckerei", name: "Lebkuchenhaus", kurz: "7 × 7 Haus aus Terracotta mit Zuckerguss-Dach (White Concrete Stairs, neu in 26.3) und Zuckerstangen an den Ecken.", m: lebkuchenhaus, tipp: "Stairs am Dach zeigen mit der hohen Seite zur Mitte. Bonbons sind Wool-Blöcke an der Front." },
+    { id: "kamin", kat: "interior", name: "Kamin", kurz: "Kamin aus Bricks mit Campfire, Sims aus Spruce Slabs und Candles.", m: kamin, tipp: "Campfire-Feuer breitet sich nicht aus, wer drauf steht nimmt aber Schaden. Rauch steigt etwa 10 Blöcke, mit Hay Bale darunter etwa 24. Der Schornstein muss offen sein, damit der Rauch nach oben kann." },
+    { id: "tanne", kat: "marktplatz", name: "Tannenbaum", kurz: "Höhe frei wählbar, mit oder ohne Girlanden und Kugeln.", m: null, tipp: "Selbst gesetzte Spruce Leaves verrotten nie, auch ohne Stamm." }
+  ].map(i => ({ kind: "deko", ...i })).concat(window.HAUS ? window.HAUS.items : [], SANTA_ITEMS(), window.RENNBAHN ? window.RENNBAHN.items : []);
 
+  const CATS = [
+    { id: "exterior", name: "Exterior", d: "Gebäude und Deko draußen: Spielzeugfabrik, Schmiede, Schneemann, Laternen." },
+    { id: "interior", name: "Interior", d: "Innenausbau: Wohnstube, Kamin, Festtafel, Adventskranz." },
+    { id: "kirche", name: "Kirche", d: "Kirche auf dem Hügel und die Krippe daneben." },
+    { id: "baeckerei", name: "Bäckerei", d: "Bäckerei mit Fachwerk und das Lebkuchenhaus." },
+    { id: "marktplatz", name: "Marktplatz", d: "Taverne, Marktstände, Eislaufbahn und der große Baum." },
+    { id: "hafen", name: "Hafenbereich", d: "Fischerei, Speicher, Leuchtturm und Steg." },
+    { id: "santa", name: "Weihnachtsmann & Co. KG", d: "Die Glaskuppel und alles drumherum: Achterbahn, Startbahn, Schlitten." },
+    { id: "iceracing", name: "Ice-Racing-Strecke", d: "Bootsrennen auf Eis mit Boxengasse und Startampel." }
+  ];
+  const card = i => { const { esc } = window.HB; return `<a class="card" href="#deko-${esc(i.id)}"><canvas class="th" data-th="deko:${esc(i.id)}" aria-hidden="true"></canvas><h3>${esc(i.name)}</h3><p>${esc(i.kurz)}</p><span class="row"><span class="badge">${i.kind === "haus" ? "Gebäude" : "Deko"}</span>${i.gross ? '<span class="badge lvl">Großprojekt</span>' : ""}<span class="badge no">ungeprüft</span></span></a>`; };
+  // Alle Kategorien mit Schnellnavigation, optional mit Karte der Kuppel bei Weihnachtsmann & Co. KG
+  function cats(extra = {}){
+    const { esc } = window.HB;
+    return `<nav class="catnav" aria-label="Kategorien">${CATS.map(c => `<a href="#" data-jump="kat-${c.id}">${esc(c.name)}</a>`).join("")}</nav>` +
+      CATS.map(c => `<section class="kat" id="kat-${c.id}"><h2 class="sec">${esc(c.name)}</h2><p class="katd">${esc(c.d)}</p><div class="cards">${extra[c.id] || ""}${ITEMS.filter(i => i.kat === c.id).map(card).join("")}</div></section>`).join("");
+  }
+  function jumpers(){ document.querySelectorAll("[data-jump]").forEach(a => a.onclick = e => { e.preventDefault(); const t = document.getElementById(a.dataset.jump); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); }); }
   let cur = null, L = null, layer = 0, turn = 0, sel = "schneemann", treeH = 14, treeDeko = true;
   // Übersicht: jede Deko und jedes Gebäude als eigene Karte
   function list(){
-    const { esc, main } = window.HB;
-    const card = i => `<a class="card" href="#deko-${esc(i.id)}"><canvas class="th" data-th="deko:${esc(i.id)}" aria-hidden="true"></canvas><h3>${esc(i.name)}</h3><p>${esc(i.kurz)}</p><span class="row"><span class="badge">Bauplan</span><span class="badge no">ungeprüft</span></span></a>`;
+    const { main } = window.HB;
     main.innerHTML = `<a class="back" href="#weihnachtsdorf">← Weihnachtsdorf</a>
-    <div class="head"><div><h2>Gebäude und Deko</h2><p>Jedes Stück einzeln, mit Schichtplan, 3D-Ansicht und Materialliste. Eigene Entwürfe im Dorfstil, nicht im Spiel getestet.</p></div></div>
-    <h2 class="sec">Dorfgebäude</h2><div class="cards">${ITEMS.filter(i => i.kind === "haus").map(card).join("")}</div>
-    <h2 class="sec">Weihnachts-Deko</h2><div class="cards">${ITEMS.filter(i => i.kind !== "haus").map(card).join("")}</div>`;
+    <div class="head"><div><h2>Bauanleitungen Weihnachtsdorf</h2><p>Jedes Stück einzeln, mit Schichtplan, 3D-Ansicht und Materialliste. Eigene Entwürfe im Dorfstil, nicht im Spiel getestet.</p></div></div>${cats()}`;
+    jumpers();
   }
   function view(id){
     const { esc, main } = window.HB;
     const it = ITEMS.find(i => i.id === id); if (!it) return list();
     sel = it.id; layer = 0; turn = 0;
     document.title = it.name + " · Server-Wiki";
-    main.innerHTML = `<a class="back" href="#xmas-deko">← Gebäude und Deko</a>
+    const kat = CATS.find(c => c.id === it.kat);
+    main.innerHTML = `<a class="back" href="#xmas-deko">← Bauanleitungen${kat ? " · " + esc(kat.name) : ""}</a>
     <div class="head"><div><h2>${esc(it.name)}</h2><p>${esc(it.kurz)}</p></div>
-      <div class="badges"><span class="badge">${it.kind === "haus" ? "Dorfgebäude" : "Deko"}</span><span class="badge no">ungeprüft</span><span class="badge">Java 26.3</span></div></div>
+      <div class="badges">${kat ? `<span class="badge">${esc(kat.name)}</span>` : ""}<span class="badge">${it.kind === "haus" ? "Gebäude" : "Deko"}</span><span class="badge no">ungeprüft</span><span class="badge">Java 26.3</span></div></div>
     ${it.gag ? `<div class="gag"><strong>Geheimraum Ü18 (Augenzwinkern)</strong><p>${esc(it.gag)}</p></div>` : ""}
+    ${it.fakten ? `<div class="facts">${it.fakten.map(([k, v]) => `<div class="fact"><strong>${esc(k)}</strong><span>${esc(v)}</span></div>`).join("")}</div>` : ""}
+    ${it.extra ? it.extra() : ""}
     <div class="panel" id="d-tree" hidden><div class="flds">
       <label class="fld"><span>Höhe</span><input type="range" id="d-h" min="8" max="30" value="${treeH}"><small id="d-hv"></small></label>
       <label class="chk"><input type="checkbox" id="d-deko" ${treeDeko ? "checked" : ""}> Girlanden und Kugeln</label></div></div>
@@ -117,7 +163,7 @@ window.DEKO_VIEW = (() => {
     $("d-rng").max = L.L.length - 1;
     const cnt = cur.count(), { esc, icon } = window.HB;
     $("d-mat").innerHTML = `<table><tbody>${Object.entries(cnt).sort((a, b) => b[1] - a[1]).map(([b, n]) => `<tr><td><i class="mi" style="background-image:url(${icon(b)})"></i>${esc(b)}</td><td class="n">${n}</td></tr>`).join("")}</tbody></table>`;
-    setL(L.L.length - 1);
+    setL(it.start != null ? it.start : L.L.length - 1);
   }
   function setL(l){
     layer = Math.max(0, Math.min(l, L.L.length - 1));
@@ -144,5 +190,5 @@ window.DEKO_VIEW = (() => {
     names.forEach((b, i) => { const k = String.fromCharCode(48 + i); ch[b] = k; leg[k] = { block: b }; });
     window.HB.drawIso(cv, { E: L.L.map(l => ({ raster: l.map(r => r.map(b => b ? ch[b] : ".").join("")) })), leg, layer, turn });
   }
-  return { view, list, ITEMS };
+  return { view, list, ITEMS, CATS, cats, jumpers };
 })();

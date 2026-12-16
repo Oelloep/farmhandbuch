@@ -282,6 +282,48 @@
     M.set(end, 1, 2, "Glass"); M.set(end, 0, 2, Y);                                // Glas stoppt den Wagen
     return M;
   }
+  /* Achterbahn (Minecart), geschlossene Runde mit Station. Strecke als Befehlsfolge:
+     F flach, U hoch, D runter, R/L Kurve (immer auf flachem Stück), P = Lift mit Powered Rails, B = Station (Powered Rail, per Knopf).
+     Regeln nach Minecraft Wiki (Java): Powered Rails können nicht in Kurven liegen, bergauf etwa jede 2. Schiene powered,
+     eine inaktive Powered Rail hält den Wagen auch am Hang fest, ein Knopf daneben startet ihn. */
+  const COASTER = "BD2 D7 F3 R F2 PU12 F R F2 D3 F U2 D2 F6 R F2 D3 F2 PU3 F5 R F3";
+  function coasterPath(prog = COASTER){
+    let x = 0, y = 10, z = 0, d = 0; const DIR = [[1, 0], [0, 1], [-1, 0], [0, -1]];
+    const P = [{ x, y, z, t: "Rail" }];
+    for (const tok of prog.trim().split(/\s+/)) {
+      let [, c, n] = tok.match(/^([A-Z]+?)(\d*)$/); n = +(n || 1);
+      if (c === "R") { d = (d + 1) % 4; continue; } if (c === "L") { d = (d + 3) % 4; continue; }
+      let pw = null; if (c[0] === "P" || c[0] === "B") { pw = c[0]; c = c.slice(1); }
+      for (let i = 0; i < n; i++) { x += DIR[d][0]; z += DIR[d][1]; y += c === "U" ? 1 : c === "D" ? -1 : 0;
+        P.push({ x, y, z, t: pw === "B" ? "Powered Rail" : pw === "P" && i % 2 === 0 ? "Powered Rail" : "Rail", lift: pw === "P", station: pw === "B" }); }
+    }
+    return P;
+  }
+  function achterbahn(){
+    const M = new Model(), P = coasterPath(), track = new Set(P.map(p => p.x + "," + p.z));
+    const frei = (x, y, z) => !P.some(p => p.x === x && p.z === z && y >= p.y - 1 && y <= p.y + 2);
+    P.forEach((p, i) => {
+      M.set(p.x, p.y, p.z, p.t);
+      M.set(p.x, p.y - 1, p.z, p.lift ? "Block of Redstone" : p.station || i === 0 ? "Stone Bricks" : i % 2 ? "Red Concrete" : "White Concrete");
+    });
+    // Stützen alle 3 Schienen aus Spruce Fence bis zum Boden, Fuß aus Stone Bricks
+    P.forEach((p, i) => { if (i % 3 || p.y < 3) return; for (let y = p.y - 2; y >= 1; y--) { if (!frei(p.x, y, p.z) || M.get(p.x, y, p.z)) break; M.set(p.x, y, p.z, "Spruce Fence"); } if (!M.get(p.x, 0, p.z)) M.set(p.x, 0, p.z, "Stone Bricks"); });
+    // Station nördlich der Strecke: Bahnsteig auf Höhe 9, Dach, Knopf neben der Start-Schiene
+    for (let z = -3; z <= -1; z++) for (let x = -4; x <= 1; x++) M.set(x, 9, z, "Spruce Planks");
+    M.set(1, 9, -1, "Stone Bricks"); M.set(1, 10, -1, "Stone Button");
+    for (const [x, z] of [[-4, -3], [1, -3], [-4, 0], [1, -1]]) for (let y = 0; y <= 13; y++) if (y !== 9 && !M.get(x, y, z) && frei(x, y, z)) M.set(x, y, z, y < 9 ? "Spruce Log" : "Spruce Fence");
+    for (let z = -4; z <= 1; z++) for (let x = -5; x <= 2; x++) M.set(x, 14, z, (x + z) % 2 ? "Red Wool" : "White Wool");
+    for (let x = -3; x <= 0; x++) M.set(x, 10, -3, "Spruce Fence"); M.set(-2, 13, -3, "Lantern"); M.set(0, 13, -1, "Lantern");
+    for (let k = 0; k <= 9; k++) M.set(-5 - k, 9 - k, -2, "Spruce Stairs");                    // Treppe runter nach Westen
+    for (let k = 0; k <= 8; k++) for (let y = 0; y < 9 - k; y++) if (k % 3 === 0) M.set(-5 - k, y, -2, "Spruce Fence");
+    // Geschenk-Tunnel im Tal nach dem ersten Gefälle
+    for (let x = 9; x <= 11; x++) { for (let y = 1; y <= 4; y++) { M.set(x, y, -1, y === 3 || x === 10 ? "Yellow Concrete" : "Red Concrete"); M.set(x, y, 1, y === 3 || x === 10 ? "Yellow Concrete" : "Red Concrete"); } M.set(x, 4, 0, x === 10 ? "Yellow Concrete" : "Red Concrete"); }
+    M.set(10, 5, 0, "Yellow Wool"); M.set(10, 5, -1, "Yellow Wool"); M.set(10, 5, 1, "Yellow Wool");
+    // Großer Baum in der Mitte der Runde und Laternen
+    M.put(tanne(14, true), 3, 0, 4);
+    [[5, 0, 3], [16, 0, 12], [4, 0, 14]].forEach(([x, y, z]) => { if (frei(x, 1, z) && frei(x, 3, z)) { M.set(x, 1, z, "Spruce Fence"); M.set(x, 2, z, "Spruce Fence"); M.set(x, 3, z, "Soul Lantern"); } });
+    return M;
+  }
   function geschenkwuerfel(){
     const M = new Model(), N = 7;
     for (let y = 1; y <= N; y++) for (let z = 0; z < N; z++) for (let x = 0; x < N; x++) {
@@ -377,7 +419,7 @@
     ALL.put(sch, 0, 0, 0);
     const aussen = [
       { id: "a-landebahn", name: "Startbahn mit Schlitten und Rentieren", M: startbahn(), dx: c - 3, dy: 0, dz: d + 8, info: "7 breit, 41 lang, Richtung Süden. Vorne der Schlitten, davor drei Rentiere in einer Reihe. Soul Lanterns am Rand (schmelzen keinen Schnee)." },
-      { id: "a-rutsche", name: "Achterbahn-Rutsche (Minecart)", M: rutsche(), dx: -14, dy: 0, dz: c - 2, info: "Echte Fahrt: 9 hoher Turm mit Leiter, oben Minecart auf die Powered Rail, einsteigen, Hebel umlegen. Die Bahn fällt 8 Blöcke nach Westen in einer gelben Glasröhre und rollt aus, Glas am Ende stoppt den Wagen." },
+      { id: "a-achterbahn", name: "Achterbahn „Rentier-Express“ (Minecart)", M: achterbahn(), dx: -30, dy: 0, dz: c - 8, info: "Geschlossene Runde, 62 Schienen: Station auf Höhe 10, Knopf drücken, 9 Blöcke Gefälle durch den Geschenk-Tunnel, Lift auf 13 mit Powered Rails, Kamelbuckel, Senke und zurück in die Station. Der Wagen bleibt dort von selbst stehen." },
       { id: "a-geschenk", name: "Geschenkwürfel-Haus", M: geschenkwuerfel(), dx: c + 6, dy: 0, dz: d + 2, info: "7 × 7 × 7, rot-orange kariert mit gelber Schleife und Schneehaube, Tür nach Süden. Innen Platz als Geschenke-Lager." }
     ];
     const SITE = new Model().put(ALL, 0, 0, 0);
@@ -385,7 +427,7 @@
     return { d, c, o, teile, ALL, aussen, SITE };
   }
 
-  const api = { build, Model, tanne, geschenk, rentier, schlitten, schuessel, SIZES: Object.keys(SIZES).map(Number) };
+  const api = { build, Model, tanne, geschenk, rentier, schlitten, schuessel, achterbahn, startbahn, geschenkwuerfel, coasterPath, COASTER, SIZES: Object.keys(SIZES).map(Number) };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.SANTA = api;
 })(typeof window !== "undefined" ? window : globalThis);

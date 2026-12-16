@@ -284,3 +284,14 @@ ol.steps{margin:0 0 14px;padding-left:20px}ol.steps li{margin-bottom:6px}
 .pcard{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:start}
 .pcard p{margin:4px 0;color:var(--mute);font-size:14px}
 @media(max-width:420px){.pcard{grid-template-columns:1fr}}
+/* Kategorien im Weihnachtsdorf */
+.catnav{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px;position:sticky;top:0;z-index:5;padding:8px 0;background:var(--bg)}
+.catnav a{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px;text-decoration:none;color:inherit}
+.catnav a:hover{border-color:var(--acc,#b71c1c)}
+.kat{scroll-margin-top:64px}
+.katd{margin:-6px 0 12px;color:var(--mute)}
+.badge.lvl{background:var(--warn);color:var(--warnink);border-color:transparent}
+.rennsvg{width:100%;height:auto;display:block}
+.rennsvg .rlbl text{font:600 15px system-ui,sans-serif;fill:#1d2b3a}
+.fact strong{display:block}
+@media (prefers-reduced-motion: reduce){.rennsvg animateMotion{display:none}}

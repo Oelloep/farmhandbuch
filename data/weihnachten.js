@@ -22,7 +22,7 @@ window.XMAS_DATA = {
   bereiche: [
     
     
-    { name: "Weitere Dorfhäuser", kurz: "Diagonalhaus, Hafen mit Stegen, festgefrorenes Segelschiff.", status: "kommt" },
+    { name: "Weitere Dorfhäuser", kurz: "Diagonalhaus und festgefrorenes Segelschiff für den Hafen.", status: "kommt" },
     
     
     
