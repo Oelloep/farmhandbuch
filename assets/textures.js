@@ -70,6 +70,10 @@ window.TEX = (() => {
   const snowB = mk(p => { fill(p, "#f3f7f8", 0.04); for (let i = 0; i < 14; i++) p(rnd() * S | 0, rnd() * S | 0, "#dfe8ec"); });
   const pIce = mk(p => { fill(p, "#8db4f0", 0.08); for (let i = 0; i < 10; i++) { const x = rnd() * S | 0, y = rnd() * S | 0; p(x, y, "#b9d2f7"); p(x + 1, y, "#b9d2f7"); } });
   const qtz = mk(p => { fill(p, "#ece6dc", 0.04); for (let i = 0; i < 8; i++) p(rnd() * S | 0, rnd() * S | 0, "#d9d1c4"); });
+  const ice = mk(p => { fill(p, "#9cc3f5", 0.06); for (let i = 0; i < 5; i++) { const x = rnd() * 12 | 0, y = rnd() * 12 | 0; for (let k = 0; k < 4; k++) p(x + k, y + k, "#d4e6fb"); } });
+  const lava = mk(p => { fill(p, "#d9661a", 0.12); for (let i = 0; i < 14; i++) p(rnd() * S | 0, rnd() * S | 0, "#f5b13a"); });
+  const furSide = mk(p => { fill(p, "#7d7d79", 0.2); frame(p, "#5a5a56"); });
+  const furFront = mk(p => { fill(p, "#7d7d79", 0.2); frame(p, "#5a5a56"); fill(p, "#2a2a2a", 0, 4, 9, 12, 14); fill(p, "#e0782a", 0.2, 5, 11, 11, 13); fill(p, "#5a5a56", 0, 3, 3, 13, 5); });
   const solid = (col, j = 0.08, extra) => mk(p => { fill(p, col, j); if (extra) extra(p); });
   const specks = (col) => p => { for (let i = 0; i < 12; i++) p(rnd() * S | 0, rnd() * S | 0, col); };
   const purpur = solid("#a77ca7", 0.06, p => { for (let i = 0; i < S; i++) { p(i, 0, "#8a5f8a"); p(0, i, "#8a5f8a"); p(i, 8, "#8a5f8a"); p(8, i, "#8a5f8a"); } });
@@ -178,6 +182,11 @@ window.TEX = (() => {
     "Redstone Dust": { top: dust, side: dust, flat: true },
     "Dispenser": { top: cobble, side: cobble, front: dispFront, back: cobble, icon: dispFront },
     "Stone Bricks": { top: stone, side: stone },
+    "Ice": { top: ice, side: ice, alpha: 0.85 },
+    "Lava": { top: lava, side: lava },
+    "Cobblestone": { top: cobble, side: cobble },
+    "Furnace": { top: furSide, side: furSide, front: furFront, back: furSide, icon: furFront },
+    "Spruce Slab": { top: spruce, side: spruce, half: true },
     "Dirt": { top: dirt, side: dirt },
     "Mud": { top: mud, side: mud },
     "Water": { top: water, side: water, alpha: 0.65 },
