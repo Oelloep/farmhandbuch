@@ -35,6 +35,8 @@ window.XMAS_VIEW = (() => {
     main.innerHTML = `
     <div class="xhero"><div class="snow" aria-hidden="true"></div>
       <h2>Weihnachtsdorf</h2><p>${esc(X.intro)}</p></div>
+    <h2 class="sec">Großprojekt</h2>
+    <div class="cards">${(X.projekte || []).map(w => `<a href="#${esc(w.id)}" class="card big"><span class="ic"><i style="background-image:url(${icon(w.icon)})"></i><i style="background-image:url(${icon("White Stained Glass")})"></i><i style="background-image:url(${icon("Snow Block")})"></i></span><h3>${esc(w.name)}</h3><p>${esc(w.kurz)}</p><span class="row"><span class="badge no">${esc(w.status)}</span></span></a>`).join("")}</div>
     <h2 class="sec">Werkzeuge</h2>
     <div class="cards">${X.werkzeuge.map(w => `<${w.id ? `a href="#${esc(w.id)}"` : "div"} class="card${w.id ? "" : " off"}">
       <span class="ic"><i style="background-image:url(${icon(w.icon)})"></i></span>

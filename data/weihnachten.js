@@ -9,7 +9,10 @@ window.XMAS_DATA = {
     { k: "Stil", v: "Kompakt und verwinkelt, 2 bis 3 Geschosse, sehr hohe Dächer, Wände 2 Blöcke dick" },
     { k: "Palette", v: "Spruce und Stone Bricks, Akzente nach Haus" },
     { k: "Geplant", v: "Hafen mit Stegen, Kirche erhöht, Taverne mit Durchgang, Bäckerei, Toy Shop, Schmiede, Fischerei, festgefrorenes Segelschiff" },
-    { k: "Großprojekt", v: "Weihnachtsmann-Kuppel, angelehnt an „Weihnachtsmann & Co. KG“ (Planung läuft)" }
+    { k: "Großprojekt", v: "Weihnachtsmann-Kuppel, angelehnt an „Weihnachtsmann & Co. KG“" }
+  ],
+  projekte: [
+    { id: "xmas-santa", name: "Weihnachtsmann-Kuppel", kurz: "Großprojekt nach „Weihnachtsmann & Co. KG“: Glaskuppel mit Rahmenmuster und Schneehaube, drinnen Spielzeugmaschine, Computer, Werkbank, Packstation, Tannen und Sternwaage.", status: "Schichtplan fertig, ungetestet", icon: "Light Blue Terracotta" }
   ],
   werkzeuge: [
     { id: "xmas-kuppel", name: "Kuppel-Generator", kurz: "Kuppel, Kugel, Schneekugel, Kreis oder Turm: Durchmesser eingeben, Schichtplan und Materialliste bekommen.", status: "fertig", icon: "Light Blue Stained Glass" },
@@ -17,7 +20,7 @@ window.XMAS_DATA = {
     { id: "", name: "Materialrechner", kurz: "Stacks, Shulker Boxes und Rohstoffe für ganze Projekte.", status: "kommt", icon: "Chest" }
   ],
   bereiche: [
-    { name: "Weihnachtsmann-Kuppel", kurz: "Großprojekt: Glaskuppel mit Werkstatt, Rentierstall, Startbahn und Wunschzettel-Turm.", status: "in Planung" },
+    
     { name: "Dorfhäuser", kurz: "Diagonalhaus, Bäckerei, Toy Shop, Taverne: Schicht für Schicht.", status: "kommt" },
     { name: "Tannenbäume", kurz: "Drei Größen, von 9 bis 30 Blöcke hoch, mit Lichtern.", status: "kommt" },
     { name: "Deko", kurz: "Schlitten, Rentiere, Schneemänner, Geschenke, Lebkuchenhaus, Kamine, Lichterketten.", status: "kommt" },

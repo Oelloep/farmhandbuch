@@ -144,3 +144,8 @@ nav button{text-decoration:none}
 [hidden]{display:none!important}
 .gviews{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
 @media(max-width:760px){.gviews{grid-template-columns:minmax(0,1fr)}}
+.elev{display:block;max-width:100%;image-rendering:pixelated;border-radius:6px}
+.mi{display:inline-block;width:18px;height:18px;vertical-align:-4px;margin-right:6px;background-size:100% 100%;image-rendering:pixelated;border-radius:2px}
+.linkbtn{font:inherit;font-weight:700;color:var(--grass);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;min-height:24px}
+.chip[aria-current=true]{border-color:var(--grass);box-shadow:inset 0 0 0 2px var(--grass)}
+.card.big{border-color:var(--grass);background:light-dark(#eef3ea,#22301b)}

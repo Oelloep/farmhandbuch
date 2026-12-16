@@ -1,0 +1,259 @@
+/* Weihnachtsmann-Kuppel: rechnet das ganze Bauprojekt als Blockmodell.
+   Nachempfunden der Serie "Weihnachtsmann & Co. KG" nach Screenshots, keine Originalmaße bekannt.
+   Koordinaten: x nach Osten, z nach Süden, y nach oben. y = 0 ist der Boden (Orange Concrete).
+   Jedes Teil wird erst für sich gebaut (Vorderseite = Süden) und dann in die Kuppel gesetzt. */
+(function (root) {
+  class Model {
+    constructor(){ this.m = new Map(); }
+    key(x, y, z){ return x + "," + y + "," + z; }
+    set(x, y, z, b){ if (b) this.m.set(this.key(x, y, z), b); else this.m.delete(this.key(x, y, z)); }
+    get(x, y, z){ return this.m.get(this.key(x, y, z)); }
+    each(fn){ for (const [k, b] of this.m) { const [x, y, z] = k.split(",").map(Number); fn(x, y, z, b); } }
+    bounds(){
+      let a = [1e9, 1e9, 1e9], c = [-1e9, -1e9, -1e9];
+      this.each((x, y, z) => { a = [Math.min(a[0], x), Math.min(a[1], y), Math.min(a[2], z)]; c = [Math.max(c[0], x), Math.max(c[1], y), Math.max(c[2], z)]; });
+      return { x0: a[0], y0: a[1], z0: a[2], x1: c[0], y1: c[1], z1: c[2] };
+    }
+    // Teil einsetzen: um k×90° im Uhrzeigersinn drehen (von oben), dann verschieben
+    put(part, dx, dy, dz, k = 0){
+      part.each((x, y, z, b) => { let X = x, Z = z; for (let i = 0; i < k; i++) [X, Z] = [-Z, X]; this.set(X + dx, y + dy, Z + dz, b); });
+      return this;
+    }
+    count(){ const c = {}; this.each((x, y, z, b) => c[b] = (c[b] || 0) + 1); return c; }
+    // Ebenen als Raster [y][z][x] (Blockname oder null), dazu Ursprung
+    layers(){
+      const B = this.bounds(), W = B.x1 - B.x0 + 1, D = B.z1 - B.z0 + 1, L = [];
+      for (let y = B.y0; y <= B.y1; y++) L.push(Array.from({ length: D }, () => Array(W).fill(null)));
+      this.each((x, y, z, b) => L[y - B.y0][z - B.z0][x - B.x0] = b);
+      return { L, B, W, D };
+    }
+  }
+
+  // ---------- Hilfen ----------
+  const norm = v => { const l = Math.hypot(...v); return v.map(a => a / l); };
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  // Einheitsvektor aus Azimut (0 = Osten, π/2 = Süden) und Höhenwinkel
+  const sph = (az, el) => [Math.cos(el) * Math.cos(az), Math.sin(el), Math.cos(el) * Math.sin(az)];
+  // Winkelabstand eines Punkts (Einheitsvektor) zum Großkreisbogen A–B
+  function arcDist(p, A, B){
+    const n = norm(cross(A, B)), s = dot(p, n), q = norm(p.map((v, i) => v - s * n[i]));
+    const ab = Math.acos(Math.min(1, dot(A, B))), aq = Math.acos(Math.min(1, dot(A, q))), qb = Math.acos(Math.min(1, dot(q, B)));
+    if (Math.abs(aq + qb - ab) < 1e-6) return Math.abs(Math.asin(Math.max(-1, Math.min(1, s))));
+    return Math.min(Math.acos(Math.min(1, dot(p, A))), Math.acos(Math.min(1, dot(p, B))));
+  }
+  let seed = 1;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+
+  // ---------- Kuppelhülle mit Rahmenmuster ----------
+  // Rahmen außen blaugrau (Light Blue Terracotta), innen lila (Purpur Block) wie in der Serie
+  function dome(o){
+    const d = o.d, R = d / 2, c = (d - 1) / 2, M = new Model(), n = o.felder;
+    const In = (x, y, z) => { const px = x - c, pz = z - c, py = y - 0.5; return py >= 0 && (px * px + pz * pz + py * py) <= R * R; };
+    const shell = [];
+    for (let y = 1; y <= Math.ceil(R) + 1; y++) for (let z = 0; z < d; z++) for (let x = 0; x < d; x++) {
+      if (!In(x, y, z)) continue;
+      const out = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, 0, 1], [0, 0, -1]].some(([a, b, e]) => !In(x + a, y + b, z + e));
+      if (out) shell.push([x, y, z]);
+    }
+    // Muster in Winkeln. Süden (az = π/2) ist die Eingangsseite, dort steht ein Sechseck-Fenster.
+    const step = 2 * Math.PI / n, elBand = o.band, elTop = o.zackenOben, w = o.linie / R;
+    const rad = Math.PI / 180;
+    const lines = [];
+    for (let i = 0; i < n; i++) {
+      const a0 = Math.PI / 2 + i * step;
+      // Zacken (V): oben an den Feldgrenzen, Spitze unten auf dem Band in der Feldmitte
+      lines.push([sph(a0 - step / 2, elTop), sph(a0, elBand)], [sph(a0, elBand), sph(a0 + step / 2, elTop)]);
+      // Sechseck-Fenster unter dem Band, in der Feldmitte, hochkant
+      const hw = step * 0.26, e0 = 3 * rad, e1 = elBand - 5 * rad, em1 = e0 + (e1 - e0) * 0.3, em2 = e0 + (e1 - e0) * 0.7;
+      const P = [sph(a0, e0), sph(a0 + hw, em1), sph(a0 + hw, em2), sph(a0, e1), sph(a0 - hw, em2), sph(a0 - hw, em1)];
+      P.forEach((p, k) => lines.push([p, P[(k + 1) % 6]]));
+    }
+    const dots = [];
+    for (let i = 0; i < n; i++) dots.push(sph(Math.PI / 2 + i * step + step / 2, (elBand + elTop) / 2 - 3 * rad));
+    const frame = new Set();
+    for (const [x, y, z] of shell) {
+      const p = norm([x - c, y - 0.5, z - c]), el = Math.asin(p[1]);
+      let f = Math.abs(el - elBand) * R < o.linie * 1.0;
+      if (!f && el < elTop + 2 * rad) f = lines.some(([A, B]) => arcDist(p, A, B) < w);
+      if (!f) f = dots.some(q => Math.acos(Math.min(1, dot(p, q))) * R < o.punkt);
+      M.set(x, y, z, f ? "Light Blue Terracotta" : "White Stained Glass");
+      if (f) frame.add(M.key(x, y, z));
+    }
+    // Innenrahmen: direkt innen hinter jedem Rahmenblock ein Purpur Block
+    if (o.innenLila) for (const k of frame) {
+      const [x, y, z] = k.split(",").map(Number), p = norm([x - c, y - 0.5, z - c]);
+      const X = Math.round(x - p[0]), Y = Math.round(y - p[1]), Z = Math.round(z - p[2]);
+      if (Y >= 1 && !M.get(X, Y, Z)) M.set(X, Y, Z, "Purpur Block");
+    }
+    // Schneehaube: eine Lage Snow Block außen auf der Hülle, Rand wellig
+    if (o.schnee) {
+      const R2 = R + 1;
+      for (let y = 1; y <= Math.ceil(R2) + 1; y++) for (let z = -1; z <= d; z++) for (let x = -1; x <= d; x++) {
+        const px = x - c, pz = z - c, py = y - 0.5;
+        if (py < 0 || px * px + pz * pz + py * py > R2 * R2 || In(x, y, z) || M.get(x, y, z)) continue;
+        const p = norm([px, py, pz]), el = Math.asin(p[1]), az = Math.atan2(p[2], p[0]);
+        const edge = o.schneeAb + 4 * rad * Math.sin(az * n * 0.5 + 1) + 2 * rad * Math.sin(az * 7);
+        if (el >= edge) M.set(x, y, z, "Snow Block");
+      }
+    }
+    // Eingang im Süden: 3 breit, 4 hoch freilassen
+    for (let y = 1; y <= 4; y++) for (let x = c - 1; x <= c + 1; x++) for (let z = Math.floor(c); z <= d; z++) {
+      const b = M.get(x, y, z); if (b && b !== "Orange Concrete") M.set(x, y, z, null);
+    }
+    return { M, c };
+  }
+
+  // ---------- Boden mit Sternwaage ----------
+  function floor(o){
+    const d = o.d, R = d / 2, c = (d - 1) / 2, M = new Model();
+    for (let z = 0; z < d; z++) for (let x = 0; x < d; x++) {
+      const px = x - c, pz = z - c; if (px * px + pz * pz > R * R) continue;
+      const r = Math.hypot(px, pz), a = Math.atan2(pz, px);
+      const spike = 1 - Math.abs(((a / (2 * Math.PI / 12)) % 1 + 1) % 1 * 2 - 1); // 0..1 Zacken, 12 Strahlen
+      let b = "Orange Concrete";
+      if (r <= 2.6) b = "Ochre Froglight";
+      else if (r <= 3.4 + spike * 2.4) b = "Red Concrete";
+      M.set(x, 0, z, b);
+    }
+    M.set(c, 1, c, "Heavy Core");
+    return M;
+  }
+
+  // ---------- Spielzeugmaschine (gelbes Haus mit Tannen-Muster) ----------
+  function maschine(turmTop = 21){
+    const M = new Model(), W = 9, D = 7, Y = "Yellow Concrete", O = "Orange Concrete", G = "Green Terracotta";
+    for (let y = 1; y <= 8; y++) for (let z = 0; z < D; z++) for (let x = 0; x < W; x++)
+      if (x === 0 || x === W - 1 || z === 0 || z === D - 1) M.set(x, y, z, Y);
+    for (let z = 1; z < D - 1; z++) for (let x = 1; x < W - 1; x++) M.set(x, 0, z, Y); // Innenboden (ersetzt Orange)
+    // Tür mit Rundbogen, oranger Rahmen
+    for (let y = 1; y <= 3; y++) for (let x = 3; x <= 5; x++) M.set(x, y, D - 1, null);
+    M.set(4, 4, D - 1, null);
+    [[2, 1], [2, 2], [2, 3], [2, 4], [6, 1], [6, 2], [6, 3], [6, 4], [3, 4], [5, 4], [3, 5], [4, 5], [5, 5]].forEach(([x, y]) => M.set(x, y, D - 1, O));
+    for (let x = 3; x <= 5; x++) M.set(x, 1, D, "Yellow Concrete Slab"); // Stufe
+    M.set(1, 2, D, "Lever");
+    // Zwei ovale Fenster oben
+    [2, 6].forEach(x => { M.set(x, 6, D - 1, "Light Gray Stained Glass"); M.set(x, 7, D - 1, "Light Gray Stained Glass"); });
+    // Tannen-Muster: Seiten 5 breit, 6 hoch; Rückwand eine Tanne
+    const tree = ["..#..", ".###.", "..#..", ".###.", "#####", "..#.."]; // von oben nach unten
+    const stamp = (fixed, along, at, side) => tree.forEach((row, i) => [...row].forEach((ch, k) => {
+      if (ch !== "#") return; const y = 7 - i, p = at + k;
+      if (along === "z") M.set(fixed, y, p, G); else M.set(p, y, fixed, G);
+    }));
+    stamp(0, "z", 1); stamp(W - 1, "z", 1); stamp(0, "x", 2);
+    // Gesims
+    for (let z = -1; z <= D; z++) for (let x = -1; x <= W; x++) if (x < 0 || x >= W || z < 0 || z >= D) M.set(x, 8, z, O);
+    for (let z = 0; z < D; z++) for (let x = 0; x < W; x++) M.set(x, 9, z, O);
+    // Satteldach, First von Nord nach Süd, Giebel vorne und hinten
+    for (let i = 0; i < 4; i++) for (let z = 0; z < D; z++) {
+      const y = 10 + i;
+      M.set(i, y, z, "Orange Concrete Stairs"); M.set(W - 1 - i, y, z, "Orange Concrete Stairs");
+      for (let x = i + 1; x < W - 1 - i; x++) if (z === 0 || z === D - 1) M.set(x, y, z, Y);
+    }
+    for (let z = 0; z < D; z++) M.set(4, 14, z, O);
+    // Aufsatz (Turm) 3×3 mit Tanne vorne
+    for (let y = 14; y <= turmTop; y++) for (let z = 2; z <= 4; z++) for (let x = 3; x <= 5; x++) M.set(x, y, z, y === turmTop ? O : Y);
+    if (turmTop >= 20) [[4, 19], [4, 18], [3, 17], [4, 17], [5, 17], [4, 16]].forEach(([x, y]) => M.set(x, y, 4, G));
+    // Seitenkasten mit drei Löchern (Hopper) im Westen
+    for (let z = 3; z <= 5; z++) for (let x = -3; x <= -1; x++) M.set(x, 1, z, O);
+    for (let x = -3; x <= -1; x++) { M.set(x, 2, 3, O); M.set(x, 2, 4, "Hopper"); M.set(x, 2, 5, O); }
+    return M;
+  }
+
+  // ---------- Computer-Platz (rosa Rundbildschirm) ----------
+  function computer(){
+    const M = new Model(), P = "Pink Concrete";
+    [[0, 0], [4, 0], [0, 1], [4, 1]].forEach(([x, z]) => M.set(x, 1, z, "Birch Fence"));
+    for (let z = 0; z <= 1; z++) for (let x = 0; x <= 4; x++) M.set(x, 2, z, "Birch Planks");
+    for (let x = 1; x <= 3; x++) M.set(x, 3, 1, "Pink Concrete Slab"); // Tastatur
+    M.set(2, 3, 0, P); // Fuß
+    const ring = [".###.", "#ggg#", "#ggg#", "#ggg#", ".###."];
+    ring.forEach((row, i) => [...row].forEach((ch, k) => { if (ch !== ".") M.set(k, 8 - i, 0, ch === "#" ? P : "Light Blue Stained Glass"); }));
+    M.set(2, 1, 3, "Light Gray Concrete Slab"); // Hocker, Cushion obendrauf
+    return M;
+  }
+
+  // ---------- Werkbank (hellblau, mit Bauplan) ----------
+  function werkbank(){
+    const M = new Model(), B = "Light Blue Concrete";
+    for (let x = 0; x <= 3; x++) for (let z = 0; z <= 1; z++) { M.set(x, 1, z, B); M.set(x, 2, z, B); }
+    for (let x = 1; x <= 3; x++) for (let z = 0; z <= 1; z++) M.set(x, 3, z, "White Carpet");
+    M.set(-1, 1, 0, "Light Blue Concrete Stairs"); M.set(-1, 1, 1, "Light Blue Concrete Stairs"); // Zackenkante
+    M.set(2, 1, 3, "Light Gray Concrete Slab");
+    return M;
+  }
+
+  // ---------- Packstation: Regal mit Spielzeug + Papierrolle ----------
+  function packstation(){
+    const M = new Model();
+    for (let y = 1; y <= 4; y++) for (let x = 0; x <= 2; x++) M.set(x, y, 0, "Spruce Shelf");
+    [[4, 1, 0], [5, 1, 0], [6, 1, 0], [5, 2, 0]].forEach(([x, y, z]) => M.set(x, y, z, "Red Concrete")); // roter Tannen-Ständer
+    for (let x = 4; x <= 6; x++) M.set(x, 3, 0, "White Wool"); // Papierrolle
+    return M;
+  }
+
+  // ---------- Geschmückte Tanne ----------
+  function tanne(H){
+    const M = new Model(), Rm = Math.max(3, Math.round(H * 0.3));
+    for (let y = 1; y <= H - 1; y++) M.set(0, y, 0, "Spruce Log");
+    const surf = [];
+    for (let y = 3; y <= H; y++) {
+      const t = (y - 3) / (H - 3), tier = ((y - 3) % 4) / 4;
+      const r = Math.max(0.6, (1 - t) * Rm * (0.75 + 0.35 * (1 - tier)));
+      for (let z = -Rm - 1; z <= Rm + 1; z++) for (let x = -Rm - 1; x <= Rm + 1; x++) {
+        const q = Math.hypot(x, z); if (q > r) continue;
+        if (!(x === 0 && z === 0 && y < H)) M.set(x, y, z, "Spruce Leaves");
+        if (q > r - 1) surf.push([x, y, z, Math.atan2(z, x)]);
+      }
+    }
+    // Zwei Girlanden als Spirale (gelb und rot), Kugeln verteilt
+    const pitch = 5;
+    seed = H * 97 + 13;
+    for (const [x, y, z, a] of surf) {
+      const s = ((y - (a / (2 * Math.PI)) * pitch) % pitch + pitch) % pitch;
+      if (s < 0.9) M.set(x, y, z, "Yellow Wool");
+      else if (Math.abs(s - pitch / 2) < 0.45) M.set(x, y, z, "Red Wool");
+      else if (rnd() < 0.08) M.set(x, y, z, ["Red Concrete", "Purple Concrete", "Light Blue Concrete"][Math.floor(rnd() * 3)]);
+    }
+    M.set(0, H + 1, 0, "Gold Block");
+    return M;
+  }
+
+  // ---------- Geschenk 3×3, Schleife als Kreuz ----------
+  function geschenk(body, band, h = 2){
+    const M = new Model();
+    for (let y = 1; y <= h; y++) for (let z = 0; z < 3; z++) for (let x = 0; x < 3; x++) M.set(x, y, z, x === 1 || z === 1 ? band : body);
+    M.set(1, h + 1, 1, band.replace("Wool", "Carpet").replace("Concrete", "Carpet"));
+    return M;
+  }
+
+  // ---------- Alles zusammen ----------
+  const SIZES = {
+    41: { felder: 8, turm: 17, maschine: [-6, -9], computer: [4, -4], werkbank: [8, 6], pack: [-13, 4], baeume: [[8, -11, 11], [14, -2, 10], [-8, 10, 8]], geschenke: [[3, -12], [-4, 7], [3, 10]] },
+    61: { felder: 12, turm: 21, maschine: [-9, -14], computer: [3, -10], werkbank: [15, 2], pack: [-19, 6], baeume: [[3, -18, 17], [17, -7, 15], [-12, 15, 12]], geschenke: [[6, -15], [-5, 8], [14, 7], [-15, -3]] },
+    81: { felder: 16, turm: 21, maschine: [-12, -18], computer: [4, -13], werkbank: [20, 3], pack: [-25, 8], baeume: [[4, -24, 22], [22, -9, 19], [-16, 20, 16], [12, 22, 14]], geschenke: [[13, -17], [-7, 11], [18, 9], [-20, -4]] }
+  };
+  function build(dIn = 61, opt = {}){
+    const d = SIZES[dIn] ? dIn : 61, S = SIZES[d], c = (d - 1) / 2;
+    const o = { d, felder: S.felder, band: 34 * Math.PI / 180, zackenOben: 64 * Math.PI / 180, schneeAb: 57 * Math.PI / 180, linie: 0.72, punkt: 0.9, innenLila: true, schnee: true, ...opt };
+    const teile = [];
+    const add = (id, name, M, dx, dz, k, info) => teile.push({ id, name, M, dx, dz, k, info });
+    const DOME = dome(o);
+    add("huelle", "Kuppelhülle mit Rahmen und Schneehaube", DOME.M, 0, 0, 0, "Glas, Rahmen außen blaugrau, innen lila, oben Schnee. Eingang im Süden 3 × 4.");
+    add("boden", "Boden mit Sternwaage", floor(o), 0, 0, 0, "Orange Boden, in der Mitte roter Stern mit leuchtender Mitte und Gewicht.");
+    add("maschine", "Spielzeugmaschine", maschine(S.turm), c + S.maschine[0], c + S.maschine[1], 0, "Gelbes Haus mit Tannen-Muster, Rundbogentür nach Süden, Hebel links, Kasten mit 3 Löchern im Westen.");
+    add("computer", "Computer-Platz", computer(), c + S.computer[0], c + S.computer[1], 0, "Rosa Rundbildschirm auf Birkentisch, Hocker davor.");
+    add("werkbank", "Werkbank", werkbank(), c + S.werkbank[0], c + S.werkbank[1], 0, "Hellblauer Tisch mit Bauplan (White Carpet), Hocker davor.");
+    add("pack", "Packstation mit Regal", packstation(), c + S.pack[0], c + S.pack[1], 0, "Regal (Spruce Shelf) für Spielzeug, roter Ständer mit Papierrolle.");
+    S.baeume.forEach(([x, z, h], i) => add("baum" + (i + 1), `Tanne ${i + 1} (${h + 1} hoch)`, tanne(h), c + x, c + z, 0, "Spruce Leaves mit gelber und roter Girlande, bunte Kugeln, Gold Block als Spitze."));
+    const farben = [["Light Blue Concrete", "Red Wool"], ["Red Concrete", "Yellow Wool"], ["Light Blue Concrete", "Red Wool"], ["Red Concrete", "Yellow Wool"]];
+    S.geschenke.forEach(([x, z], i) => add("geschenk" + (i + 1), `Geschenk ${i + 1}`, geschenk(...farben[i % 4]), c + x, c + z, 0, "3 × 3 Geschenk mit Schleife."));
+    const ALL = new Model();
+    teile.forEach(t => ALL.put(t.M, t.dx, 0, t.dz, t.k));
+    return { d, c, o, teile, ALL };
+  }
+
+  const api = { build, Model, SIZES: Object.keys(SIZES).map(Number) };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.SANTA = api;
+})(typeof window !== "undefined" ? window : globalThis);

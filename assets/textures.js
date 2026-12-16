@@ -70,7 +70,53 @@ window.TEX = (() => {
   const snowB = mk(p => { fill(p, "#f3f7f8", 0.04); for (let i = 0; i < 14; i++) p(rnd() * S | 0, rnd() * S | 0, "#dfe8ec"); });
   const pIce = mk(p => { fill(p, "#8db4f0", 0.08); for (let i = 0; i < 10; i++) { const x = rnd() * S | 0, y = rnd() * S | 0; p(x, y, "#b9d2f7"); p(x + 1, y, "#b9d2f7"); } });
   const qtz = mk(p => { fill(p, "#ece6dc", 0.04); for (let i = 0; i < 8; i++) p(rnd() * S | 0, rnd() * S | 0, "#d9d1c4"); });
+  const solid = (col, j = 0.08, extra) => mk(p => { fill(p, col, j); if (extra) extra(p); });
+  const specks = (col) => p => { for (let i = 0; i < 12; i++) p(rnd() * S | 0, rnd() * S | 0, col); };
+  const purpur = solid("#a77ca7", 0.06, p => { for (let i = 0; i < S; i++) { p(i, 0, "#8a5f8a"); p(0, i, "#8a5f8a"); p(i, 8, "#8a5f8a"); p(8, i, "#8a5f8a"); } });
+  const lbTerra = solid("#716c89", 0.08), oConc = solid("#e06101", 0.03), yConc = solid("#f0af15", 0.03), gTerra = solid("#4c532a", 0.08);
+  const rConc = solid("#8e2121", 0.03), pConc = solid("#d6658f", 0.03), lbConc = solid("#2389c7", 0.03), puConc = solid("#64209c", 0.03), lgConc = solid("#7d7d73", 0.03);
+  const ochre = solid("#f5e6a0", 0.05, p => { for (let i = 0; i < S; i++) { p(i, 0, "#d9b75a"); p(0, i, "#d9b75a"); p(i, 15, "#d9b75a"); p(15, i, "#d9b75a"); } });
+  const core = solid("#4a4a55", 0.1, specks("#6a6a78"));
+  const birch = planks("#d7c185", "#b8a466"), wool = c => solid(c, 0.07);
+  const wWool = wool("#e9ecec"), yWool = wool("#f8c527"), rWool = wool("#a12722");
+  const logSide = solid("#3b2a17", 0.15, p => { for (let y = 0; y < S; y++) { p(4, y, "#2a1d10"); p(11, y, "#2a1d10"); } });
+  const logTop = solid("#6e4f30", 0.08, p => { for (let i = 3; i < 13; i++) { p(i, 3, "#3b2a17"); p(i, 12, "#3b2a17"); p(3, i, "#3b2a17"); p(12, i, "#3b2a17"); } });
+  const leaves = mk(p => { fill(p, "#3e5e3a", 0.25); for (let i = 0; i < 26; i++) p(rnd() * S | 0, rnd() * S | 0, "#2c4529"); });
+  const gold = solid("#f6d03c", 0.06, p => { for (let i = 0; i < S; i++) { p(i, 0, "#fff0a0"); p(0, i, "#fff0a0"); p(i, 15, "#c9a227"); p(15, i, "#c9a227"); } });
+  const lgGlass = tglass("rgba(150,150,150,.5)", "#b0b0b0");
+  const shelfT = planks("#6e4f30", "#553a22"), shelfS = mk(p => { fill(p, "#6e4f30", 0.1); for (let x = 0; x < S; x++) { p(x, 0, "#45301c"); p(x, 7, "#45301c"); p(x, 8, "#45301c"); p(x, 15, "#45301c"); } fill(p, "#2a1d10", 0, 1, 1, 15, 7); fill(p, "#2a1d10", 0, 1, 9, 15, 15); });
+  const lever = mk(p => { fill(p, "#7d7d79", 0.1, 5, 10, 11, 16); for (let y = 2; y < 11; y++) { p(7, y, "#8a6a3c"); p(8, y, "#6b5230"); } });
   const blocks = {
+    "Purpur Block": { top: purpur, side: purpur },
+    "Light Blue Terracotta": { top: lbTerra, side: lbTerra },
+    "Orange Concrete": { top: oConc, side: oConc },
+    "Orange Concrete Stairs": { top: oConc, side: oConc },
+    "Yellow Concrete": { top: yConc, side: yConc },
+    "Yellow Concrete Slab": { top: yConc, side: yConc, half: true },
+    "Green Terracotta": { top: gTerra, side: gTerra },
+    "Red Concrete": { top: rConc, side: rConc },
+    "Pink Concrete": { top: pConc, side: pConc },
+    "Pink Concrete Slab": { top: pConc, side: pConc, half: true },
+    "Light Blue Concrete": { top: lbConc, side: lbConc },
+    "Light Blue Concrete Stairs": { top: lbConc, side: lbConc },
+    "Purple Concrete": { top: puConc, side: puConc },
+    "Light Gray Concrete Slab": { top: lgConc, side: lgConc, half: true },
+    "Ochre Froglight": { top: ochre, side: ochre },
+    "Heavy Core": { top: core, side: core, h: 0.5, icon: core },
+    "Birch Fence": { top: birch, side: birch, post: true, icon: birch },
+    "Birch Planks": { top: birch, side: birch },
+    "White Wool": { top: wWool, side: wWool },
+    "Yellow Wool": { top: yWool, side: yWool },
+    "Red Wool": { top: rWool, side: rWool },
+    "White Carpet": { top: wWool, side: wWool, flat: true },
+    "Red Carpet": { top: rWool, side: rWool, flat: true },
+    "Yellow Carpet": { top: yWool, side: yWool, flat: true },
+    "Spruce Log": { top: logTop, side: logSide },
+    "Spruce Leaves": { top: leaves, side: leaves },
+    "Gold Block": { top: gold, side: gold },
+    "Light Gray Stained Glass": { top: lgGlass, side: lgGlass, alpha: 0.85 },
+    "Spruce Shelf": { top: shelfT, side: shelfS, icon: shelfS },
+    "Lever": { top: lever, side: lever, plant: true, icon: lever },
     "White Stained Glass": { top: wGlass, side: wGlass, alpha: 0.85 },
     "Light Blue Stained Glass": { top: lbGlass, side: lbGlass, alpha: 0.85 },
     "Snow Block": { top: snowB, side: snowB },
