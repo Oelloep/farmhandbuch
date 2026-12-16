@@ -26,7 +26,7 @@ function farmCard(f){
     <span class="row"><span class="badge">${art}</span>${f.geprueft ? '<span class="badge">geprüft</span>' : '<span class="badge no">ungeprüft</span>'}${f.brauchen ? '<span class="badge">brauchen wir</span>' : ""}</span></a>`;
 }
 function viewFarmen(){
-  main.innerHTML = `<div class="tools"><input type="search" id="q" placeholder="Farm suchen, z. B. Wolle oder Slime" value="${esc(filter)}" aria-label="Farm suchen"><label><input type="checkbox" id="need" ${onlyNeed ? "checked" : ""}> Nur was wir brauchen</label></div><div id="list"></div>`;
+  main.innerHTML = `<div class="tools"><input type="search" id="q" placeholder="Farm suchen, z. B. Wolle oder Slime" value="${esc(filter)}" aria-label="Farm suchen"><label><input type="checkbox" id="need" ${onlyNeed ? "checked" : ""}> Nur was wir brauchen</label><a class="btn" href="#top10">Top 10 Farmen</a></div><div id="list"></div>`;
   const list = document.getElementById("list");
   const draw = () => {
     const q = filter.trim().toLowerCase();
@@ -248,8 +248,8 @@ function viewSoon(name, text){
 /* ---------- Navigation ---------- */
 let lastH = "";
 function route(){
-  const h = location.hash.slice(1) || "farmen";
-  const sec = h.startsWith("farm-") ? "farmen" : h.startsWith("xmas-") || h.startsWith("bau-") ? "weihnachtsdorf" : h;
+  const h = location.hash.slice(1) || "start";
+  const sec = h.startsWith("farm-") || h === "top10" ? "farmen" : h === "tipps" ? "wissen" : h.startsWith("xmas-") || h.startsWith("bau-") ? "weihnachtsdorf" : h;
   document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === sec ? "page" : "false"));
   isoObs.disconnect(); isoRedraw = null;
   if (h.startsWith("bau-")) {
@@ -262,16 +262,18 @@ function route(){
     const f = D.farms.find(x => x.id === h.slice(5));
     if (!f) return viewFarmen();
     if (f !== F) { F = f; step = 0; layer = 0; turn = 0; full = false; }
-    document.title = f.name + " · Farm-Handbuch";
+    document.title = f.name + " · Server-Wiki";
     if (f.typ === "info") viewInfo(f); else viewBau(f);
   } else {
-    F = null; document.title = "Farm-Handbuch";
-    if (h === "tipps") viewTipps();
+    F = null; document.title = "Server-Wiki";
+    if (h === "start") window.WIKI_VIEW.start();
+    else if (h === "bauen") window.WIKI_VIEW.bauen();
+    else if (h === "wissen" || h === "tipps") window.WIKI_VIEW.wissen();
     else if (h === "top10") viewTop();
     else if (h === "weihnachtsdorf") window.XMAS_VIEW.hub();
-    else if (h === "xmas-santa") { document.title = "Weihnachtsmann-Kuppel · Farm-Handbuch"; window.SANTA_VIEW.view(); }
-    else if (h === "xmas-deko") { document.title = "Deko-Baupläne · Farm-Handbuch"; window.DEKO_VIEW.view(); }
-    else if (h === "xmas-kuppel") { document.title = "Kuppel-Generator · Farm-Handbuch"; window.XMAS_VIEW.kuppel(); }
+    else if (h === "xmas-santa") { document.title = "Weihnachtsmann-Kuppel · Server-Wiki"; window.SANTA_VIEW.view(); }
+    else if (h === "xmas-deko") { document.title = "Deko-Baupläne · Server-Wiki"; window.DEKO_VIEW.view(); }
+    else if (h === "xmas-kuppel") { document.title = "Kuppel-Generator · Server-Wiki"; window.XMAS_VIEW.kuppel(); }
     else if (h === "base") viewSoon("Base", "Treehouse, Glaskuppel, Höhle und Lager folgen später.");
     else viewFarmen();
   }
