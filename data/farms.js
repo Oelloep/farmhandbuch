@@ -61,7 +61,22 @@ window.FARM_DATA = {
   "Red Bed": {},
   "Lectern": {},
   "Beehive": {},
-  "Poppy": {}
+  "Poppy": {},
+  "Dirt": {
+   "color": "#86603e"
+  },
+  "Spruce Planks": {
+   "color": "#6e4f30"
+  },
+  "Spruce Slab": {
+   "color": "#6e4f30"
+  },
+  "Furnace": {
+   "color": "#7d7d79"
+  },
+  "Ice": {
+   "color": "#9cc3f5"
+  }
  },
  "recipes": {
   "Hopper": {
@@ -101,13 +116,16 @@ window.FARM_DATA = {
   "Lectern": {
    "Wooden Slab": 4,
    "Bookshelf": 1
+  },
+  "Furnace": {
+   "Cobblestone": 8
   }
  },
  "farms": [
   {
    "id": "wolle16",
-   "name": "Wollfarm, alle 16 Farben",
-   "kurz": "Je Farbe ein gefärbtes Schaf in einer Zelle. Frisst es Gras, merkt das ein Observer und ein Dispenser mit Shears schert es.",
+   "name": "Große Wollfarm, alle 16 Farben",
+   "kurz": "Die komplette Anlage für alle 16 Farben: 4 Module mit je 4 gefärbten Schafen. Frisst ein Schaf Gras, merkt das ein Observer und ein Dispenser mit Shears schert es.",
    "geprueft": false,
    "version": "Java 26.3",
    "groesse": "9 × 4 × 7 je Modul (4 Farben), ganze Farm 33 × 4 × 7",
@@ -166,58 +184,65 @@ window.FARM_DATA = {
     {
      "name": "Chests",
      "raster": [
-   ".........",
-   ".........",
-   ".c.c.c.c.",
-   "........."]
+      ".........",
+      ".........",
+      ".c.c.c.c.",
+      "........."
+     ]
     },
     {
      "name": "Hopper",
      "raster": [
-   ".........",
-   ".........",
-   ".h.h.h.h.",
-   "........."]
+      ".........",
+      ".........",
+      ".h.h.h.h.",
+      "........."
+     ]
     },
     {
      "name": "Rails + Minecart",
      "raster": [
-   ".........",
-   "#########",
-   "#r#r#r#r#",
-   "#########"]
+      ".........",
+      "#########",
+      "#r#r#r#r#",
+      "#########"
+     ]
     },
     {
      "name": "Gras + Observer",
      "raster": [
-   ".b.b.b.b.",
-   "#o#o#o#o#",
-   "ggggggggg",
-   "ggggggggg"]
+      ".b.b.b.b.",
+      "#o#o#o#o#",
+      "ggggggggg",
+      "ggggggggg"
+     ]
     },
     {
      "name": "Schaf + Dispenser",
      "raster": [
-   ".x.x.x.x.",
-   "#d#d#d#d#",
-   "l.l.l.l.l",
-   "lllllllll"]
+      ".x.x.x.x.",
+      "#d#d#d#d#",
+      "l.l.l.l.l",
+      "lllllllll"
+     ]
     },
     {
      "name": "Wand oben",
      "raster": [
-   ".........",
-   "lllllllll",
-   "l.l.l.l.l",
-   "lllllllll"]
+      ".........",
+      "lllllllll",
+      "l.l.l.l.l",
+      "lllllllll"
+     ]
     },
     {
      "name": "Dach",
      "raster": [
-   ".........",
-   "lllllllll",
-   "lllllllll",
-   "lllllllll"]
+      ".........",
+      "lllllllll",
+      "lllllllll",
+      "lllllllll"
+     ]
     }
    ],
    "schritte": [
@@ -280,10 +305,11 @@ window.FARM_DATA = {
     }
    ],
    "musthaves": [
-   "Je Farbe nur 1 Dye nötig, also keine Dye-Farm für Wolle",
-   "Gamerule mob_griefing = true (beim Server-Besitzer erfragen)",
-   "Genug Licht (Glasdach), sonst wächst das Gras nicht nach",
-   "Nether Quartz für die Observer"],
+    "Je Farbe nur 1 Dye nötig, also keine Dye-Farm für Wolle",
+    "Gamerule mob_griefing = true (beim Server-Besitzer erfragen)",
+    "Genug Licht (Glasdach), sonst wächst das Gras nicht nach",
+    "Nether Quartz für die Observer"
+   ],
    "quellen": [
     {
      "text": "Minecraft Wiki: Tutorial Wool farming",
@@ -303,12 +329,13 @@ window.FARM_DATA = {
     }
    ],
    "ungeprueft": [
-   "Rail direkt auf dem Hopper: funktioniert das so?",
-   "Redstone Dust als Kreuz auf dem Block hinter dem Observer powert den Dispenser",
-   "Gras unter Glas bleibt Gras",
-   "26.3 neu: Persistent mobs laufen nicht mehr zufällig herum, wenn kein Spieler in der Nähe ist. Ob Schafe dann noch Gras fressen, im Test prüfen",
-   "Ertrag: Wiki-Seiten widersprechen sich (Nachwuchs 1/500 oder 1/1000 pro Tick)",
-   "Gesamtlayout: Mechanik laut Wiki geprüft, das Layout selbst nicht"],
+    "Rail direkt auf dem Hopper: funktioniert das so?",
+    "Redstone Dust als Kreuz auf dem Block hinter dem Observer powert den Dispenser",
+    "Gras unter Glas bleibt Gras",
+    "26.3 neu: Persistent mobs laufen nicht mehr zufällig herum, wenn kein Spieler in der Nähe ist. Ob Schafe dann noch Gras fressen, im Test prüfen",
+    "Ertrag: Wiki-Seiten widersprechen sich (Nachwuchs 1/500 oder 1/1000 pro Tick)",
+    "Gesamtlayout: Mechanik laut Wiki geprüft, das Layout selbst nicht"
+   ],
    "kategorie": "Farben & Deko",
    "brauchen": true,
    "ausbau": {
@@ -316,73 +343,12 @@ window.FARM_DATA = {
     "ueberlappung": 1,
     "label": "Ganze Farm (16 Farben)",
     "text": "4 Module nebeneinander, die Außenwand teilen sich je zwei Module. Ergibt 33 × 4 Blöcke Grundfläche und 16 Zellen mit je eigener Chest."
+   },
+   "video": {
+    "url": "https://www.youtube.com/watch?v=YV0i18Vsrs8",
+    "titel": "Ultimate 16-Color Automatic Wool Farm Tutorial (Minecraft 26.3+)",
+    "kanal": "Triloms"
    }
-  },
-  {
-   "id": "dye",
-   "name": "Farbstoffe (Dye)",
-   "typ": "info",
-   "kurz": "Brauchen wir eine eigene Dye-Farm?",
-   "geprueft": false,
-   "version": "Java 26.3",
-   "fazit": "Für Wolle nein: gefärbte Schafe behalten ihre Farbe, je Farbe reicht 1 Dye einmalig. Eine Dye-Farm lohnt erst, wenn ihr viel farbigen Concrete, Glas oder Terracotta verbaut (1 Dye = 8 Blöcke).",
-   "abschnitte": [
-    {
-     "titel": "Quellen für die Grundfarben",
-     "punkte": [
-   "White: Bone Meal oder Lily of the Valley",
-   "Red: Poppy (fällt bei der Iron-Farm ab)",
-   "Yellow: Dandelion oder Sunflower",
-   "Blue: Cornflower (per Bone Meal auf Gras in Plains, Flower Forest, Meadow) oder Lapis",
-   "Green: Cactus schmelzen (Farm läuft schon)",
-   "Brown: Cocoa Beans (Dschungel)",
-   "Magenta: Allium · Light Gray: Azure Bluet/Oxeye Daisy · Orange/Pink: Tulips",
-   "Black: nur Ink Sac (Squid) oder Wither Rose, der Engpass"]
-    },
-    {
-     "titel": "Mischen",
-     "punkte": [
-   "Orange = Red + Yellow",
-   "Lime = Green + White",
-   "Cyan = Blue + Green",
-   "Light Blue = Blue + White",
-   "Purple = Blue + Red",
-   "Pink = Red + White",
-   "Gray = Black + White",
-   "Light Gray = Black + 2 White"]
-    },
-    {
-     "titel": "Empfehlung",
-     "punkte": [
-   "Erst halbmanuell: Grasfläche in Flower Forest oder Plains mit Bone Meal düngen, Blumen abernten",
-   "Tall Flowers (Sunflower, Lilac, Rose Bush, Peony) mit Bone Meal duplizieren, auch per Dispenser automatisch",
-   "Alle 16 Dyes gibt es auch beim Wandering Trader",
-   "Biom auf der Map prüfen (F3 zeigt es)"]
-    }
-   ],
-   "ungeprueft": [
-   "Welche kleinen Blumen in welchem Biom per Bone Meal wachsen",
-   "Automatisches Design (Dispenser düngt, Pistons verschieben Boden) nicht geprüft"],
-   "quellen": [
-    {
-     "text": "Minecraft Wiki: Dye",
-     "url": "https://minecraft.wiki/w/Dye"
-    },
-    {
-     "text": "Minecraft Wiki: Flower",
-     "url": "https://minecraft.wiki/w/Flower"
-    },
-    {
-     "text": "Minecraft Wiki: Tutorial Flower farming",
-     "url": "https://minecraft.wiki/w/Tutorial:Flower_farming"
-    },
-    {
-     "text": "Minecraft Wiki: Squid",
-     "url": "https://minecraft.wiki/w/Squid"
-    }
-   ],
-   "kategorie": "Farben & Deko",
-   "brauchen": true
   },
   {
    "id": "concrete",
@@ -429,20 +395,22 @@ window.FARM_DATA = {
     {
      "name": "Boden",
      "raster": [
-   "#######",
-   "#######",
-   "#######",
-   "#######",
-   "#######"]
+      "#######",
+      "#######",
+      "#######",
+      "#######",
+      "#######"
+     ]
     },
     {
      "name": "Station",
      "raster": [
-   "#######",
-   "#wwwww#",
-   "#~~~~~#",
-   "#bbbbb#",
-   "kc.c.c."]
+      "#######",
+      "#wwwww#",
+      "#~~~~~#",
+      "#bbbbb#",
+      "kc.c.c."
+     ]
     }
    ],
    "schritte": [
@@ -480,12 +448,14 @@ window.FARM_DATA = {
     }
    ],
    "musthaves": [
-   "Sand aus Wüsten/Stränden abbauen",
-   "Gravel abbauen (Piglin-Tausch nur mit Gold-Farm sinnvoll)",
-   "Dyes: 1 je 8 Blöcke"],
+    "Sand aus Wüsten/Stränden abbauen",
+    "Gravel abbauen (Piglin-Tausch nur mit Gold-Farm sinnvoll)",
+    "Dyes: 1 je 8 Blöcke"
+   ],
    "ungeprueft": [
-   "Dass das Wasser an Bottom Slabs sicher stoppt und nicht überläuft (Slabs sind nicht waterlogged).",
-   "Ein Crafter kann Powder automatisch craften; kein geprüftes Design."],
+    "Dass das Wasser an Bottom Slabs sicher stoppt und nicht überläuft (Slabs sind nicht waterlogged).",
+    "Ein Crafter kann Powder automatisch craften; kein geprüftes Design."
+   ],
    "quellen": [
     {
      "text": "Minecraft Wiki: Concrete Powder",
@@ -507,7 +477,13 @@ window.FARM_DATA = {
      "text": "Minecraft Wiki: Sand",
      "url": "https://minecraft.wiki/w/Sand"
     }
-   ]
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=oVsVhS4WTq4",
+    "titel": "EASY Concrete Converter in Minecraft 1.21 Java – Fastest Concrete Farm!",
+    "kanal": "Havok Tutorials",
+    "hinweis": "Automatischer Konverter statt unserer Handstation."
+   }
   },
   {
    "id": "bonemeal",
@@ -558,62 +534,66 @@ window.FARM_DATA = {
     {
      "name": "Chests",
      "raster": [
-   ".........",
-   ".........",
-   ".........",
-   ".........",
-   ".........",
-   ".........",
-   ".........",
-   ".........",
-   ".........",
-   "...c.c...",
-   "........."]
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      "...c.c...",
+      "........."
+     ]
     },
     {
      "name": "Hopper unten",
      "raster": [
-   ".........",
-   ".........",
-   ".........",
-   ".........",
-   ".........",
-   ".........",
-   ".........",
-   ".........",
-   ".........",
-   "...h.h...",
-   "........."]
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      "...h.h...",
+      "........."
+     ]
     },
     {
      "name": "Feld + Composter",
      "raster": [
-   "#ksssssk#",
-   "#sssssss#",
-   "#sssssss#",
-   "#sssmsss#",
-   "#sssssss#",
-   "#sssssss#",
-   "#ksssssk#",
-   "#########",
-   "#########",
-   "...p.p...",
-   "........."]
+      "#ksssssk#",
+      "#sssssss#",
+      "#sssssss#",
+      "#sssmsss#",
+      "#sssssss#",
+      "#sssssss#",
+      "#ksssssk#",
+      "#########",
+      "#########",
+      "...p.p...",
+      "........."
+     ]
     },
     {
      "name": "Hopper oben (Einwurf)",
      "raster": [
-   ".........",
-   ".........",
-   ".........",
-   ".........",
-   ".........",
-   ".........",
-   ".........",
-   ".........",
-   ".........",
-   "...h.h...",
-   "........."]
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      "...h.h...",
+      "........."
+     ]
     }
    ],
    "schritte": [
@@ -651,12 +631,14 @@ window.FARM_DATA = {
     }
    ],
    "musthaves": [
-   "Cobblestone-Farm + Furnace für Stone-Nachschub",
-   "Moss Block zum Start (Lush Caves, Shipwreck-Kisten oder Wandering Trader)",
-   "Über dem Moss Block muss Luft sein"],
+    "Cobblestone-Farm + Furnace für Stone-Nachschub",
+    "Moss Block zum Start (Lush Caves, Shipwreck-Kisten oder Wandering Trader)",
+    "Über dem Moss Block muss Luft sein"
+   ],
    "ungeprueft": [
-   "Ertrag 2,5-3 : 1 ist der Wiki-Wert; bei Handbetrieb nicht gemessen.",
-   "Vollautomatik mit Pistons (Moss bricht beim Schieben und droppt laut Wiki): Historie nennt das nur für Bedrock, in Java erst testen."],
+    "Ertrag 2,5-3 : 1 ist der Wiki-Wert; bei Handbetrieb nicht gemessen.",
+    "Vollautomatik mit Pistons (Moss bricht beim Schieben und droppt laut Wiki): Historie nennt das nur für Bedrock, in Java erst testen."
+   ],
    "quellen": [
     {
      "text": "Minecraft Wiki: Moss Block",
@@ -670,7 +652,12 @@ window.FARM_DATA = {
      "text": "Minecraft Wiki: Tutorial Bone Meal farming",
      "url": "https://minecraft.wiki/w/Tutorial:Bone_meal_farming"
     }
-   ]
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=vxGq4TN759w",
+    "titel": "Minecraft - BONE MEAL FARM & MOSS FARM - (1.21 - 26.2+)",
+    "kanal": "Chapman Farms"
+   }
   },
   {
    "id": "gunpowder",
@@ -728,194 +715,202 @@ window.FARM_DATA = {
     {
      "name": "Sammeln",
      "raster": [
-   "....................",
-   "....................",
-   "....................",
-   "....................",
-   "....................",
-   "....................",
-   "....................",
-   "....................",
-   "....................",
-   ".........ss.........",
-   ".........eeec.......",
-   "....................",
-   "....................",
-   "....................",
-   "....................",
-   "....................",
-   "....................",
-   "....................",
-   "....................",
-   "...................."]
+      "....................",
+      "....................",
+      "....................",
+      "....................",
+      "....................",
+      "....................",
+      "....................",
+      "....................",
+      "....................",
+      ".........ss.........",
+      ".........eeec.......",
+      "....................",
+      "....................",
+      "....................",
+      "....................",
+      "....................",
+      "....................",
+      "....................",
+      "....................",
+      "...................."
+     ]
     },
     {
      "name": "Kill-Ebene",
      "raster": [
-   "....................",
-   "....................",
-   "....................",
-   "....................",
-   "....................",
-   "....................",
-   "....................",
-   "....................",
-   "........####........",
-   "........#ff#........",
-   "........#ff#........",
-   "........####........",
-   "....................",
-   "....................",
-   "....................",
-   "....................",
-   "....................",
-   "....................",
-   "....................",
-   "...................."]
+      "....................",
+      "....................",
+      "....................",
+      "....................",
+      "....................",
+      "....................",
+      "....................",
+      "....................",
+      "........####........",
+      "........#ff#........",
+      "........#ff#........",
+      "........####........",
+      "....................",
+      "....................",
+      "....................",
+      "....................",
+      "....................",
+      "....................",
+      "....................",
+      "...................."
+     ]
     },
     {
      "name": "Schacht 1",
      "raster": [
-   "....................",
-   "....................",
-   "....................",
-   "....................",
-   "....................",
-   "....................",
-   "....................",
-   "....................",
-   "........####........",
-   "........#..#........",
-   "........#..#........",
-   "........####........",
-   "....................",
-   "....................",
-   "....................",
-   "....................",
-   "....................",
-   "....................",
-   "....................",
-   "...................."]
+      "....................",
+      "....................",
+      "....................",
+      "....................",
+      "....................",
+      "....................",
+      "....................",
+      "....................",
+      "........####........",
+      "........#..#........",
+      "........#..#........",
+      "........####........",
+      "....................",
+      "....................",
+      "....................",
+      "....................",
+      "....................",
+      "....................",
+      "....................",
+      "...................."
+     ]
     },
     {
      "name": "Schacht 2",
      "raster": [
-   "....................",
-   "....................",
-   "....................",
-   "....................",
-   "....................",
-   "....................",
-   "....................",
-   "....................",
-   "........####........",
-   "........#..#........",
-   "........#..#........",
-   "........####........",
-   "....................",
-   "....................",
-   "....................",
-   "....................",
-   "....................",
-   "....................",
-   "....................",
-   "...................."]
+      "....................",
+      "....................",
+      "....................",
+      "....................",
+      "....................",
+      "....................",
+      "....................",
+      "....................",
+      "........####........",
+      "........#..#........",
+      "........#..#........",
+      "........####........",
+      "....................",
+      "....................",
+      "....................",
+      "....................",
+      "....................",
+      "....................",
+      "....................",
+      "...................."
+     ]
     },
     {
      "name": "Spawn-Boden",
      "raster": [
-   "####################",
-   "####################",
-   "####################",
-   "####################",
-   "####################",
-   "####################",
-   "####################",
-   "####################",
-   "####################",
-   "#########..#########",
-   "#########..#########",
-   "####################",
-   "####################",
-   "####################",
-   "####################",
-   "####################",
-   "####################",
-   "####################",
-   "####################",
-   "####################"]
+      "####################",
+      "####################",
+      "####################",
+      "####################",
+      "####################",
+      "####################",
+      "####################",
+      "####################",
+      "####################",
+      "#########..#########",
+      "#########..#########",
+      "####################",
+      "####################",
+      "####################",
+      "####################",
+      "####################",
+      "####################",
+      "####################",
+      "####################",
+      "####################"
+     ]
     },
     {
      "name": "Wasser-Kanäle",
      "raster": [
-   "####################",
-   "#........ww........#",
-   "#........~~........#",
-   "#........~~........#",
-   "#........~~........#",
-   "#........~~........#",
-   "#........~~........#",
-   "#........~~........#",
-   "#........~~........#",
-   "#w~~~~~~~..~~~~~~~w#",
-   "#w~~~~~~~..~~~~~~~w#",
-   "#........~~........#",
-   "#........~~........#",
-   "#........~~........#",
-   "#........~~........#",
-   "#........~~........#",
-   "#........~~........#",
-   "#........~~........#",
-   "#........ww........#",
-   "####################"]
+      "####################",
+      "#........ww........#",
+      "#........~~........#",
+      "#........~~........#",
+      "#........~~........#",
+      "#........~~........#",
+      "#........~~........#",
+      "#........~~........#",
+      "#........~~........#",
+      "#w~~~~~~~..~~~~~~~w#",
+      "#w~~~~~~~..~~~~~~~w#",
+      "#........~~........#",
+      "#........~~........#",
+      "#........~~........#",
+      "#........~~........#",
+      "#........~~........#",
+      "#........~~........#",
+      "#........~~........#",
+      "#........ww........#",
+      "####################"
+     ]
     },
     {
      "name": "Trapdoor-Decke",
      "raster": [
-   "####################",
-   "#tttttttttttttttttt#",
-   "#tttttttttttttttttt#",
-   "#tttttttttttttttttt#",
-   "#tttttttttttttttttt#",
-   "#tttttttttttttttttt#",
-   "#tttttttttttttttttt#",
-   "#tttttttttttttttttt#",
-   "#tttttttttttttttttt#",
-   "#tttttttt..tttttttt#",
-   "#tttttttt..tttttttt#",
-   "#tttttttttttttttttt#",
-   "#tttttttttttttttttt#",
-   "#tttttttttttttttttt#",
-   "#tttttttttttttttttt#",
-   "#tttttttttttttttttt#",
-   "#tttttttttttttttttt#",
-   "#tttttttttttttttttt#",
-   "#tttttttttttttttttt#",
-   "####################"]
+      "####################",
+      "#tttttttttttttttttt#",
+      "#tttttttttttttttttt#",
+      "#tttttttttttttttttt#",
+      "#tttttttttttttttttt#",
+      "#tttttttttttttttttt#",
+      "#tttttttttttttttttt#",
+      "#tttttttttttttttttt#",
+      "#tttttttttttttttttt#",
+      "#tttttttt..tttttttt#",
+      "#tttttttt..tttttttt#",
+      "#tttttttttttttttttt#",
+      "#tttttttttttttttttt#",
+      "#tttttttttttttttttt#",
+      "#tttttttttttttttttt#",
+      "#tttttttttttttttttt#",
+      "#tttttttttttttttttt#",
+      "#tttttttttttttttttt#",
+      "#tttttttttttttttttt#",
+      "####################"
+     ]
     },
     {
      "name": "Dach",
      "raster": [
-   "####################",
-   "####################",
-   "####################",
-   "####################",
-   "####################",
-   "####################",
-   "####################",
-   "####################",
-   "####################",
-   "####################",
-   "####################",
-   "####################",
-   "####################",
-   "####################",
-   "####################",
-   "####################",
-   "####################",
-   "####################",
-   "####################",
-   "####################"]
+      "####################",
+      "####################",
+      "####################",
+      "####################",
+      "####################",
+      "####################",
+      "####################",
+      "####################",
+      "####################",
+      "####################",
+      "####################",
+      "####################",
+      "####################",
+      "####################",
+      "####################",
+      "####################",
+      "####################",
+      "####################",
+      "####################",
+      "####################"
+     ]
     }
    ],
    "schritte": [
@@ -957,15 +952,17 @@ window.FARM_DATA = {
    ],
    "extras": [],
    "musthaves": [
-   "Viele Baublöcke (Boden, Wände, Dach ca. 1000)",
-   "ca. 320 Trapdoors (Holz)",
-   "Messung der XP-Farm vorher"],
+    "Viele Baublöcke (Boden, Wände, Dach ca. 1000)",
+    "ca. 320 Trapdoors (Holz)",
+    "Messung der XP-Farm vorher"
+   ],
    "ungeprueft": [
-   "Das ganze Layout ist selbst aus Wiki-Bausteinen zusammengesetzt (Trapdoor-Decke, Campfire-Kill), nicht von einem getesteten Design übernommen.",
-   "Ob die Creeper zuverlässig vom Kanalende ins Loch fallen (Wasser am 7. Block ist schwach).",
-   "Spider können auf freien 3 × 3 Flächen weiter spawnen und blockieren evtl. den Schacht.",
-   "Mindestabstand AFK-Platz (verbreitet: 24 Blöcke) habe ich im Wiki nicht bestätigt gefunden.",
-   "Rate unbekannt, vermutlich deutlich unter Profi-Designs mit Cats."],
+    "Das ganze Layout ist selbst aus Wiki-Bausteinen zusammengesetzt (Trapdoor-Decke, Campfire-Kill), nicht von einem getesteten Design übernommen.",
+    "Ob die Creeper zuverlässig vom Kanalende ins Loch fallen (Wasser am 7. Block ist schwach).",
+    "Spider können auf freien 3 × 3 Flächen weiter spawnen und blockieren evtl. den Schacht.",
+    "Mindestabstand AFK-Platz (verbreitet: 24 Blöcke) habe ich im Wiki nicht bestätigt gefunden.",
+    "Rate unbekannt, vermutlich deutlich unter Profi-Designs mit Cats."
+   ],
    "quellen": [
     {
      "text": "Minecraft Wiki: Tutorial Creeper farming",
@@ -979,7 +976,12 @@ window.FARM_DATA = {
      "text": "Minecraft Wiki: Mob spawning",
      "url": "https://minecraft.wiki/w/Mob_spawning"
     }
-   ]
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=5pDWav12IG4",
+    "titel": "Minecraft EASY CREEPER Farm Java 1.21/26.4+ Tutorial - 2600+ Gunpowder Per Hour!",
+    "kanal": "Vikas Brine"
+   }
   },
   {
    "id": "slime",
@@ -1034,142 +1036,149 @@ window.FARM_DATA = {
     {
      "name": "Chest (unter dem Boden)",
      "raster": [
-   "################",
-   "################",
-   "################",
-   "################",
-   "################",
-   "################",
-   "################",
-   "################",
-   "################",
-   "################",
-   "##########c#####",
-   "################",
-   "################",
-   "################",
-   "################",
-   "################"]
+      "################",
+      "################",
+      "################",
+      "################",
+      "################",
+      "################",
+      "################",
+      "################",
+      "################",
+      "################",
+      "##########c#####",
+      "################",
+      "################",
+      "################",
+      "################",
+      "################"
+     ]
     },
     {
      "name": "Hopper-Ring",
      "raster": [
-   "################",
-   "################",
-   "################",
-   "################",
-   "################",
-   "#####eeeees#####",
-   "#####s####s#####",
-   "#####s####s#####",
-   "#####s####s#####",
-   "#####s####s#####",
-   "#####eeeeev#####",
-   "################",
-   "################",
-   "################",
-   "################",
-   "################"]
+      "################",
+      "################",
+      "################",
+      "################",
+      "################",
+      "#####eeeees#####",
+      "#####s####s#####",
+      "#####s####s#####",
+      "#####s####s#####",
+      "#####s####s#####",
+      "#####eeeeev#####",
+      "################",
+      "################",
+      "################",
+      "################",
+      "################"
+     ]
     },
     {
      "name": "Boden mit Campfires",
      "raster": [
-   "################",
-   "################",
-   "################",
-   "################",
-   "################",
-   "#####ffffff#####",
-   "#####f####f#####",
-   "#####f####f#####",
-   "#####f####f#####",
-   "#####f####f#####",
-   "#####ffffff#####",
-   "################",
-   "################",
-   "################",
-   "################",
-   "################"]
+      "################",
+      "################",
+      "################",
+      "################",
+      "################",
+      "#####ffffff#####",
+      "#####f####f#####",
+      "#####f####f#####",
+      "#####f####f#####",
+      "#####f####f#####",
+      "#####ffffff#####",
+      "################",
+      "################",
+      "################",
+      "################",
+      "################"
+     ]
     },
     {
      "name": "Raum 1 (Golem-Käfig)",
      "raster": [
-   "................",
-   "................",
-   "................",
-   "................",
-   "................",
-   "................",
-   "......llll......",
-   "......l..l......",
-   "......l..l......",
-   "......llll......",
-   "................",
-   "................",
-   "................",
-   "................",
-   "................",
-   "................"]
+      "................",
+      "................",
+      "................",
+      "................",
+      "................",
+      "................",
+      "......llll......",
+      "......l..l......",
+      "......l..l......",
+      "......llll......",
+      "................",
+      "................",
+      "................",
+      "................",
+      "................",
+      "................"
+     ]
     },
     {
      "name": "Raum 2",
      "raster": [
-   "................",
-   "................",
-   "................",
-   "................",
-   "................",
-   "................",
-   "......llll......",
-   "......l..l......",
-   "......l..l......",
-   "......llll......",
-   "................",
-   "................",
-   "................",
-   "................",
-   "................",
-   "................"]
+      "................",
+      "................",
+      "................",
+      "................",
+      "................",
+      "................",
+      "......llll......",
+      "......l..l......",
+      "......l..l......",
+      "......llll......",
+      "................",
+      "................",
+      "................",
+      "................",
+      "................",
+      "................"
+     ]
     },
     {
      "name": "Raum 3",
      "raster": [
-   "................",
-   "................",
-   "................",
-   "................",
-   "................",
-   "................",
-   "......llll......",
-   "......l..l......",
-   "......l..l......",
-   "......llll......",
-   "................",
-   "................",
-   "................",
-   "................",
-   "................",
-   "................"]
+      "................",
+      "................",
+      "................",
+      "................",
+      "................",
+      "................",
+      "......llll......",
+      "......l..l......",
+      "......l..l......",
+      "......llll......",
+      "................",
+      "................",
+      "................",
+      "................",
+      "................",
+      "................"
+     ]
     },
     {
      "name": "Decke",
      "raster": [
-   "################",
-   "################",
-   "################",
-   "################",
-   "################",
-   "################",
-   "################",
-   "################",
-   "################",
-   "################",
-   "################",
-   "################",
-   "################",
-   "################",
-   "################",
-   "################"]
+      "################",
+      "################",
+      "################",
+      "################",
+      "################",
+      "################",
+      "################",
+      "################",
+      "################",
+      "################",
+      "################",
+      "################",
+      "################",
+      "################",
+      "################",
+      "################"
+     ]
     }
    ],
    "schritte": [
@@ -1201,7 +1210,7 @@ window.FARM_DATA = {
     {
      "ebene": 3,
      "titel": "Golem und Käfig",
-     "text": "In der 2 × 2 Mitte den Iron Golem bauen (4 Iron Blocks in T-Form + Carved Pumpkin), dann den Glas-Käfig 3 hoch drumherum. Die Decke schließt ihn oben."
+     "text": "In der 2 × 2 Mitte den Iron Golem bauen (4 Blocks of Iron in T-Form + Carved Pumpkin), dann den Glas-Käfig 3 hoch drumherum. Die Decke schließt ihn oben."
     },
     {
      "ebene": 6,
@@ -1211,7 +1220,7 @@ window.FARM_DATA = {
    ],
    "extras": [
     {
-     "item": "Iron Block",
+     "item": "Block of Iron",
      "anzahl": 4,
      "info": "Körper des Iron Golem"
     },
@@ -1222,13 +1231,15 @@ window.FARM_DATA = {
     }
    ],
    "musthaves": [
-   "Seed oder sicher gefundener Slime Chunk",
-   "100 Iron Ingots für Hopper, 36 für den Golem",
-   "Shovel/Pickaxe mit Efficiency zum Ausheben"],
+    "Seed oder sicher gefundener Slime Chunk",
+    "100 Iron Ingots für Hopper, 36 für den Golem",
+    "Shovel/Pickaxe mit Efficiency zum Ausheben"
+   ],
    "ungeprueft": [
-   "Dass Slimes den Golem hinter Glas verfolgen und dabei auf die Campfires springen. Prinzip laut Wiki (Golem lockt, Campfire tötet), Layout selbst entworfen.",
-   "Hopper unter Campfire sammelt die Drops (Wiki nennt das für Soul Campfire auf Soul Sand, Campfire auf Hopper nicht ausdrücklich).",
-   "Rate und ob eine Spawn-Ebene reicht; mehr Ebenen bräuchten einen Weg nach unten zum Golem."],
+    "Dass Slimes den Golem hinter Glas verfolgen und dabei auf die Campfires springen. Prinzip laut Wiki (Golem lockt, Campfire tötet), Layout selbst entworfen.",
+    "Hopper unter Campfire sammelt die Drops (Wiki nennt das für Soul Campfire auf Soul Sand, Campfire auf Hopper nicht ausdrücklich).",
+    "Rate und ob eine Spawn-Ebene reicht; mehr Ebenen bräuchten einen Weg nach unten zum Golem."
+   ],
    "quellen": [
     {
      "text": "Minecraft Wiki: Slime",
@@ -1238,7 +1249,12 @@ window.FARM_DATA = {
      "text": "Minecraft Wiki: Tutorial Slime farming",
      "url": "https://minecraft.wiki/w/Tutorial:Slime_farming"
     }
-   ]
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=j_BPhn7nVw4",
+    "titel": "OP yet Simple Slime farm [TUTORIAL] 1.21.0-26.3+",
+    "kanal": "Rays Works"
+   }
   },
   {
    "id": "kelp",
@@ -1320,38 +1336,42 @@ window.FARM_DATA = {
     {
      "name": "Boden",
      "raster": [
-   "###########",
-   "###########",
-   "##d#d#d####",
-   "###########",
-   "###########"]
+      "###########",
+      "###########",
+      "##d#d#d####",
+      "###########",
+      "###########"
+     ]
     },
     {
      "name": "Kelp + Observer",
      "raster": [
-   "###########",
-   "##o#o#o####",
-   "#wkwkwkw###",
-   "#wwwwwww###",
-   "lllllllllll"]
+      "###########",
+      "##o#o#o####",
+      "#wkwkwkw###",
+      "#wwwwwww###",
+      "lllllllllll"
+     ]
     },
     {
      "name": "Pistons + Redstone",
      "raster": [
-   "..x.x.x....",
-   "##p#p#p####",
-   "#wgwgwgwhc#",
-   "#wwwwwwwn##",
-   "lllllllllll"]
+      "..x.x.x....",
+      "##p#p#p####",
+      "#wgwgwgwhc#",
+      "#wwwwwwwn##",
+      "lllllllllll"
+     ]
     },
     {
      "name": "Wasserstrom",
      "raster": [
-   "...........",
-   "###########",
-   "#W~~~~~~~.#",
-   "#W~~~~~~~##",
-   "lllllllllll"]
+      "...........",
+      "###########",
+      "#W~~~~~~~.#",
+      "#W~~~~~~~##",
+      "lllllllllll"
+     ]
     }
    ],
    "schritte": [
@@ -1389,14 +1409,16 @@ window.FARM_DATA = {
     }
    ],
    "musthaves": [
-   "Nether Quartz für Observer",
-   "Furnace zum Trocknen",
-   "Lohnt nur, wenn ihr viel schmelzt"],
+    "Nether Quartz für Observer",
+    "Furnace zum Trocknen",
+    "Lohnt nur, wenn ihr viel schmelzt"
+   ],
    "ungeprueft": [
-   "Dass Kelp nicht in fließendes Wasser wächst und so bei Höhe 2 bleibt.",
-   "Dass der Observer am unteren Kelp-Block bei jedem Nachwachsen auslöst (Prinzip laut Wiki).",
-   "Dass Items aus der Kelp-Reihe nach oben in den Strom steigen und am Ende im Hopper landen.",
-   "Redstone Dust als Kreuz powert den Piston davor (Standardverhalten, nicht im Wiki nachgelesen)."],
+    "Dass Kelp nicht in fließendes Wasser wächst und so bei Höhe 2 bleibt.",
+    "Dass der Observer am unteren Kelp-Block bei jedem Nachwachsen auslöst (Prinzip laut Wiki).",
+    "Dass Items aus der Kelp-Reihe nach oben in den Strom steigen und am Ende im Hopper landen.",
+    "Redstone Dust als Kreuz powert den Piston davor (Standardverhalten, nicht im Wiki nachgelesen)."
+   ],
    "quellen": [
     {
      "text": "Minecraft Wiki: Tutorial Kelp farming",
@@ -1406,7 +1428,12 @@ window.FARM_DATA = {
      "text": "Minecraft Wiki: Dried Kelp Block",
      "url": "https://minecraft.wiki/w/Dried_Kelp_Block"
     }
-   ]
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=s_0d5Jw4MrM",
+    "titel": "AFK Kelp Farm in Minecraft Java 26.4+ (6000+ per hour)",
+    "kanal": "ReytGood"
+   }
   },
   {
    "id": "crops",
@@ -1464,54 +1491,58 @@ window.FARM_DATA = {
     {
      "name": "Hopper",
      "raster": [
-   ".........",
-   ".eeeeees.",
-   ".eeeeees.",
-   ".eeeeees.",
-   ".ees#ees.",
-   ".eeeeees.",
-   ".eeeeees.",
-   ".eeeeees.",
-   ".......c."]
+      ".........",
+      ".eeeeees.",
+      ".eeeeees.",
+      ".eeeeees.",
+      ".ees#ees.",
+      ".eeeeees.",
+      ".eeeeees.",
+      ".eeeeees.",
+      ".......c."
+     ]
     },
     {
      "name": "Farmland",
      "raster": [
-   "#########",
-   "#fffffff#",
-   "#fffffff#",
-   "#fffffff#",
-   "#fffwfff#",
-   "#fffffff#",
-   "#fffffff#",
-   "#fffffff#",
-   "#######.#"]
+      "#########",
+      "#fffffff#",
+      "#fffffff#",
+      "#fffffff#",
+      "#fffwfff#",
+      "#fffffff#",
+      "#fffffff#",
+      "#fffffff#",
+      "#######.#"
+     ]
     },
     {
      "name": "Pflanzen + Zaun",
      "raster": [
-   "FFFFFFFFF",
-   "FzzzzzzzF",
-   "FzzzzzzzF",
-   "FzzzzzzzF",
-   "pzzz.zzzF",
-   "FzzzzzzzF",
-   "FzzzzzzzF",
-   "FzzzzzzzF",
-   "FFFFFFFFF"]
+      "FFFFFFFFF",
+      "FzzzzzzzF",
+      "FzzzzzzzF",
+      "FzzzzzzzF",
+      "pzzz.zzzF",
+      "FzzzzzzzF",
+      "FzzzzzzzF",
+      "FzzzzzzzF",
+      "FFFFFFFFF"
+     ]
     },
     {
      "name": "Deckel über Composter",
      "raster": [
-   ".........",
-   ".........",
-   ".........",
-   ".........",
-   "#........",
-   ".........",
-   ".........",
-   ".........",
-   "........."]
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      "#........",
+      ".........",
+      ".........",
+      ".........",
+      "........."
+     ]
     }
    ],
    "schritte": [
@@ -1549,13 +1580,15 @@ window.FARM_DATA = {
     }
    ],
    "musthaves": [
-   "240 Iron für 48 Hopper",
-   "Licht 9+ für das Wachstum (Himmel oder Lampen)",
-   "Zombies fernhalten (beleuchten, Zaun)"],
+    "240 Iron für 48 Hopper",
+    "Licht 9+ für das Wachstum (Himmel oder Lampen)",
+    "Zombies fernhalten (beleuchten, Zaun)"
+   ],
    "ungeprueft": [
-   "Hopper unter Farmland sammeln Items, die auf dem Farmland liegen (Farmland ist kein voller Block; Wiki bestätigt das ausdrücklich nur für die Hopper-Minecart-Variante).",
-   "Dass der Farmer Items liegen lässt, sobald sein Inventar voll ist, statt sie zu kompostieren.",
-   "Villager können Farmland durch Springen zertrampeln (Wiki), solange mob_griefing an ist. Ob das hier stört, im Spiel prüfen."],
+    "Hopper unter Farmland sammeln Items, die auf dem Farmland liegen (Farmland ist kein voller Block; Wiki bestätigt das ausdrücklich nur für die Hopper-Minecart-Variante).",
+    "Dass der Farmer Items liegen lässt, sobald sein Inventar voll ist, statt sie zu kompostieren.",
+    "Villager können Farmland durch Springen zertrampeln (Wiki), solange mob_griefing an ist. Ob das hier stört, im Spiel prüfen."
+   ],
    "quellen": [
     {
      "text": "Minecraft Wiki: Villager",
@@ -1573,7 +1606,12 @@ window.FARM_DATA = {
      "text": "Minecraft Wiki: Hopper",
      "url": "https://minecraft.wiki/w/Hopper"
     }
-   ]
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=QXcquTk3W_k",
+    "titel": "Auto Crop Farm Minecraft 1.21+ Java | Wheat, Carrot, Potatoes, Beets",
+    "kanal": "LaZ1en Farms"
+   }
   },
   {
    "id": "breeder",
@@ -1629,44 +1667,47 @@ window.FARM_DATA = {
     {
      "name": "Boden",
      "raster": [
-   "#######",
-   "#######",
-   "#######",
-   "#######",
-   "#######",
-   "#######",
-   "#######",
-   "#######",
-   "#######",
-   "#######"]
+      "#######",
+      "#######",
+      "#######",
+      "#######",
+      "#######",
+      "#######",
+      "#######",
+      "#######",
+      "#######",
+      "#######"
+     ]
     },
     {
      "name": "Feld, Betten, Wände",
      "raster": [
-   "###p###",
-   "#ffwff#",
-   "#.....#",
-   "#.....#",
-   "#b.b.b#",
-   "#e.e.e#",
-   "###.###",
-   "F.....F",
-   "F.....F",
-   "FFFFFFF"]
+      "###p###",
+      "#ffwff#",
+      "#.....#",
+      "#.....#",
+      "#b.b.b#",
+      "#e.e.e#",
+      "###.###",
+      "F.....F",
+      "F.....F",
+      "FFFFFFF"
+     ]
     },
     {
      "name": "Pflanzen + Wand oben",
      "raster": [
-   "#######",
-   "#zz.zz#",
-   "#.....#",
-   "#.....#",
-   "#.....#",
-   "#.....#",
-   "#######",
-   ".......",
-   ".......",
-   "......."]
+      "#######",
+      "#zz.zz#",
+      "#.....#",
+      "#.....#",
+      "#.....#",
+      "#.....#",
+      "#######",
+      ".......",
+      ".......",
+      "......."
+     ]
     }
    ],
    "schritte": [
@@ -1703,18 +1744,25 @@ window.FARM_DATA = {
     }
    ],
    "musthaves": [
-   "Zombies fernhalten (beleuchten)",
-   "Betten müssen frei sein: Babys belegen sie, darum 3 Betten"],
+    "Zombies fernhalten (beleuchten)",
+    "Betten müssen frei sein: Babys belegen sie, darum 3 Betten"
+   ],
    "ungeprueft": [
-   "Babys passen durch eine 1 hohe Lücke, Erwachsene nicht (Hitbox-Höhen nicht im Wiki nachgelesen).",
-   "Babys könnten die Betten dauerhaft belegen, solange sie im Raum sind; die Lücke soll sie rausführen.",
-   "Ob ein Farmer mit nur 4 Feldern genug Carrots für das Teilen (ab 24 Nahrungspunkten) sammelt."],
+    "Babys passen durch eine 1 hohe Lücke, Erwachsene nicht (Hitbox-Höhen nicht im Wiki nachgelesen).",
+    "Babys könnten die Betten dauerhaft belegen, solange sie im Raum sind; die Lücke soll sie rausführen.",
+    "Ob ein Farmer mit nur 4 Feldern genug Carrots für das Teilen (ab 24 Nahrungspunkten) sammelt."
+   ],
    "quellen": [
     {
      "text": "Minecraft Wiki: Villager",
      "url": "https://minecraft.wiki/w/Villager"
     }
-   ]
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=oSoEW_UUsWI",
+    "titel": "BEST Villager Breeder in Minecraft 26.4+ Tutorial",
+    "kanal": "ReytGood"
+   }
   },
   {
    "id": "trading",
@@ -1749,34 +1797,38 @@ window.FARM_DATA = {
     {
      "name": "Boden",
      "raster": [
-   "#########",
-   "#########",
-   "#########",
-   "#########"]
+      "#########",
+      "#########",
+      "#########",
+      "#########"
+     ]
     },
     {
      "name": "Füße + Arbeitsblock",
      "raster": [
-   "#########",
-   "#.#.#.#.#",
-   "#j#j#j#j#",
-   "........."]
+      "#########",
+      "#.#.#.#.#",
+      "#j#j#j#j#",
+      "........."
+     ]
     },
     {
      "name": "Kopf + Handelslücke",
      "raster": [
-   "#########",
-   "l.l.l.l.l",
-   "l.l.l.l.l",
-   "........."]
+      "#########",
+      "l.l.l.l.l",
+      "l.l.l.l.l",
+      "........."
+     ]
     },
     {
      "name": "Deckel",
      "raster": [
-   "#########",
-   "#########",
-   "#########",
-   "........."]
+      "#########",
+      "#########",
+      "#########",
+      "........."
+     ]
     }
    ],
    "schritte": [
@@ -1804,12 +1856,14 @@ window.FARM_DATA = {
     }
    ],
    "musthaves": [
-   "Villager-Breeder",
-   "Paper und Books für den Librarian (Sugar Cane)",
-   "Zellen gegen Zombies abschotten"],
+    "Villager-Breeder",
+    "Paper und Books für den Librarian (Sugar Cane)",
+    "Zellen gegen Zombies abschotten"
+   ],
    "ungeprueft": [
-   "Ob der Villager über den Arbeitsblock springen kann (Lücke darüber nur 1 Block). Bei Composter/Smithing Table genauso testen.",
-   "Zombie-Heilung für Rabatte: im Wiki bestätigt, dass geheilte Villager Rabatte geben; Ablauf nicht beschrieben."],
+    "Ob der Villager über den Arbeitsblock springen kann (Lücke darüber nur 1 Block). Bei Composter/Smithing Table genauso testen.",
+    "Zombie-Heilung für Rabatte: im Wiki bestätigt, dass geheilte Villager Rabatte geben; Ablauf nicht beschrieben."
+   ],
    "quellen": [
     {
      "text": "Minecraft Wiki: Villager",
@@ -1819,7 +1873,12 @@ window.FARM_DATA = {
      "text": "Minecraft Wiki: Lectern",
      "url": "https://minecraft.wiki/w/Lectern"
     }
-   ]
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=eoIkrPqs1Hg",
+    "titel": "The ONLY Villager Trading Hall you'll ever need! - Minecraft 1.21/26.1+",
+    "kanal": "Slashpixel"
+   }
   },
   {
    "id": "honey",
@@ -1879,29 +1938,32 @@ window.FARM_DATA = {
     {
      "name": "Hopper + Chest",
      "raster": [
-   "#####",
-   "#####",
-   "#ch##",
-   "#####",
-   "#####"]
+      "#####",
+      "#####",
+      "#ch##",
+      "#####",
+      "#####"
+     ]
     },
     {
      "name": "Beehive + Observer",
      "raster": [
-   "r.r.r",
-   ".....",
-   "..Hob",
-   ".....",
-   "r.r.r"]
+      "r.r.r",
+      ".....",
+      "..Hob",
+      ".....",
+      "r.r.r"
+     ]
     },
     {
      "name": "Dispenser + Redstone",
      "raster": [
-   ".....",
-   ".....",
-   "..dxx",
-   ".....",
-   "....."]
+      ".....",
+      ".....",
+      "..dxx",
+      ".....",
+      "....."
+     ]
     }
    ],
    "schritte": [
@@ -1938,8 +2000,9 @@ window.FARM_DATA = {
     }
    ],
    "musthaves": [
-   "Bee Nest finden: in Meadows an jedem Baum, in Plains und Cherry Grove an 5 % der Bäume",
-   "Erste Honeycomb vom wilden Nest: Campfire bis 5 Blöcke darunter beruhigt die Bees, dann bei voller Stufe scheren"],
+    "Bee Nest finden: in Meadows an jedem Baum, in Plains und Cherry Grove an 5 % der Bäume",
+    "Erste Honeycomb vom wilden Nest: Campfire bis 5 Blöcke darunter beruhigt die Bees, dann bei voller Stufe scheren"
+   ],
    "ungeprueft": [
     "Dispenser oben, Hive \"nach unten\" geerntet: Wiki-Design nutzt Dispenser seitlich; von oben sollte gleich funktionieren.",
     "Redstone Dust auf dem Observer setzbar und Linie powert den Dispenser.",
@@ -1958,7 +2021,12 @@ window.FARM_DATA = {
      "text": "Minecraft Wiki: Bee Nest",
      "url": "https://minecraft.wiki/w/Bee_Nest"
     }
-   ]
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=LThgDUhlE9c",
+    "titel": "Minecraft Honey Farm 1.21.11 - 26.1+ - BEST DESIGN",
+    "kanal": "moretingz"
+   }
   },
   {
    "id": "gold",
@@ -1974,9 +2042,10 @@ window.FARM_DATA = {
     {
      "titel": "Warum nicht",
      "punkte": [
-   "Hohe Entity-Last (viele Zombified Piglins)",
-   "Großer Bau im Nether",
-   "Nutzen für euch: v. a. Bartering (Gravel, Ender Pearls), aktuell kein Engpass"]
+      "Hohe Entity-Last (viele Zombified Piglins)",
+      "Großer Bau im Nether",
+      "Nutzen für euch: v. a. Bartering (Gravel, Ender Pearls), aktuell kein Engpass"
+     ]
     }
    ],
    "ungeprueft": [
@@ -2058,47 +2127,52 @@ window.FARM_DATA = {
     {
      "name": "Sammel-Ebene",
      "raster": [
-   "........",
-   ".hhhhhhc",
-   "########",
-   ".hhhhhhc",
-   "........"]
+      "........",
+      ".hhhhhhc",
+      "########",
+      ".hhhhhhc",
+      "........"
+     ]
     },
     {
      "name": "Boden und Wasser",
      "raster": [
-   "........",
-   ".mmmmmm.",
-   "#wwwwww#",
-   ".mmmmmm.",
-   "........"]
+      "........",
+      ".mmmmmm.",
+      "#wwwwww#",
+      ".mmmmmm.",
+      "........"
+     ]
     },
     {
      "name": "Zuckerrohr pflanzen",
      "raster": [
-   ".######.",
-   ".ssssss.",
-   "........",
-   ".ssssss.",
-   ".######."]
+      ".######.",
+      ".ssssss.",
+      "........",
+      ".ssssss.",
+      ".######."
+     ]
     },
     {
      "name": "Pistons",
      "raster": [
-   ".pppppp.",
-   ".gggggg.",
-   "........",
-   ".gggggg.",
-   ".qqqqqq."]
+      ".pppppp.",
+      ".gggggg.",
+      "........",
+      ".gggggg.",
+      ".qqqqqq."
+     ]
     },
     {
      "name": "Observer",
      "raster": [
-   ".oooooo.",
-   ".gggggg.",
-   "........",
-   ".gggggg.",
-   ".uuuuuu."]
+      ".oooooo.",
+      ".gggggg.",
+      "........",
+      ".gggggg.",
+      ".uuuuuu."
+     ]
     }
    ],
    "schritte": [
@@ -2141,10 +2215,11 @@ window.FARM_DATA = {
     }
    ],
    "musthaves": [
-   "Iron: 5 Ingots je Hopper, also eher früh die Iron-Farm anzapfen",
-   "Nether Quartz für die Observer (Nether-Zugang nötig)",
-   "Mud: Water Bottle auf Dirt anwenden",
-   "Farm muss in der Simulation Distance des Servers liegen, sonst wächst nichts"],
+    "Iron: 5 Ingots je Hopper, also eher früh die Iron-Farm anzapfen",
+    "Nether Quartz für die Observer (Nether-Zugang nötig)",
+    "Mud: Water Bottle auf Dirt anwenden",
+    "Farm muss in der Simulation Distance des Servers liegen, sonst wächst nichts"
+   ],
    "quellen": [
     {
      "text": "Minecraft Wiki: Tutorial Sugar cane farming",
@@ -2152,10 +2227,327 @@ window.FARM_DATA = {
     }
    ],
    "ungeprueft": [
-   "Ganzes Layout ist ein Muster, nicht eure echte Farm und nicht im Spiel getestet",
-   "Ertrag ist eine Schätzung"],
+    "Ganzes Layout ist ein Muster, nicht eure echte Farm und nicht im Spiel getestet",
+    "Ertrag ist eine Schätzung"
+   ],
    "kategorie": "Ressourcen",
-   "brauchen": false
+   "brauchen": false,
+   "video": {
+    "url": "https://www.youtube.com/watch?v=8qBbilXqA98",
+    "titel": "Sugarcane Farm Minecraft 26.4+ [JAVA & BEDROCK]",
+    "kanal": "ReytGood"
+   }
+  },
+  {
+   "id": "ice",
+   "name": "Eisfarm (Ice, Packed Ice)",
+   "kategorie": "Ressourcen",
+   "brauchen": true,
+   "kurz": "Flaches Wasserbecken unter freiem Himmel in einem verschneiten Biom. Jede zweite Reihe ist mit Slabs abgedeckt und friert nie, sie füllt die geernteten Reihen sofort wieder auf.",
+   "geprueft": false,
+   "version": "Java 26.3",
+   "groesse": "13 × 13 × 3",
+   "rate": {
+    "text": "55 Ice pro Ernte, Nachfrieren dauert (keine Zahl gefunden)",
+    "quelle": "eigene Zählung: 5 offene Reihen × 11; Frieren läuft über Random Ticks",
+    "geprueft": false
+   },
+   "schwierigkeit": "Einfach",
+   "hinweis": "Nur in verschneiten Biomen (z. B. Snowy Taiga beim Weihnachtsdorf). Ernten nur mit Silk Touch Pickaxe, ohne Silk Touch wird Ice wieder zu Wasser und droppt nichts. 9 Ice = 1 Packed Ice, 9 Packed Ice = 1 Blue Ice. Kein Licht ≥ 10 in der Nähe.",
+   "legende": {
+    "d": {
+     "block": "Dirt",
+     "info": "Boden, beliebiger fester Block"
+    },
+    "p": {
+     "block": "Spruce Planks",
+     "info": "Rand, hält das Wasser"
+    },
+    "w": {
+     "block": "Water",
+     "info": "offene Reihe: friert zu Ice, hier ernten"
+    },
+    "u": {
+     "block": "Water",
+     "info": "abgedeckte Reihe: friert nie, füllt Lücken wieder auf"
+    },
+    "s": {
+     "block": "Spruce Slab",
+     "info": "untere Hälfte, über der abgedeckten Reihe; nimmt den Himmel weg, ihr lauft darauf"
+    }
+   },
+   "ebenen": [
+    {
+     "name": "Boden",
+     "raster": [
+      "ddddddddddddd",
+      "ddddddddddddd",
+      "ddddddddddddd",
+      "ddddddddddddd",
+      "ddddddddddddd",
+      "ddddddddddddd",
+      "ddddddddddddd",
+      "ddddddddddddd",
+      "ddddddddddddd",
+      "ddddddddddddd",
+      "ddddddddddddd",
+      "ddddddddddddd",
+      "ddddddddddddd"
+     ]
+    },
+    {
+     "name": "Becken",
+     "raster": [
+      "ppppppppppppp",
+      "puuuuuuuuuuup",
+      "pwwwwwwwwwwwp",
+      "puuuuuuuuuuup",
+      "pwwwwwwwwwwwp",
+      "puuuuuuuuuuup",
+      "pwwwwwwwwwwwp",
+      "puuuuuuuuuuup",
+      "pwwwwwwwwwwwp",
+      "puuuuuuuuuuup",
+      "pwwwwwwwwwwwp",
+      "puuuuuuuuuuup",
+      "ppppppppppppp"
+     ]
+    },
+    {
+     "name": "Abdeckung",
+     "raster": [
+      ".............",
+      ".sssssssssss.",
+      ".............",
+      ".sssssssssss.",
+      ".............",
+      ".sssssssssss.",
+      ".............",
+      ".sssssssssss.",
+      ".............",
+      ".sssssssssss.",
+      ".............",
+      ".sssssssssss.",
+      "............."
+     ]
+    }
+   ],
+   "schritte": [
+    {
+     "ebene": 0,
+     "titel": "Platz wählen",
+     "text": "Offene Fläche im verschneiten Biom, nichts darüber (Bäume, Dächer). Fackeln und Lanterns mehr als ein paar Blöcke weg, Licht ab 10 verhindert Frieren."
+    },
+    {
+     "ebene": 0,
+     "titel": "Boden",
+     "text": "13 × 13 Boden aus beliebigen festen Blöcken."
+    },
+    {
+     "ebene": 1,
+     "titel": "Rand",
+     "text": "Ring aus Spruce Planks, 1 hoch. Innen bleibt ein Becken 11 × 11, 1 tief."
+    },
+    {
+     "ebene": 1,
+     "titel": "Wasser",
+     "text": "In jeder Reihe jeden zweiten Block Wasser setzen. Die Lücken dazwischen werden von selbst zu Quellen (zwei Nachbar-Quellen)."
+    },
+    {
+     "ebene": 2,
+     "titel": "Abdeckung",
+     "text": "Über jede zweite Reihe (die mit u) Spruce Slabs in der unteren Hälfte. Darunter friert nichts, weil der Himmel fehlt."
+    },
+    {
+     "ebene": 1,
+     "titel": "Ernten",
+     "text": "Warten, bis die offenen Reihen zugefroren sind. Mit Silk Touch abbauen. Jede Lücke hat oben und unten eine Quelle und wird sofort wieder Wasser, das neu friert."
+    }
+   ],
+   "extras": [
+    {
+     "item": "Silk Touch Pickaxe",
+     "anzahl": 1,
+     "info": "Pflicht, sonst gibt es kein Ice"
+    }
+   ],
+   "musthaves": [
+    "Verschneites Biom (beim Weihnachtsdorf vorhanden)",
+    "Silk Touch Pickaxe",
+    "Wasser-Eimer"
+   ],
+   "ungeprueft": [
+    "Dass die offenen Reihen vom Rand her durchfrieren (Wiki: Wasser friert nur neben einem Nicht-Wasser-Block; Ice selbst zählt dann als Nachbar). Layout selbst angepasst.",
+    "Wie schnell es nachfriert. Hängt von randomTickSpeed ab und läuft nur, wenn jemand in der Nähe ist.",
+    "Ob Spruce Slabs als Abdeckung reichen (Wiki: Wasser braucht direkte Sicht zum Himmel zum Frieren)."
+   ],
+   "quellen": [
+    {
+     "text": "Minecraft Wiki: Tutorial:Ice farming",
+     "url": "https://minecraft.wiki/w/Tutorial:Ice_farming"
+    },
+    {
+     "text": "Minecraft Wiki: Ice",
+     "url": "https://minecraft.wiki/w/Ice"
+    },
+    {
+     "text": "Minecraft Wiki: Packed Ice",
+     "url": "https://minecraft.wiki/w/Packed_Ice"
+    },
+    {
+     "text": "Minecraft Wiki: Blue Ice",
+     "url": "https://minecraft.wiki/w/Blue_Ice"
+    },
+    {
+     "text": "Minecraft Wiki: Water (Quellen)",
+     "url": "https://minecraft.wiki/w/Water"
+    }
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=wVn4T7OcRkA",
+    "titel": "Minecraft Ice Farm Java 1.21.10",
+    "kanal": "MC Farmz"
+   }
+  },
+  {
+   "id": "smelter",
+   "name": "Ofen-Reihe (8 Furnaces)",
+   "kategorie": "Ressourcen",
+   "brauchen": true,
+   "kurz": "Acht Furnaces nebeneinander. Oben Kisten mit Erz oder Sand, hinten Kisten mit Brennstoff, unten sammeln Hopper alles in eine Kiste. Schmilzt 8-mal so schnell wie ein Ofen.",
+   "geprueft": false,
+   "version": "Java 26.3",
+   "groesse": "9 × 3 × 4",
+   "rate": {
+    "text": "bis 48 Items pro Minute",
+    "quelle": "Minecraft Wiki: 1 Item pro 10 s je Furnace, × 8",
+    "geprueft": false
+   },
+   "schwierigkeit": "Einfach",
+   "hinweis": "Hopper von oben füllt das Schmelzfach, Hopper von der Seite das Brennstofffach, Hopper unten zieht das Ergebnis. Brennstoff: Block of Coal 80 Items, Dried Kelp Block 20 (passt zur Kelp-Farm), Lava Bucket 100. Für Stone Bricks: Cobblestone rein, Stone raus. Vereinfachte Form des verbreiteten \"Super Smelter\".",
+   "legende": {
+    "h": {
+     "block": "Hopper",
+     "dir": "O",
+     "info": "Ausgabe, Kette nach Osten in die Kiste"
+    },
+    "c": {
+     "block": "Chest",
+     "info": "Ergebnis-Kiste, im Boden versenkt"
+    },
+    "f": {
+     "block": "Hopper",
+     "dir": "S",
+     "info": "Brennstoff, zeigt von hinten in den Furnace"
+    },
+    "F": {
+     "block": "Furnace",
+     "dir": "S",
+     "info": "Front zu euch"
+    },
+    "v": {
+     "block": "Hopper",
+     "info": "zeigt nach unten in den Furnace (Schmelzfach)"
+    },
+    "k": {
+     "block": "Chest",
+     "info": "Brennstoff-Kiste (je 2 nebeneinander = Doppelkiste)"
+    },
+    "i": {
+     "block": "Chest",
+     "info": "Eingabe-Kiste für Erz, Sand, Cobblestone"
+    }
+   },
+   "ebenen": [
+    {
+     "name": "Ausgabe (im Boden)",
+     "raster": [
+      ".........",
+      "hhhhhhhhc",
+      "........."
+     ]
+    },
+    {
+     "name": "Furnaces",
+     "raster": [
+      "ffffffff.",
+      "FFFFFFFF.",
+      "........."
+     ]
+    },
+    {
+     "name": "Hopper oben",
+     "raster": [
+      "kkkkkkkk.",
+      "vvvvvvvv.",
+      "........."
+     ]
+    },
+    {
+     "name": "Eingabe-Kisten",
+     "raster": [
+      ".........",
+      "iiiiiiii.",
+      "........."
+     ]
+    }
+   ],
+   "schritte": [
+    {
+     "ebene": 0,
+     "titel": "Ausgabe",
+     "text": "Graben 9 lang, 1 tief. 8 Hopper als Kette nach Osten, am Ende eine Chest. Hopper so setzen: mit Shift auf den nächsten Hopper klicken."
+    },
+    {
+     "ebene": 1,
+     "titel": "Furnaces",
+     "text": "8 Furnaces auf die Hopper, Front zu euch (Süden)."
+    },
+    {
+     "ebene": 1,
+     "titel": "Brennstoff-Hopper",
+     "text": "Hinter jeden Furnace einen Hopper, der in den Furnace zeigt. Von der Seite landet nur Brennstoff im Brennstofffach."
+    },
+    {
+     "ebene": 2,
+     "titel": "Eingabe-Hopper",
+     "text": "Auf jeden Furnace einen Hopper, der nach unten zeigt. Auf die Brennstoff-Hopper Chests."
+    },
+    {
+     "ebene": 3,
+     "titel": "Eingabe-Kisten",
+     "text": "Chests auf die oberen Hopper. Items gleichmäßig auf die 4 Doppelkisten verteilen, jeder Hopper zieht aus der Kiste über sich."
+    }
+   ],
+   "extras": [],
+   "musthaves": [
+    "120 Iron Ingots (24 Hopper × 5)",
+    "Brennstoff: Block of Coal oder Dried Kelp Block"
+   ],
+   "ungeprueft": [
+    "Verteilung: Items liegen nur in der Kiste über dem jeweiligen Hopper. Wer alles in eine Kiste legt, nutzt nur 2 Furnaces. Automatische Verteilung (Hopper-Minecart) ist hier nicht drin.",
+    "Erfahrungspunkte: laut Wiki bleiben sie im Furnace gespeichert, wenn Hopper das Ergebnis ziehen. Wie man sie am besten abholt, ist nicht geprüft."
+   ],
+   "quellen": [
+    {
+     "text": "Minecraft Wiki: Furnace",
+     "url": "https://minecraft.wiki/w/Furnace"
+    },
+    {
+     "text": "Minecraft Wiki: Hopper",
+     "url": "https://minecraft.wiki/w/Hopper"
+    },
+    {
+     "text": "Minecraft Wiki: Fuel",
+     "url": "https://minecraft.wiki/w/Fuel"
+    }
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=9vLe0buvKM8",
+    "titel": "The EASIEST Furnace Array in Minecraft Java 1.21+ (Tutorial)",
+    "kanal": "UForced",
+    "hinweis": "Mit automatischer Verteilung, mehr als unsere einfache Reihe."
+   }
   }
  ],
  "top10": [

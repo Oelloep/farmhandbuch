@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Farm-Handbuch</title>
+<title>Server-Wiki</title>
 <meta name="claude:search" content="Internes Bauhandbuch für einen Survival-Server: Farmen mit Bauplänen Ebene für Ebene in Draufsicht und drehbarer 3D-Ansicht, Schritt-für-Schritt-Anleitung, Materialliste und Rohstoffe, dazu Bau- und Interieur-Tipps, Lifehacks und eine Top-10-Liste verbreiteter Farmen. Grüne Kopfleiste, Pixel-Schrift, Blöcke mit eigenen Pixeltexturen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
@@ -12,12 +12,14 @@
 <body>
 <header>
   <div class="wrap">
-    <div class="top"><h1>Farm-Handbuch</h1><span>Für Öllöp, Emma und Sibbe: was wie gebaut wird</span></div>
+    <div class="top"><h1><a href="#start">Server-Wiki</a></h1><span>Farmen, Baupläne und Wissen für unseren Minecraft-Server</span>
+      <div class="suche" id="suche" role="search"><input type="search" id="q-all" placeholder="Suchen … (Taste /)" aria-label="Im ganzen Wiki suchen" autocomplete="off"><div class="qres" id="q-res" role="listbox" hidden></div></div></div>
     <nav aria-label="Bereiche">
+      <button data-go="start" id="n-start">Start</button>
       <button data-go="farmen" id="n-farmen">Farmen</button>
-      <button data-go="tipps" id="n-tipps">Tipps</button>
-      <button data-go="top10" id="n-top10">Top 10</button>
-      <button data-go="weihnachtsdorf" id="n-weihnachtsdorf">Weihnachtsdorf <small>später</small></button>
+      <button data-go="bauen" id="n-bauen">Bauen</button>
+      <button data-go="weihnachtsdorf" id="n-weihnachtsdorf">Weihnachtsdorf</button>
+      <button data-go="wissen" id="n-wissen">Wissen</button>
       <button data-go="base" id="n-base">Base <small>später</small></button>
     </nav>
   </div>
@@ -26,12 +28,30 @@
 <main class="wrap" id="main"><p>Lädt …</p></main>
 <footer>
   <div class="wrap">
-    <p>Stand 14.12.2026 · Java 26.3 · Inhalte pflegen: <code>data/farms.js</code> und <code>data/tipps.js</code>, Anleitung in der README.</p>
+    <p>Stand 16.12.2026 · Java 26.3 · Inhalte pflegen: <code>data/farms.js</code>, <code>data/tipps.js</code> und <code>data/weihnachten.js</code> (Dorf-Lageplan und Status: <code>data/dorf.js</code>), Anleitung in der README.</p>
   </div>
 </footer>
 <script src="data/farms.js"></script>
 <script src="data/tipps.js"></script>
+<script src="data/weihnachten.js"></script>
+<script src="data/wiki.js"></script>
+<script src="data/dorf.js"></script>
 <script src="assets/textures.js"></script>
+<script src="assets/extratex.js"></script>
+<script src="assets/geo.js"></script>
+<script src="assets/xmas.js"></script>
+<script src="assets/santa-model.js"></script>
+<script src="assets/santa.js"></script>
+<script src="assets/haeuser.js"></script>
+<script src="assets/rennbahn.js"></script>
+<script src="assets/medieval.js"></script>
+<script src="assets/dorfbauten.js"></script>
+<script src="assets/dorf.js"></script>
+<script src="assets/paletten.js"></script>
+<script src="assets/deko.js"></script>
+<script src="assets/wiki.js"></script>
+<script src="assets/thumbs.js"></script>
+<script src="assets/suche.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>
