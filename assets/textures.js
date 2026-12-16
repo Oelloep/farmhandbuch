@@ -86,7 +86,25 @@ window.TEX = (() => {
   const lgGlass = tglass("rgba(150,150,150,.5)", "#b0b0b0");
   const shelfT = planks("#6e4f30", "#553a22"), shelfS = mk(p => { fill(p, "#6e4f30", 0.1); for (let x = 0; x < S; x++) { p(x, 0, "#45301c"); p(x, 7, "#45301c"); p(x, 8, "#45301c"); p(x, 15, "#45301c"); } fill(p, "#2a1d10", 0, 1, 1, 15, 7); fill(p, "#2a1d10", 0, 1, 9, 15, 15); });
   const lever = mk(p => { fill(p, "#7d7d79", 0.1, 5, 10, 11, 16); for (let y = 2; y < 11; y++) { p(7, y, "#8a6a3c"); p(8, y, "#6b5230"); } });
+  const brick = mk(p => { fill(p, "#9a4f3c", 0.12); for (let y = 0; y < S; y += 4) for (let x = 0; x < S; x++) p(x, y, "#c9c2b8"); for (let y = 0; y < S; y++) { const o = (y >> 2) % 2 ? 4 : 0; p((o) % S, y, "#c9c2b8"); p((o + 8) % S, y, "#c9c2b8"); } });
+  const terra = solid("#985e43", 0.06), bTerra = solid("#4d3323", 0.08), wConc = solid("#cfd5d6", 0.03), coalB = solid("#161616", 0.15), oTerra = solid("#a1531f", 0.06);
+  const bWool = wool("#141519"), brWool = wool("#724728"), limeW = wool("#70b919"), lbW = wool("#3aafd9"), pkW = wool("#ed8dac");
+  const candle = mk(p => { fill(p, "#e8e2cf", 0.05, 6, 6, 10, 16); p(8, 4, "#333"); p(8, 2, "#ffb43a"); p(8, 3, "#ffd34a"); });
   const blocks = {
+    "Bricks": { top: brick, side: brick },
+    "Terracotta": { top: terra, side: terra },
+    "Brown Terracotta": { top: bTerra, side: bTerra },
+    "Orange Terracotta": { top: oTerra, side: oTerra },
+    "White Concrete": { top: wConc, side: wConc },
+    "White Concrete Stairs": { top: wConc, side: wConc },
+    "Block of Coal": { top: coalB, side: coalB },
+    "Black Wool": { top: bWool, side: bWool },
+    "Brown Wool": { top: brWool, side: brWool },
+    "Lime Wool": { top: limeW, side: limeW },
+    "Light Blue Wool": { top: lbW, side: lbW },
+    "Pink Wool": { top: pkW, side: pkW },
+    "Spruce Fence": { top: spruce, side: spruce, post: true, icon: spruce },
+    "Candle": { top: candle, side: candle, plant: true, icon: candle },
     "Purpur Block": { top: purpur, side: purpur },
     "Light Blue Terracotta": { top: lbTerra, side: lbTerra },
     "Orange Concrete": { top: oConc, side: oConc },
@@ -113,7 +131,7 @@ window.TEX = (() => {
     "Yellow Carpet": { top: yWool, side: yWool, flat: true },
     "Spruce Log": { top: logTop, side: logSide },
     "Spruce Leaves": { top: leaves, side: leaves },
-    "Gold Block": { top: gold, side: gold },
+    "Block of Gold": { top: gold, side: gold },
     "Light Gray Stained Glass": { top: lgGlass, side: lgGlass, alpha: 0.85 },
     "Spruce Shelf": { top: shelfT, side: shelfS, icon: shelfS },
     "Lever": { top: lever, side: lever, plant: true, icon: lever },
@@ -121,7 +139,7 @@ window.TEX = (() => {
     "Light Blue Stained Glass": { top: lbGlass, side: lbGlass, alpha: 0.85 },
     "Snow Block": { top: snowB, side: snowB },
     "Packed Ice": { top: pIce, side: pIce },
-    "Quartz Block": { top: qtz, side: qtz },
+    "Block of Quartz": { top: qtz, side: qtz },
     "Spruce Planks": { top: spruce, side: spruce },
     "Oak Planks": { top: oak, side: oak },
     "Stone": { top: stoneT, side: stoneT },

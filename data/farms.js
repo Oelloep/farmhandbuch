@@ -1201,7 +1201,7 @@ window.FARM_DATA = {
     {
      "ebene": 3,
      "titel": "Golem und Käfig",
-     "text": "In der 2 × 2 Mitte den Iron Golem bauen (4 Iron Blocks in T-Form + Carved Pumpkin), dann den Glas-Käfig 3 hoch drumherum. Die Decke schließt ihn oben."
+     "text": "In der 2 × 2 Mitte den Iron Golem bauen (4 Blocks of Iron in T-Form + Carved Pumpkin), dann den Glas-Käfig 3 hoch drumherum. Die Decke schließt ihn oben."
     },
     {
      "ebene": 6,
@@ -1211,7 +1211,7 @@ window.FARM_DATA = {
    ],
    "extras": [
     {
-     "item": "Iron Block",
+     "item": "Block of Iron",
      "anzahl": 4,
      "info": "Körper des Iron Golem"
     },

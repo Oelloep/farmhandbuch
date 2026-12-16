@@ -9,11 +9,11 @@ window.SANTA_VIEW = (() => {
   const INFO = {
     "White Stained Glass": "Kuppelglas", "Light Blue Terracotta": "Rahmen außen (blaugrau)", "Purpur Block": "Rahmen innen (lila)", "Snow Block": "Schneehaube, schmilzt nicht",
     "Orange Concrete": "Boden / Gesims", "Ochre Froglight": "Leuchtende Mitte der Sternwaage", "Heavy Core": "Gewicht auf der Waage",
-    "Orange Concrete Stairs": "Dach, Stufe zeigt nach außen-unten (neu in 26.3)", "Yellow Concrete Slab": "Türstufe, untere Hälfte (neu in 26.3)",
+    "Orange Concrete Stairs": "Dachtreppe, hohe Seite zum First (neu in 26.3)", "Yellow Concrete Slab": "Türstufe, untere Hälfte (neu in 26.3)",
     "Pink Concrete Slab": "Tastatur (neu in 26.3)", "Light Gray Concrete Slab": "Hocker, Cushion obendrauf (neu in 26.3)",
     "Light Blue Concrete Stairs": "Zackenkante der Werkbank (neu in 26.3)", "Lever": "Hebel an der Wand links neben der Tür",
     "Hopper": "Die drei „Löcher“ im Seitenkasten", "Spruce Shelf": "Regal, Spielzeug hineinlegen", "White Carpet": "Bauplan auf der Werkbank",
-    "Spruce Leaves": "Selbst gesetzte Blätter verrotten nicht", "Gold Block": "Baumspitze", "Green Terracotta": "Tannen-Muster", "Light Gray Stained Glass": "Ovale Fenster"
+    "Spruce Leaves": "Selbst gesetzte Blätter verrotten nicht", "Block of Gold": "Baumspitze", "Green Terracotta": "Tannen-Muster", "Light Gray Stained Glass": "Ovale Fenster"
   };
 
   function selModel(){
@@ -37,12 +37,13 @@ window.SANTA_VIEW = (() => {
       <li>Nach Screenshots aus der Serie frei nachempfunden. Echte Maße gibt es nicht, Farben und Proportionen sind meine Übersetzung in Blöcke.</li>
       <li>Nichts davon ist im Spiel gebaut. Kuppel und Teile sind automatisch auf Überschneidungen geprüft, Optik und Begehbarkeit nicht.</li>
       <li>Stairs, Lever und Shelf haben eine Richtung, die der Plan nur beschreibt (Block antippen).</li>
+      <li>Monster wie Zombies spawnen bei Licht 0. Die Kuppel ist innen groß, deshalb den Boden zusätzlich beleuchten. Wie dunkel es unter dem Glas nachts wirklich wird, ist nicht getestet.</li>
     </ul></div>
     <div class="seg" role="group" aria-label="Größe">${window.SANTA.SIZES.map(s => `<button data-size="${s}" aria-pressed="${s === size}">Ø ${s}</button>`).join("")}</div>
     <div class="facts" style="margin-top:14px" id="s-facts"></div>
     <h2 class="sec">Ansichten</h2>
     <div class="cols" style="margin-top:0">
-      <div class="panel"><h3>Von Süden (Eingang)</h3><canvas id="s-south" class="elev" role="img" aria-label="Ansicht von Süden"></canvas><p class="note">Band auf etwa einem Drittel der Höhe, darüber Zacken mit Punkten, darunter Sechseck-Rahmen. Oben Schnee.</p></div>
+      <div class="panel"><h3>Von Süden (Eingang)</h3><canvas id="s-south" class="elev" role="img" aria-label="Ansicht von Süden"></canvas><p class="note">Band etwas über der halben Höhe, darüber Zacken mit Punkten, darunter Sechseck-Rahmen. Oben Schnee.</p></div>
       <div class="panel"><h3>Grundriss innen</h3><canvas id="s-plan" class="elev" role="img" aria-label="Grundriss"></canvas><p class="note">Norden oben. Zahlen siehe Liste unten, Eingang im Süden.</p></div>
     </div>
     <h2 class="sec">Schichtplan</h2>
@@ -172,7 +173,8 @@ window.SANTA_VIEW = (() => {
     draw("s-plan", W, D, (g, cs) => {
       g.fillStyle = "#f4f1ea"; g.fillRect(0, 0, W * cs, D * cs);
       const top = {}; IN.each((x, y, z, b) => { const k = x + "," + z; if (!top[k] || top[k][0] < y) top[k] = [y, b]; });
-      for (const k in top) { const [x, z] = k.split(",").map(Number); g.drawImage(window.HB.tex(top[k][1]).top, (x - B.x0) * cs, (z - B.z0) * cs, cs, cs); }
+      for (const k in top) { const [x, z] = k.split(",").map(Number); g.globalAlpha = top[k][0] === 0 ? 0.4 : 1; g.drawImage(window.HB.tex(top[k][1]).top, (x - B.x0) * cs, (z - B.z0) * cs, cs, cs); }
+      g.globalAlpha = 1;
       P.ALL.each((x, y, z, b) => { if (y === 1 && (b === "White Stained Glass" || b === "Light Blue Terracotta")) { g.fillStyle = "rgba(60,70,110,.8)"; g.fillRect((x - B.x0) * cs, (z - B.z0) * cs, cs, cs); } });
       g.font = `700 ${Math.max(11, cs * 1.6)}px "Nunito Sans",sans-serif`; g.textAlign = "center"; g.textBaseline = "middle";
       P.teile.filter(t => !["huelle", "boden"].includes(t.id)).forEach((t, i) => {
@@ -198,9 +200,9 @@ window.SANTA_VIEW = (() => {
     const { esc } = window.HB, M = selModel(), cnt = M.count(), k = sel === "geschenke" ? P.teile.filter(t => t.id.startsWith("geschenk")).length : 1;
     document.getElementById("s-matname").textContent = sel === "alle" ? "(alles)" : k > 1 ? `(für alle ${k})` : "(dieses Teil)";
     const rows = Object.entries(cnt).map(([b, n]) => [b, n * k]).sort((a, b) => b[1] - a[1]);
-    const extra = { maschine: [], computer: ["Gray Cushion", 1], werkbank: ["Gray Cushion", 1], pack: ["Spielzeug zum Hineinlegen", "nach Lust"] }[sel];
+    const extra = { maschine: [], computer: ["Cushion (grau)", 1], werkbank: ["Cushion (grau)", 1], pack: ["Spielzeug zum Hineinlegen", "nach Lust"] }[sel];
     document.getElementById("s-mat").innerHTML = `<table><tbody>${rows.map(([b, n]) => `<tr><td><i class="mi" style="background-image:url(${window.HB.icon(b)})"></i>${esc(b)}</td><td><small>${esc(INFO[b] || "")}</small></td><td class="n">${de(n)}</td><td class="n"><small>${n >= 64 ? stacks(n) : ""}</small></td></tr>`).join("")}
-      ${sel === "alle" ? `<tr><td>Gray Cushion</td><td><small>2 Hocker, neu in 26.3, aus 3 Wool Slabs</small></td><td class="n">2</td><td></td></tr>` : extra && extra.length ? `<tr><td>${esc(extra[0])}</td><td></td><td class="n">${esc(extra[1])}</td><td></td></tr>` : ""}</tbody></table>
+      ${sel === "alle" ? `<tr><td>Cushion (grau)</td><td><small>2 Hocker, neu in 26.3, aus 3 Wool Slabs</small></td><td class="n">2</td><td></td></tr>` : extra && extra.length ? `<tr><td>${esc(extra[0])}</td><td></td><td class="n">${esc(extra[1])}</td><td></td></tr>` : ""}</tbody></table>
       <p class="note">Aus dem Modell gezählt, ohne Reserve. Concrete aus Concrete Powder mit Wasser.</p>`;
   }
   function steps(){
@@ -213,7 +215,7 @@ window.SANTA_VIEW = (() => {
       ["Schneehaube", "huelle", ys, "Snow Block außen auf die oberen Schichten. Snow Blocks schmelzen nicht, Schneeschichten (Snow) schon."],
       ["Spielzeugmaschine", "maschine", 0, "Zuerst, weil sie am höchsten ist und Gerüst braucht. Tür nach Süden."],
       ["Tannen", "baum1", 0, "Vom Stamm aus nach oben, Girlanden während des Baus mitsetzen."],
-      ["Computer, Werkbank, Packstation", "computer", 0, "Kleine Teile zum Schluss, dazu Cushions auf die Hocker."],
+      ["Computer, Werkbank, Packstation", "computer", 0, "Kleine Teile zum Schluss, dazu Cushions auf die Hocker. Danach Licht verteilen, etwa Froglights im Boden oder Lanterns, damit drinnen nichts spawnt."],
       ["Geschenke", "geschenke", 0, "Verteilen, wo noch Platz ist."]
     ];
     const ol = document.getElementById("s-steps");

@@ -265,6 +265,7 @@ function route(){
     else if (h === "top10") viewTop();
     else if (h === "weihnachtsdorf") window.XMAS_VIEW.hub();
     else if (h === "xmas-santa") { document.title = "Weihnachtsmann-Kuppel · Farm-Handbuch"; window.SANTA_VIEW.view(); }
+    else if (h === "xmas-deko") { document.title = "Deko-Baupläne · Farm-Handbuch"; window.DEKO_VIEW.view(); }
     else if (h === "xmas-kuppel") { document.title = "Kuppel-Generator · Farm-Handbuch"; window.XMAS_VIEW.kuppel(); }
     else if (h === "base") viewSoon("Base", "Treehouse, Glaskuppel, Höhle und Lager folgen später.");
     else viewFarmen();

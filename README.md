@@ -10,6 +10,10 @@ Reines HTML, CSS und JavaScript, ohne Build-Schritt. Läuft lokal per Doppelklic
 - `assets/textures.js`: eigene 16×16-Pixeltexturen, per Code gezeichnet (keine Spieldateien)
 - `data/farms.js`: alle Farmen (hier pflegen)
 - `data/tipps.js`: Tipps (hier pflegen)
+- `data/weihnachten.js`: Weihnachtsdorf (Steckbrief, Werkzeuge, Tipps, eigene Baupläne in `bauten`, gleiches Format wie Farmen)
+- `assets/geo.js` + `assets/xmas.js`: Weihnachtsdorf-Übersicht und Kuppel-Generator (`#xmas-kuppel`)
+- `assets/santa-model.js` + `assets/santa.js`: Weihnachtsmann-Kuppel (`#xmas-santa`), Modell wird im Browser gerechnet
+- `assets/deko.js`: Deko-Baupläne (`#xmas-deko`)
 
 ## Eine Farm hinzufügen
 In `data/farms.js` einen Eintrag in `farms` ergänzen.

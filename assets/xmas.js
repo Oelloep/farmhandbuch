@@ -7,7 +7,7 @@ window.XMAS_VIEW = (() => {
     "Light Blue Stained Glass": { roh: n => { const b = Math.ceil(n / 8); return { "Sand": b * 8, "Light Blue Dye": b, "Coal (Brennstoff)": b }; }, hint: "8 Glass + 1 Dye ergeben 8 Stained Glass." },
     "Snow Block": { roh: n => ({ "Snowball": n * 4 }), hint: "4 Snowballs ergeben 1 Snow Block. Ein Snow Golem in einer Snowy Taiga liefert Snowballs." },
     "Packed Ice": { roh: n => ({ "Ice": n * 9 }), hint: "9 Ice ergeben 1 Packed Ice. Ice nur mit Silk Touch abbauen." },
-    "Quartz Block": { roh: n => ({ "Nether Quartz": n * 4 }), hint: "4 Nether Quartz ergeben 1 Quartz Block." },
+    "Block of Quartz": { roh: n => ({ "Nether Quartz": n * 4 }), hint: "4 Nether Quartz ergeben 1 Block of Quartz." },
     "Spruce Planks": { roh: n => ({ "Spruce Log": Math.ceil(n / 4) }), hint: "1 Log ergibt 4 Planks." },
     "Stone Bricks": { roh: n => ({ "Cobblestone": n, "Coal (Brennstoff)": Math.ceil(n / 8) }), hint: "Cobblestone zu Stone schmelzen, dann im Stonecutter 1 zu 1 in Stone Bricks." }
   };
@@ -43,8 +43,9 @@ window.XMAS_VIEW = (() => {
       <h3>${esc(w.name)}</h3><p>${esc(w.kurz)}</p>
       <span class="row"><span class="badge${w.status === "fertig" ? "" : " no"}">${esc(w.status)}</span></span></${w.id ? "a" : "div"}>`).join("")}</div>
     <h2 class="sec">Bauanleitungen und Ideen</h2>
-    <div class="cards">${X.bereiche.map(b => `<div class="card off"><h3>${esc(b.name)}</h3><p>${esc(b.kurz)}</p><span class="row"><span class="badge no">${esc(b.status)}</span></span></div>`).join("")}
+    <div class="cards">${X.bereiche.map(b => `<${b.id ? `a href="#${esc(b.id)}"` : "div"} class="card${b.id ? "" : " off"}"><h3>${esc(b.name)}</h3><p>${esc(b.kurz)}</p><span class="row"><span class="badge no">${esc(b.status)}</span></span></${b.id ? "a" : "div"}>`).join("")}
       ${X.bauten.map(f => `<a class="card" href="#bau-${esc(f.id)}"><h3>${esc(f.name)}</h3><p>${esc(f.kurz)}</p><span class="row"><span class="badge">Bauplan</span><span class="badge no">ungeprüft</span></span></a>`).join("")}</div>
+    ${(X.tipps || []).map(k => `<h2 class="sec">${esc(k.kategorie)}</h2><div class="tips">${k.eintraege.map(t => `<div class="tip"><h3>${esc(t.titel)}</h3><p>${esc(t.text)}</p>${t.quelle ? `<a href="${esc(t.quelle.url)}" target="_blank" rel="noopener">${esc(t.quelle.text)}</a>` : ""}</div>`).join("")}</div>`).join("")}
     <h2 class="sec">Dorf-Steckbrief</h2>
     <div class="panel"><table><tbody>${X.steckbrief.map(s => `<tr><td style="width:9em"><strong>${esc(s.k)}</strong></td><td>${esc(s.v)}</td></tr>`).join("")}</tbody></table>
       <p class="note">Stand der Planung vom 14.12.2026. Maße sind Vorschläge.</p></div>`;

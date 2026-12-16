@@ -193,7 +193,7 @@
   }
 
   // ---------- Geschmückte Tanne ----------
-  function tanne(H){
+  function tanne(H, deko = true){
     const M = new Model(), Rm = Math.max(3, Math.round(H * 0.3));
     for (let y = 1; y <= H - 1; y++) M.set(0, y, 0, "Spruce Log");
     const surf = [];
@@ -209,13 +209,13 @@
     // Zwei Girlanden als Spirale (gelb und rot), Kugeln verteilt
     const pitch = 5;
     seed = H * 97 + 13;
-    for (const [x, y, z, a] of surf) {
+    if (deko) for (const [x, y, z, a] of surf) {
       const s = ((y - (a / (2 * Math.PI)) * pitch) % pitch + pitch) % pitch;
       if (s < 0.9) M.set(x, y, z, "Yellow Wool");
       else if (Math.abs(s - pitch / 2) < 0.45) M.set(x, y, z, "Red Wool");
       else if (rnd() < 0.08) M.set(x, y, z, ["Red Concrete", "Purple Concrete", "Light Blue Concrete"][Math.floor(rnd() * 3)]);
     }
-    M.set(0, H + 1, 0, "Gold Block");
+    if (deko) M.set(0, H + 1, 0, "Block of Gold");
     return M;
   }
 
@@ -245,7 +245,7 @@
     add("computer", "Computer-Platz", computer(), c + S.computer[0], c + S.computer[1], 0, "Rosa Rundbildschirm auf Birkentisch, Hocker davor.");
     add("werkbank", "Werkbank", werkbank(), c + S.werkbank[0], c + S.werkbank[1], 0, "Hellblauer Tisch mit Bauplan (White Carpet), Hocker davor.");
     add("pack", "Packstation mit Regal", packstation(), c + S.pack[0], c + S.pack[1], 0, "Regal (Spruce Shelf) für Spielzeug, roter Ständer mit Papierrolle.");
-    S.baeume.forEach(([x, z, h], i) => add("baum" + (i + 1), `Tanne ${i + 1} (${h + 1} hoch)`, tanne(h), c + x, c + z, 0, "Spruce Leaves mit gelber und roter Girlande, bunte Kugeln, Gold Block als Spitze."));
+    S.baeume.forEach(([x, z, h], i) => add("baum" + (i + 1), `Tanne ${i + 1} (${h + 1} hoch)`, tanne(h), c + x, c + z, 0, "Spruce Leaves mit gelber und roter Girlande, bunte Kugeln, Block of Gold als Spitze."));
     const farben = [["Light Blue Concrete", "Red Wool"], ["Red Concrete", "Yellow Wool"], ["Light Blue Concrete", "Red Wool"], ["Red Concrete", "Yellow Wool"]];
     S.geschenke.forEach(([x, z], i) => add("geschenk" + (i + 1), `Geschenk ${i + 1}`, geschenk(...farben[i % 4]), c + x, c + z, 0, "3 × 3 Geschenk mit Schleife."));
     const ALL = new Model();
@@ -253,7 +253,7 @@
     return { d, c, o, teile, ALL };
   }
 
-  const api = { build, Model, SIZES: Object.keys(SIZES).map(Number) };
+  const api = { build, Model, tanne, geschenk, SIZES: Object.keys(SIZES).map(Number) };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.SANTA = api;
 })(typeof window !== "undefined" ? window : globalThis);

@@ -1,0 +1,158 @@
+/* Deko-Baupläne fürs Weihnachtsdorf (#xmas-deko) mit kleinem Schicht- und 3D-Viewer.
+   Modelle sind frei entworfen, nicht im Spiel getestet. Vorderseite = Süden. */
+window.DEKO_VIEW = (() => {
+  const Model = () => new window.SANTA.Model();
+  // Ebenen als Textzeilen: von unten nach oben, Zeilen von Nord nach Süd
+  const fromRows = (leg, layers) => { const M = Model(); layers.forEach((rows, y) => rows.forEach((r, z) => [...r].forEach((ch, x) => { if (leg[ch]) M.set(x, y + 1, z, leg[ch]); }))); return M; };
+
+  function schneemann(){
+    const S = "Snow Block", L = { S, C: "Block of Coal", N: "Orange Terracotta", R: "Red Wool", B: "Black Wool", F: "Spruce Fence" };
+    return fromRows(L, [
+      [".SSS.", "SSSSS", "SSSSS", "SSSSS", ".SSS."],
+      [".SSS.", "SSSSS", "SSSSS", "SSSSS", ".SSS."],
+      [".....", ".SSS.", ".SSS.", ".SCS.", "....."],
+      [".....", ".RRR.", "FRRRF", ".RRR.", "...R."],
+      [".....", ".SSS.", ".SSS.", ".CSC.", "..N.."],
+      [".....", ".SSS.", ".SSS.", ".SSS.", "....."],
+      [".....", ".BBB.", ".BBB.", ".BBB.", "....."],
+      [".....", ".....", "..R..", ".....", "....."],
+      [".....", ".....", "..B..", ".....", "....."]
+    ]);
+  }
+  function rentier(){
+    const L = { B: "Brown Terracotta", F: "Spruce Fence", W: "White Wool", R: "Red Concrete", K: "Block of Coal" };
+    return fromRows(L, [
+      [".F.F.", ".....", ".....", ".F.F.", ".....", "....."],
+      [".F.F.", ".....", ".....", ".F.F.", ".....", "....."],
+      [".BBB.", ".BBB.", ".BBB.", ".BBB.", ".....", "....."],
+      [".WBB.", ".BBB.", ".BBB.", ".BBB.", ".....", "....."],
+      [".....", ".....", ".....", ".BBB.", ".....", "....."],
+      [".....", ".....", ".....", ".BBB.", ".KBK.", "..R.."],
+      [".....", ".....", ".....", "F...F", ".....", "....."],
+      [".....", ".....", "F...F", ".F.F.", ".....", "....."]
+    ]);
+  }
+  function schlitten(){
+    const L = { G: "Block of Gold", R: "Red Concrete", W: "White Wool", Y: "Yellow Concrete", S: "Brown Wool" };
+    return fromRows(L, [
+      ["G.G", "G.G", "G.G", "G.G", "G.G", "G.G", "..."],
+      ["RRR", "RRR", "RRR", "RRR", "RRR", "RRR", "G.G"],
+      ["RRR", "RWR", "R.R", "RSR", "RSR", "RRR", "..."],
+      ["YYY", "Y.Y", "...", ".S.", "...", "...", "..."]
+    ]);
+  }
+  function lebkuchenhaus(){
+    const M = Model(), T = "Terracotta", W = "White Concrete";
+    for (let y = 1; y <= 4; y++) for (let z = 0; z < 7; z++) for (let x = 0; x < 7; x++) {
+      const edge = x === 0 || x === 6 || z === 0 || z === 6; if (!edge) continue;
+      const corner = (x === 0 || x === 6) && (z === 0 || z === 6);
+      M.set(x, y, z, corner ? (y % 2 ? "Red Concrete" : W) : y === 4 ? W : T);
+    }
+    for (let y = 1; y <= 2; y++) M.set(3, y, 6, null);                           // Tür
+    [[1, 2], [5, 2]].forEach(([x]) => { M.set(x, 2, 6, "Glass"); M.set(x, 3, 6, "Glass"); });
+    [[0, 3], [6, 3]].forEach(([x, z]) => M.set(x, 2, z, "Glass"));
+    for (let i = 0; i < 4; i++) for (let z = -1; z <= 7; z++) {                   // Zuckerguss-Dach
+      const y = 5 + i; M.set(i - 1 + (i === 0 ? 0 : 0), y, z, "White Concrete Stairs"); M.set(7 - i, y, z, "White Concrete Stairs");
+      if (z === 0 || z === 6) for (let x = i; x <= 6 - i; x++) if (x !== i - 1 && x !== 7 - i) M.set(x, y, z, T);
+    }
+    for (let z = -1; z <= 7; z++) M.set(3, 8, z, W);
+    [[1, 6], [3, 6], [5, 6], [2, 5], [4, 5]].forEach(([x, y], i) => M.set(x, y, 7, ["Red Wool", "Lime Wool", "Light Blue Wool", "Yellow Wool", "Pink Wool"][i])); // Bonbons an der Front
+    return M;
+  }
+  function kamin(){
+    const L = { B: "Bricks", C: "Campfire", S: "Spruce Planks", K: "Candle" };
+    return fromRows(L, [
+      ["BBBBB", "B.C.B", "B...B"],
+      ["BBBBB", "B...B", "B...B"],
+      ["BBBBB", "BB.BB", "BBBBB"],
+      [".BBB.", ".B.B.", "SSSSS"],
+      [".BBB.", ".B.B.", "K...K"],
+      [".BBB.", ".B.B.", "....."],
+      [".BBB.", ".B.B.", "....."],
+      [".BBB.", ".B.B.", "....."]
+    ]);
+  }
+  const ITEMS = [
+    { id: "schneemann", name: "Schneemann", kurz: "Deko-Schneemann, 9 hoch, mit Zylinder und Schal. Snow Blocks schmelzen nicht.", m: schneemann, tipp: "Echter Snow Golem: 2 Snow Blocks übereinander, Carved Pumpkin zuletzt obendrauf. Er hinterlässt eine Schneespur, nimmt aber im Regen Schaden." },
+    { id: "rentier", name: "Rentier (Rudolph)", kurz: "Rentier mit roter Nase und Geweih aus Spruce Fence. Mehrere vor den Schlitten stellen.", m: rentier, tipp: "Spruce Fence verbinden sich mit Nachbarn. Wenn das Geweih seltsam aussieht, einzelne Zaunstücke versetzen." },
+    { id: "schlitten", name: "Schlitten", kurz: "Roter Schlitten mit goldenen Kufen, weißem Fellsitz und Geschenkesack.", m: schlitten, tipp: "Blocks of Gold lassen sich durch Yellow Concrete ersetzen, wenn Gold knapp ist." },
+    { id: "lebkuchen", name: "Lebkuchenhaus", kurz: "7 × 7 Haus aus Terracotta mit Zuckerguss-Dach (White Concrete Stairs, neu in 26.3) und Zuckerstangen an den Ecken.", m: lebkuchenhaus, tipp: "Stairs am Dach zeigen mit der hohen Seite zur Mitte. Bonbons sind Wool-Blöcke an der Front." },
+    { id: "kamin", name: "Kamin", kurz: "Kamin aus Bricks mit Campfire, Sims aus Spruce Slabs und Candles.", m: kamin, tipp: "Campfire-Feuer breitet sich nicht aus, wer drauf steht nimmt aber Schaden. Rauch steigt etwa 10 Blöcke, mit Hay Bale darunter etwa 24. Der Schornstein muss offen sein, damit der Rauch nach oben kann." },
+    { id: "tanne", name: "Tannenbaum", kurz: "Höhe frei wählbar, mit oder ohne Girlanden und Kugeln.", m: null, tipp: "Selbst gesetzte Spruce Leaves verrotten nie, auch ohne Stamm." }
+  ];
+
+  let cur = null, L = null, layer = 0, turn = 0, sel = "schneemann", treeH = 14, treeDeko = true;
+  function view(){
+    const { esc, main } = window.HB;
+    main.innerHTML = `<a class="back" href="#weihnachtsdorf">← Weihnachtsdorf</a>
+    <div class="head"><div><h2>Deko-Baupläne</h2><p>Kleine Bauten für Dorf und Kuppel. Schicht für Schicht, mit 3D-Ansicht und Materialliste.</p></div>
+      <div class="badges"><span class="badge no">ungeprüft</span><span class="badge">Java 26.3</span></div></div>
+    <div class="chips" role="group" aria-label="Deko">${ITEMS.map(i => `<button class="chip" data-d="${i.id}" aria-current="${i.id === sel}">${esc(i.name)}</button>`).join("")}</div>
+    <div class="panel" id="d-tree" hidden><div class="flds">
+      <label class="fld"><span>Höhe</span><input type="range" id="d-h" min="8" max="30" value="${treeH}"><small id="d-hv"></small></label>
+      <label class="chk"><input type="checkbox" id="d-deko" ${treeDeko ? "checked" : ""}> Girlanden und Kugeln</label></div></div>
+    <p class="fazit" id="d-kurz"></p>
+    <div class="panel">
+      <div class="gviews">
+        <div><p class="lbl">Schicht von oben (Norden oben, Vorderseite unten). Blass = Schicht darunter</p><canvas id="d-grid" class="lgrid" role="img" aria-label="Schichtplan"></canvas></div>
+        <div><p class="lbl">3D bis zu dieser Schicht <button class="btn sm" id="d-turn">Drehen ↻</button></p><canvas id="iso" role="img" aria-label="3D-Vorschau"></canvas></div>
+      </div>
+      <div class="lay" id="d-layname"></div>
+      <div class="pick" id="d-pick">Block antippen für den Namen.</div>
+      <div class="ctrl"><button class="btn" id="d-dn" aria-label="Schicht runter">▼</button><input type="range" id="d-rng" min="0" value="0" aria-label="Schicht"><button class="btn" id="d-up" aria-label="Schicht hoch">▲</button></div>
+      <div class="legend" id="d-legend"></div>
+    </div>
+    <div class="cols"><div class="panel"><h3>Material</h3><div id="d-mat"></div></div><div class="panel"><h3>Tipp</h3><p id="d-tipp"></p><p class="note">Mechanik-Hinweise nach Minecraft Wiki (Java), nicht im Spiel getestet.</p></div></div>`;
+    const $ = id => document.getElementById(id);
+    document.querySelectorAll("[data-d]").forEach(b => b.onclick = () => { sel = b.dataset.d; document.querySelectorAll("[data-d]").forEach(x => x.setAttribute("aria-current", x === b)); load(); });
+    $("d-h").oninput = () => { treeH = +$("d-h").value; load(); };
+    $("d-deko").onchange = () => { treeDeko = $("d-deko").checked; load(); };
+    $("d-rng").oninput = () => setL(+$("d-rng").value);
+    $("d-up").onclick = () => setL(layer + 1); $("d-dn").onclick = () => setL(layer - 1);
+    $("d-turn").onclick = () => { turn = (turn + 1) % 4; iso(); };
+    $("d-grid").onclick = e => {
+      const c = $("d-grid"), r = c.getBoundingClientRect(), cs = r.width / L.W, x = Math.floor((e.clientX - r.left) / cs), z = Math.floor((e.clientY - r.top) / cs);
+      const b = L.L[layer]?.[z]?.[x]; $("d-pick").textContent = b ? `${b}, Spalte ${x + 1} von Westen, Reihe ${z + 1} von Norden` : "Luft";
+    };
+    window.HB.isoObserve($("iso"), iso);
+    load();
+  }
+  function load(){
+    const it = ITEMS.find(i => i.id === sel), $ = id => document.getElementById(id);
+    $("d-tree").hidden = sel !== "tanne";
+    $("d-hv").textContent = `${treeH + (treeDeko ? 1 : 0)} Blöcke hoch`;
+    cur = sel === "tanne" ? window.SANTA.tanne(treeH, treeDeko) : it.m();
+    L = cur.layers();
+    $("d-kurz").textContent = it.kurz; $("d-tipp").textContent = it.tipp;
+    $("d-rng").max = L.L.length - 1;
+    const cnt = cur.count(), { esc, icon } = window.HB;
+    $("d-mat").innerHTML = `<table><tbody>${Object.entries(cnt).sort((a, b) => b[1] - a[1]).map(([b, n]) => `<tr><td><i class="mi" style="background-image:url(${icon(b)})"></i>${esc(b)}</td><td class="n">${n}</td></tr>`).join("")}</tbody></table>`;
+    setL(L.L.length - 1);
+  }
+  function setL(l){
+    layer = Math.max(0, Math.min(l, L.L.length - 1));
+    const $ = id => document.getElementById(id);
+    $("d-rng").value = layer;
+    $("d-layname").textContent = `Schicht ${layer + 1} von ${L.L.length}`;
+    $("d-legend").innerHTML = [...new Set(L.L[layer].flat().filter(Boolean))].map(b => `<span><i style="background-image:url(${window.HB.icon(b)})"></i>${window.HB.esc(b)}</span>`).join("");
+    grid(); iso();
+  }
+  function grid(){
+    const c = document.getElementById("d-grid"), { W, D } = L, cs = Math.min(48, c.parentElement.clientWidth / Math.max(W, D)), dpr = window.devicePixelRatio || 1;
+    c.style.width = W * cs + "px"; c.style.height = D * cs + "px"; c.width = Math.round(W * cs * dpr); c.height = Math.round(D * cs * dpr);
+    const g = c.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.imageSmoothingEnabled = false;
+    g.fillStyle = "#f4f1ea"; g.fillRect(0, 0, W * cs, D * cs);
+    for (let z = 0; z < D; z++) for (let x = 0; x < W; x++) {
+      const b = L.L[layer][z][x], u = layer > 0 ? L.L[layer - 1][z][x] : null;
+      if (b) { g.globalAlpha = 1; g.drawImage(window.HB.tex(b).top, x * cs, z * cs, cs, cs); } else if (u) { g.globalAlpha = 0.22; g.drawImage(window.HB.tex(u).top, x * cs, z * cs, cs, cs); }
+      g.globalAlpha = 1; g.strokeStyle = "rgba(0,0,0,.12)"; g.strokeRect(x * cs, z * cs, cs, cs);
+    }
+  }
+  function iso(){
+    const cv = document.getElementById("iso"); if (!cv || !L) return;
+    const names = [...new Set(L.L.flat(2).filter(Boolean))], ch = {}, leg = {};
+    names.forEach((b, i) => { const k = String.fromCharCode(48 + i); ch[b] = k; leg[k] = { block: b }; });
+    window.HB.drawIso(cv, { E: L.L.map(l => ({ raster: l.map(r => r.map(b => b ? ch[b] : ".").join("")) })), leg, layer, turn });
+  }
+  return { view, ITEMS };
+})();
