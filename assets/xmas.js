@@ -38,7 +38,7 @@ window.XMAS_VIEW = (() => {
     <h2 class="sec">So könnte das Dorf aussehen</h2>
     <div class="panel dorfplan">${window.DORFPLAN ? window.DORFPLAN.svg() : ""}<p class="note">Grobe Idee, nicht maßstäblich. Gebäude mit Bauplan sind anklickbar. Lage nach eurer Planung: Markt in der Mitte, Hafen im Osten, Kirche erhöht.</p></div>
     <h2 class="sec">Bauanleitungen nach Bereich</h2>
-    ${window.DEKO_VIEW ? window.DEKO_VIEW.cats({ santa: (X.projekte || []).map(w => `<a href="#${esc(w.id)}" class="card"><canvas class="th" data-th="santa" aria-hidden="true"></canvas><h3>${esc(w.name)}</h3><p>${esc(w.kurz)}</p><span class="row"><span class="badge">Kuppel</span><span class="badge lvl">Großprojekt</span><span class="badge no">${esc(w.status)}</span></span></a>`).join("") }) : ""}
+    ${window.DEKO_VIEW ? window.DEKO_VIEW.cats({ santa: (X.projekte || []).map(w => `<a href="#${esc(w.id)}" class="card" data-lv="3"><canvas class="th" data-th="santa" aria-hidden="true"></canvas><h3>${esc(w.name)}</h3><p>${esc(w.kurz)}</p><span class="row"><span class="badge lv lv3">Profi</span><span class="badge">Kuppel</span><span class="badge no">${esc(w.status)}</span></span></a>`).join("") }) : ""}
     <h2 class="sec">Werkzeuge</h2>
     <div class="cards">${X.werkzeuge.map(w => `<${w.id ? `a href="#${esc(w.id)}"` : "div"} class="card${w.id ? "" : " off"}">
       ${w.th ? `<canvas class="th" data-th="${esc(w.th)}" aria-hidden="true"></canvas>` : `<span class="th none" aria-hidden="true"><i style="background-image:url(${icon(w.icon)})"></i></span>`}

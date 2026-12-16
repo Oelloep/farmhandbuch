@@ -39,20 +39,33 @@ window.WIKI_VIEW = (() => {
     main.innerHTML = `
     <section class="hero"><div class="snow light" aria-hidden="true"></div>
       <div><h2>${esc(W.start.titel)}</h2><p>${esc(W.start.text)}</p>
-      <div class="herobtns"><a class="btn pri" href="#farmen">Farmen ansehen</a><a class="btn" href="#xmas-santa">Weihnachtsmann-Kuppel</a></div></div>
+      <div class="herobtns"><a class="btn pri" href="#einstieg" data-jump="einstieg">Neu hier? Los geht's</a><a class="btn" href="#weihnachtsdorf">Weihnachtsdorf</a></div><p class="herohint">Tipp: Mit der Taste <kbd>/</kbd> oder oben rechts alles durchsuchen.</p></div>
       <canvas class="th herothumb" data-th="santa" aria-hidden="true"></canvas>
     </section>
     <div class="tiles">
-      ${[["farmen", "Farmen", `${D.farms.length} Farmen mit Bauplan oder Kurzinfo`, "Hopper"], ["bauen", "Bauen", "Bau-Tipps, Generatoren und Deko", "Spruce Planks"], ["weihnachtsdorf", "Weihnachtsdorf", "Kuppel, Deko und Planung", "Snow Block"], ["wissen", "Wissen", "Hotkeys, Alltagshilfen, Mechanik", "Lectern"]]
+      ${[["farmen", "Farmen", `${D.farms.length} Farmen mit Bauplan oder Kurzinfo`, "Hopper"], ["bauen", "Bauen", "Bau-Tipps, Generatoren und Deko", "Spruce Planks"], ["weihnachtsdorf", "Weihnachtsdorf", `${(window.DEKO_VIEW?.ITEMS || []).length} Baupläne in 8 Bereichen, Achterbahn, Ice-Racing`, "Snow Block"], ["wissen", "Wissen", "Hotkeys, Alltagshilfen, Mechanik", "Lectern"]]
         .map(([h, t, d, b]) => `<a class="tile" href="#${h}"><i style="background-image:url(${window.HB.icon(b)})"></i><strong>${t}</strong><span>${d}</span></a>`).join("")}
     </div>
     <div class="cols">
-      <div class="panel"><h3>Neu hier? Das Wichtigste</h3><table><tbody>${W.start.server.map(s => `<tr><td style="width:10em"><strong>${esc(s.k)}</strong></td><td>${s.v ? esc(s.v) : '<span class="badge no">fehlt noch</span>'}</td></tr>`).join("")}</tbody></table>
+      <div class="panel" id="einstieg"><h3>Neu auf dem Server? So fängst du an</h3><ol class="path">
+        <li><div><a href="#wissen">Hotkeys und Begriffe</a><span>Tastatur-Spickzettel, F3-Kombis und was Chunk, Tick oder Silk Touch heißt.</span></div></li>
+        <li><div><a href="#farmen">Erste Farm bauen</a><span>Mit dem grünen Abzeichen „Einsteiger“ anfangen, zum Beispiel Zuckerrohr oder Kelp.</span></div></li>
+        <li><div><a href="#bauen">Schöner bauen</a><span>Bau-Tipps gegen Kisten-Häuser und Block-Paletten für passende Farben.</span></div></li>
+        <li><div><a href="#weihnachtsdorf">Beim Weihnachtsdorf mitmachen</a><span>Kleine Deko wie Schneemann oder Laternen geht in einer Viertelstunde.</span></div></li>
+        <li><div><a href="#wissen">Mechanik verstehen</a><span>Kurze Kniffe, warum eine Farm plötzlich nichts liefert.</span></div></li>
+      </ol></div>
+      <div class="panel"><h3>Schnellzugriff</h3><p class="note" style="margin-top:0">Für alle, die wissen, was sie suchen.</p><div class="quick">
+        ${[["xmas-kuppel", "Werkzeug", "Kuppel-Generator"], ["paletten", "Werkzeug", "Block-Paletten"], ["top10", "Farmen", "Top 10 Farmen"], ["deko-toyshop", "Großprojekt", "Spielzeugfabrik"], ["deko-achterbahn", "Großprojekt", "Achterbahn"], ["deko-rennbahn", "Großprojekt", "Ice-Racing-Strecke"], ["xmas-santa", "Großprojekt", "Weihnachtsmann-Kuppel"], ["wissen", "Wissen", "F3-Kombis"], ["farm-slime", "Farm", "Slime-Farm"], ["farm-trading", "Farm", "Trading-Halle"]].map(([h, b, t]) => `<a href="#${h}"><b>${b}</b>${t}</a>`).join("")}
+      </div></div>
+    </div>
+    <div class="cols">
+      <div class="panel"><h3>Server-Infos</h3><table><tbody>${W.start.server.map(s => `<tr><td style="width:10em"><strong>${esc(s.k)}</strong></td><td>${s.v ? esc(s.v) : '<span class="badge no">fehlt noch</span>'}</td></tr>`).join("")}</tbody></table>
         <p class="note">Was noch fehlt, trägt Öllöp in <code>data/wiki.js</code> nach.</p></div>
       <div class="panel"><h3>Diese Farmen brauchen wir</h3><div class="mini">${need.map(f => `<a href="#farm-${esc(f.id)}">${f.ebenen ? `<canvas class="th sm" data-th="farm:${esc(f.id)}" aria-hidden="true"></canvas>` : `<div class="th sm thinfo" aria-hidden="true"><b>Kurzinfo</b><small>kein Bauplan</small></div>`}<span>${esc(f.name)}</span></a>`).join("")}</div></div>
     </div>
     <h2 class="sec">Schnell nachschauen</h2>
     <div class="tips">${[W.hotkeys[7], { k: "F3 + G", t: W.f3[0].t }, (window.TIPPS ? window.TIPPS.flatMap(c => c.eintraege || []).find(t => t && /Hopper mit Strom/.test(t.titel || "")) : null) || W.alltag[0]].map(x => x.titel ? tipCard(x) : `<div class="tip"><h3><kbd>${esc(x.k)}</kbd></h3><p>${esc(x.t)}</p><a href="#wissen">Alle Hotkeys</a></div>`).join("")}</div>`;
+    if (window.DEKO_VIEW) window.DEKO_VIEW.jumpers();
   }
 
   function bauen(){
@@ -60,7 +73,7 @@ window.WIKI_VIEW = (() => {
     const tools = [
       { h: "xmas-kuppel", th: "kuppel", t: "Kuppel-Generator", d: "Kuppel, Kugel, Kreis, Turm: Schichtplan und Material" },
       { h: "paletten", th: "pal:0", t: "Block-Paletten", d: "Farbe wählen, passende Blöcke bekommen, fertige Stil-Paletten" },
-      { h: "xmas-deko", th: "deko:toyshop", t: "Gebäude und Deko", d: "Toy Shop, Bäckerei, Kirche und 14 Deko-Baupläne" },
+      { h: "xmas-deko", th: "deko:toyshop", t: "Bauanleitungen Weihnachtsdorf", d: `${(window.DEKO_VIEW?.ITEMS || []).length} Baupläne von Laterne bis Spielzeugfabrik, nach Niveau filterbar` },
       { h: "xmas-santa", th: "santa", t: "Weihnachtsmann-Kuppel", d: "Großprojekt mit Interior und Außenanlagen" }
     ];
     main.innerHTML = `<div class="head"><div><h2>Bauen</h2><p>Werkzeuge, Baupläne und Tipps, damit Bauten nicht nach Kiste aussehen.</p></div></div>
@@ -106,6 +119,8 @@ window.WIKI_VIEW = (() => {
       <div class="panel"><h3>F3 + Taste</h3><table><tbody>${W.f3.map(h => `<tr><td style="width:6em"><kbd>F3</kbd> + <kbd>${esc(h.k)}</kbd></td><td>${esc(h.t)}</td></tr>`).join("")}</tbody></table>
         <p class="note">Quellen: ${W.hotkeyQuellen.map(q => `<a href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.text)}</a>`).join(" · ")}</p></div>
     </div>
+    <h2 class="sec">Begriffe kurz erklärt</h2>
+    <div class="gloss">${(W.begriffe || []).map(b => `<div><strong>${esc(b.k)}</strong><span>${esc(b.t)}</span></div>`).join("")}</div>
     <h2 class="sec">Alltagshilfen</h2>
     <div class="tips">${W.alltag.map(t => tipCard(t, null, 2)).join("")}</div>
     ${(window.TIPPS || []).filter(k => k.kategorie === "Lifehacks").map(k => `<h2 class="sec">Mechanik-Kniffe</h2><div class="tips">${k.eintraege.map(t => tipCard(t, null, 3)).join("")}</div>`).join("")}`;

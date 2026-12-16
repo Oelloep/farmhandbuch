@@ -119,8 +119,8 @@ window.HAUS = (() => {
     M.set(12, 0, sz0 + 2, "Spruce Trapdoor");                                                                    // Falltür in den Ü18-Keller
     for (let z = sz0 + 2; z <= sz1 - 3; z++) { M.set(sx1 - 1, 2, z, "Spruce Shelf"); M.set(sx1 - 1, 4, z, "Spruce Shelf"); M.set(sx0 + 1, 3, z + 0, z > sz0 + 5 ? "Spruce Shelf" : M.get(sx0 + 1, 3, z)); }
     M.set(16, 5, sz0 + 5, "Lantern");
-    const top = dach(M, sx0, sx1, sz0, sz1, 11);
-    for (let z = sz0 - 1; z <= sz1 + 1; z++) M.set(16, top - 1, z, "Snow Block");                                      // Schneehaube am First
+    const top = dach(M, sx0, sx1, sz0 + 1, sz1, 11);                                                       // Dach lehnt an der Hallenwand
+    for (let z = sz0; z <= sz1 + 1; z++) M.set(16, top - 1, z, "Snow Block");                                      // Schneehaube am First
     // Ü18-Keller (Gag) unter dem Laden
     box(M, sx0, -5, sz0, sx0 + 8, -1, sz0 + 8, SB); box(M, sx0 + 1, -4, sz0 + 1, sx0 + 7, -1, sz0 + 7, null);
     for (let y = -4; y <= -1; y++) M.set(12, y, sz0 + 2, "Ladder");

@@ -97,14 +97,25 @@ window.DEKO_VIEW = (() => {
     { id: "santa", name: "Weihnachtsmann & Co. KG", d: "Die Glaskuppel und alles drumherum: Achterbahn, Startbahn, Schlitten." },
     { id: "iceracing", name: "Ice-Racing-Strecke", d: "Bootsrennen auf Eis mit Boxengasse und Startampel." }
   ];
-  const card = i => { const { esc } = window.HB; return `<a class="card" href="#deko-${esc(i.id)}"><canvas class="th" data-th="deko:${esc(i.id)}" aria-hidden="true"></canvas><h3>${esc(i.name)}</h3><p>${esc(i.kurz)}</p><span class="row"><span class="badge">${i.kind === "haus" ? "Gebäude" : "Deko"}</span>${i.gross ? '<span class="badge lvl">Großprojekt</span>' : ""}<span class="badge no">ungeprüft</span></span></a>`; };
+  const LV = { kirche: 3, toyshop: 3, achterbahn: 3, rennbahn: 3, startampel: 2, wohnstube: 2, steg: 2, eislaufbahn: 2, lebkuchen: 2, startbahn: 2, baeckerei: 2, taverne: 2, schmiede: 2, fischerei: 2, speicher: 2, leuchtturm: 2 };
+  const LVN = ["", "Einsteiger", "Fortgeschritten", "Profi"];
+  const lv = i => LV[i.id] || (i.gross ? 3 : i.kind === "haus" ? 2 : 1);
+  const lvBadge = n => `<span class="badge lv lv${n}" title="Niveau">${LVN[n]}</span>`;
+  const card = i => { const { esc } = window.HB; return `<a class="card" data-lv="${lv(i)}" href="#deko-${esc(i.id)}"><canvas class="th" data-th="deko:${esc(i.id)}" aria-hidden="true"></canvas><h3>${esc(i.name)}</h3><p>${esc(i.kurz)}</p><span class="row">${lvBadge(lv(i))}<span class="badge">${i.kind === "haus" ? "Gebäude" : "Deko"}</span><span class="badge no">ungeprüft</span></span></a>`; };
   // Alle Kategorien mit Schnellnavigation, optional mit Karte der Kuppel bei Weihnachtsmann & Co. KG
   function cats(extra = {}){
     const { esc } = window.HB;
-    return `<nav class="catnav" aria-label="Kategorien">${CATS.map(c => `<a href="#" data-jump="kat-${c.id}">${esc(c.name)}</a>`).join("")}</nav>` +
+    return `<div class="lvfilter" role="group" aria-label="Nach Niveau filtern">Niveau: ${["Alle", ...LVN.slice(1)].map((t, n) => `<button data-lvf="${n}" aria-pressed="${n === 0}">${t}</button>`).join("")}<span>Einsteiger: kleine Deko, Fortgeschritten: Häuser, Profi: Großprojekte mit Redstone oder viel Material.</span></div><nav class="catnav" aria-label="Kategorien">${CATS.map(c => `<a href="#" data-jump="kat-${c.id}">${esc(c.name)}</a>`).join("")}</nav>` +
       CATS.map(c => `<section class="kat" id="kat-${c.id}"><h2 class="sec">${esc(c.name)}</h2><p class="katd">${esc(c.d)}</p><div class="cards">${extra[c.id] || ""}${ITEMS.filter(i => i.kat === c.id).map(card).join("")}</div></section>`).join("");
   }
-  function jumpers(){ document.querySelectorAll("[data-jump]").forEach(a => a.onclick = e => { e.preventDefault(); const t = document.getElementById(a.dataset.jump); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); }); }
+  function lvFilter(){
+    document.querySelectorAll("[data-lvf]").forEach(b => b.onclick = () => {
+      const n = +b.dataset.lvf; document.querySelectorAll("[data-lvf]").forEach(x => x.setAttribute("aria-pressed", x === b));
+      document.querySelectorAll(".kat .card[data-lv]").forEach(c => c.hidden = n > 0 && +c.dataset.lv !== n);
+      document.querySelectorAll(".kat").forEach(k => k.hidden = !k.querySelector(".card:not([hidden])"));
+    });
+  }
+  function jumpers(){ lvFilter(); document.querySelectorAll("[data-jump]").forEach(a => a.onclick = e => { e.preventDefault(); const t = document.getElementById(a.dataset.jump); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); }); }
   let cur = null, L = null, layer = 0, turn = 0, sel = "schneemann", treeH = 14, treeDeko = true;
   // Übersicht: jede Deko und jedes Gebäude als eigene Karte
   function list(){
@@ -121,10 +132,17 @@ window.DEKO_VIEW = (() => {
     const kat = CATS.find(c => c.id === it.kat);
     main.innerHTML = `<a class="back" href="#xmas-deko">← Bauanleitungen${kat ? " · " + esc(kat.name) : ""}</a>
     <div class="head"><div><h2>${esc(it.name)}</h2><p>${esc(it.kurz)}</p></div>
-      <div class="badges">${kat ? `<span class="badge">${esc(kat.name)}</span>` : ""}<span class="badge">${it.kind === "haus" ? "Gebäude" : "Deko"}</span><span class="badge no">ungeprüft</span><span class="badge">Java 26.3</span></div></div>
+      <div class="badges">${lvBadge(lv(it))}${kat ? `<span class="badge">${esc(kat.name)}</span>` : ""}<span class="badge">${it.kind === "haus" ? "Gebäude" : "Deko"}</span><span class="badge no">ungeprüft</span><span class="badge">Java 26.3</span></div></div>
     ${it.gag ? `<div class="gag"><strong>Geheimraum Ü18 (Augenzwinkern)</strong><p>${esc(it.gag)}</p></div>` : ""}
     ${it.fakten ? `<div class="facts">${it.fakten.map(([k, v]) => `<div class="fact"><strong>${esc(k)}</strong><span>${esc(v)}</span></div>`).join("")}</div>` : ""}
     ${it.extra ? it.extra() : ""}
+    <details class="help"><summary>So liest du den Bauplan</summary><ul>
+      <li>Links siehst du eine Schicht von oben. Norden ist oben, die Vorderseite unten. Schicht 1 ist die unterste.</li>
+      <li>Mit ▲ und ▼ oder dem Regler gehst du Schicht für Schicht nach oben. Blass dargestellt ist die Schicht darunter, zur Orientierung.</li>
+      <li>Block antippen zeigt den Namen und die Position (Spalte von Westen, Reihe von Norden).</li>
+      <li>Rechts die 3D-Ansicht bis zur gewählten Schicht, mit „Drehen“ von allen Seiten.</li>
+      <li>Die Materialliste zählt alles, auch Schnee und Deko drumherum. Stairs, Trapdoors und Lever haben eine Richtung, die der Plan nicht zeigt: im Zweifel an der 3D-Ansicht orientieren.</li>
+    </ul></details>
     <div class="panel" id="d-tree" hidden><div class="flds">
       <label class="fld"><span>Höhe</span><input type="range" id="d-h" min="8" max="30" value="${treeH}"><small id="d-hv"></small></label>
       <label class="chk"><input type="checkbox" id="d-deko" ${treeDeko ? "checked" : ""}> Girlanden und Kugeln</label></div></div>
@@ -190,5 +208,5 @@ window.DEKO_VIEW = (() => {
     names.forEach((b, i) => { const k = String.fromCharCode(48 + i); ch[b] = k; leg[k] = { block: b }; });
     window.HB.drawIso(cv, { E: L.L.map(l => ({ raster: l.map(r => r.map(b => b ? ch[b] : ".").join("")) })), leg, layer, turn });
   }
-  return { view, list, ITEMS, CATS, cats, jumpers };
+  return { view, list, ITEMS, CATS, cats, jumpers, lv, LVN };
 })();

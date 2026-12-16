@@ -47,6 +47,22 @@ window.WIKI = {
     { text: "Minecraft Wiki: Controls", url: "https://minecraft.wiki/w/Controls" }
   ],
   mac: "Auf dem Mac lösen F-Tasten oft Systemfunktionen aus. Dann fn gedrückt halten, also fn + F3 + G. F3 + Q (Hilfeliste) gibt es seit 1.21.11 nicht mehr.",
+  // Begriffe für Einsteiger (Wissen-Seite und Suche). Quelle: Minecraft Wiki (Java).
+  begriffe: [
+    { k: "Chunk", t: "Feld von 16 × 16 Blöcken über die ganze Höhe. Die Welt wird in Chunks geladen. F3 + G zeigt die Grenzen." },
+    { k: "Simulation Distance", t: "So viele Chunks um dich herum sind aktiv: Mobs bewegen sich, Pflanzen wachsen, Redstone läuft. Farmen arbeiten nur in diesem Bereich." },
+    { k: "Tick", t: "Das Spiel rechnet 20 Ticks pro Sekunde. Ein Redstone-Tick sind 2 Spiel-Ticks, also 0,1 Sekunden." },
+    { k: "Redstone-Signal", t: "Stärke 0 bis 15. Redstone Dust verliert pro Block 1, ein Repeater frischt es wieder auf 15 auf." },
+    { k: "Silk Touch", t: "Verzauberung, mit der Blöcke als sie selbst abgebaut werden, zum Beispiel Ice, Packed Ice und Glass. Ohne Silk Touch sind sie weg." },
+    { k: "Stack", t: "64 Stück in einem Slot. Manche Items stapeln nur bis 16 (Snowball, Egg, Ender Pearl) oder gar nicht (Werkzeuge)." },
+    { k: "Shulker Box", t: "Tragbare Kiste mit 27 Slots, behält den Inhalt beim Abbauen. Voll mit Blöcken: 27 × 64 = 1.728 Stück." },
+    { k: "Schichtplan", t: "Bauplan von oben gesehen, eine Ebene nach der anderen. Schicht 1 ist die unterste, Norden ist oben." },
+    { k: "Spawn-Proofing", t: "Flächen so bauen, dass keine Monster spawnen: Licht, untere Slabs, Carpet oder Glas. Monster spawnen in Java nur bei Blocklicht 0." },
+    { k: "AFK-Platz", t: "Stelle, an der man stehen bleibt, damit eine Farm im aktiven Bereich liegt und läuft." },
+    { k: "Mob-Cap", t: "Obergrenze für Mobs um die Spieler. Volle unbeleuchtete Höhlen in der Nähe bremsen Mob-Farmen." },
+    { k: "Despawn", t: "Monster weiter als 128 Blöcke vom nächsten Spieler verschwinden sofort, ab 32 Blöcken nach und nach. Mit Namensschild nie." },
+    { k: "Litematica", t: "Client-Mod, die einen Bauplan als Geisterblöcke in die Welt projiziert. Ob sie auf dem Server erlaubt ist, steht noch nicht fest." }
+  ],
   bautipps: [
     { titel: "Slabs oben oder unten", text: "Wo du den Block anklickst, entscheidet: obere Hälfte angeklickt = Slab sitzt oben, untere = unten. Gleiches gilt für Stairs und Trapdoors.", bild: "slab", quelle: { text: "Minecraft Wiki: Slab", url: "https://minecraft.wiki/w/Slab" } },
     { titel: "Stairs zeigen von dir weg", text: "Die hohe Seite der Stairs zeigt beim Setzen weg von dir. Für ein Dach also vom First aus nach außen schauen und setzen.", bild: "stairs", quelle: { text: "Minecraft Wiki: Stairs", url: "https://minecraft.wiki/w/Stairs" } },

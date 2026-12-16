@@ -24,7 +24,7 @@ function farmCard(f){
     ${f.ebenen ? `<canvas class="th" data-th="farm:${esc(f.id)}" aria-hidden="true"></canvas>` : `<span class="th none" aria-hidden="true">${blocks.length ? "" : "ⓘ"}</span>`}
     ${blocks.length ? `<span class="ic">${blocks.map(b => `<i style="background-image:url(${icon(b)})" title="${esc(b)}"></i>`).join("")}</span>` : ""}
     <h3>${esc(f.name)}</h3><p>${esc(f.kurz)}</p>
-    <span class="row"><span class="badge">${art}</span>${f.geprueft ? '<span class="badge">geprüft</span>' : '<span class="badge no">ungeprüft</span>'}${f.brauchen ? '<span class="badge">brauchen wir</span>' : ""}${f.video ? '<span class="badge yt">▶ Video</span>' : ""}</span></a>`;
+    <span class="row">${f.schwierigkeit ? (n => `<span class="badge lv lv${n}">${["", "Einsteiger", "Fortgeschritten", "Profi"][n]}</span>`)(/^einfach/i.test(f.schwierigkeit) ? 1 : /^mittel/i.test(f.schwierigkeit) ? 2 : 3) : ""}<span class="badge">${art}</span>${f.geprueft ? '<span class="badge">geprüft</span>' : '<span class="badge no">ungeprüft</span>'}${f.brauchen ? '<span class="badge">brauchen wir</span>' : ""}${f.video ? '<span class="badge yt">▶ Video</span>' : ""}</span></a>`;
 }
 function viewFarmen(){
   main.innerHTML = `<div class="tools"><input type="search" id="q" placeholder="Farm suchen, z. B. Wolle oder Slime" value="${esc(filter)}" aria-label="Farm suchen"><label><input type="checkbox" id="need" ${onlyNeed ? "checked" : ""}> Nur was wir brauchen</label><a class="btn" href="#top10">Top 10 Farmen</a></div><div id="list"></div>`;
@@ -252,7 +252,7 @@ function viewSoon(name, text){
 let lastH = "";
 function route(){
   const h = location.hash.slice(1) || "start";
-  const sec = h.startsWith("farm-") || h === "top10" ? "farmen" : h === "tipps" ? "wissen" : h.startsWith("xmas-") || h.startsWith("bau-") ? "weihnachtsdorf" : h;
+  const sec = h.startsWith("farm-") || h === "top10" ? "farmen" : h === "tipps" ? "wissen" : h === "paletten" ? "bauen" : h.startsWith("xmas-") || h.startsWith("bau-") || h.startsWith("deko-") ? "weihnachtsdorf" : h;
   document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === sec ? "page" : "false"));
   isoObs.disconnect(); isoRedraw = null;
   if (h.startsWith("bau-")) {
@@ -295,4 +295,5 @@ document.addEventListener("keydown", e => {
 window.HB = { esc, tex, icon, main, drawIso, isoObserve: (cv, fn) => { isoRedraw = fn; isoObs.disconnect(); isoObs.observe(cv); } };
 window.addEventListener("hashchange", route);
 route();
+if (window.SUCHE) window.SUCHE.init();
 }

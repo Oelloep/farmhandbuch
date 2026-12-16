@@ -12,7 +12,8 @@
 <body>
 <header>
   <div class="wrap">
-    <div class="top"><h1><a href="#start">Server-Wiki</a></h1><span>Farmen, Baupläne und Wissen für unseren Minecraft-Server</span></div>
+    <div class="top"><h1><a href="#start">Server-Wiki</a></h1><span>Farmen, Baupläne und Wissen für unseren Minecraft-Server</span>
+      <div class="suche" id="suche" role="search"><input type="search" id="q-all" placeholder="Suchen … (Taste /)" aria-label="Im ganzen Wiki suchen" autocomplete="off"><div class="qres" id="q-res" role="listbox" hidden></div></div></div>
     <nav aria-label="Bereiche">
       <button data-go="start" id="n-start">Start</button>
       <button data-go="farmen" id="n-farmen">Farmen</button>
@@ -47,6 +48,7 @@
 <script src="assets/deko.js"></script>
 <script src="assets/wiki.js"></script>
 <script src="assets/thumbs.js"></script>
+<script src="assets/suche.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>
