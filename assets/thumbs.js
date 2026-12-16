@@ -9,6 +9,7 @@ window.THUMB = (() => {
     santa: () => ({ ...toE(window.SANTA.build(41).ALL.layers().L), cull: true }),
     kuppel: () => { const R = window.GEO.build({ form: "kuppel", d: 15, dicke: 1 }); return { E: R.layers.map(l => ({ raster: l.grid.map(r => r.map(v => v ? "#" : ".").join("")) })), leg: { "#": { block: "Light Blue Stained Glass" } }, cull: true }; },
     deko: id => { const it = window.DEKO_VIEW.ITEMS.find(x => x.id === id); const M = id === "tanne" ? window.SANTA.tanne(12) : it.m(); return toE(M.layers().L); },
+    pal: id => window.PAL_VIEW.thumb(id),
     aussen: id => { const a = window.SANTA.build(41).aussen.find(x => x.id === id); return a ? toE(a.M.layers().L) : null; }
   };
   function model(key){

@@ -59,7 +59,8 @@ window.WIKI_VIEW = (() => {
     const { esc, main } = window.HB, X = window.XMAS_DATA;
     const tools = [
       { h: "xmas-kuppel", th: "kuppel", t: "Kuppel-Generator", d: "Kuppel, Kugel, Kreis, Turm: Schichtplan und Material" },
-      { h: "xmas-deko", th: "deko:lebkuchen", t: "Deko-Baupläne", d: "Schneemann, Rentier, Schlitten, Lebkuchenhaus, Kamin, Tanne" },
+      { h: "paletten", th: "pal:0", t: "Block-Paletten", d: "Farbe wählen, passende Blöcke bekommen, fertige Stil-Paletten" },
+      { h: "xmas-deko", th: "deko:toyshop", t: "Gebäude und Deko", d: "Toy Shop, Bäckerei, Kirche und 14 Deko-Baupläne" },
       { h: "xmas-santa", th: "santa", t: "Weihnachtsmann-Kuppel", d: "Großprojekt mit Interior und Außenanlagen" }
     ];
     main.innerHTML = `<div class="head"><div><h2>Bauen</h2><p>Werkzeuge, Baupläne und Tipps, damit Bauten nicht nach Kiste aussehen.</p></div></div>

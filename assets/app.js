@@ -273,6 +273,7 @@ function route(){
     else if (h === "bauen") window.WIKI_VIEW.bauen();
     else if (h === "wissen" || h === "tipps") window.WIKI_VIEW.wissen();
     else if (h === "top10") viewTop();
+    else if (h === "paletten") { document.title = "Block-Paletten · Server-Wiki"; window.PAL_VIEW.view(); }
     else if (h === "weihnachtsdorf") window.XMAS_VIEW.hub();
     else if (h === "xmas-santa") { document.title = "Weihnachtsmann-Kuppel · Server-Wiki"; window.SANTA_VIEW.view(); }
     else if (h === "xmas-deko") { document.title = "Gebäude und Deko · Server-Wiki"; window.DEKO_VIEW.list(); }
