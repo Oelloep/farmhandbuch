@@ -35,8 +35,8 @@ window.XMAS_VIEW = (() => {
     main.innerHTML = `
     <div class="xhero"><div class="snow" aria-hidden="true"></div>
       <h2>Weihnachtsdorf</h2><p>${esc(X.intro)}</p></div>
-    <h2 class="sec">So könnte das Dorf aussehen</h2>
-    <div class="panel dorfplan">${window.DORFPLAN ? window.DORFPLAN.svg() : ""}<p class="note">Grobe Idee, nicht maßstäblich. Gebäude mit Bauplan sind anklickbar. Lage nach eurer Planung: Markt in der Mitte, Hafen im Osten, Kirche erhöht.</p></div>
+    <h2 class="sec">Lageplan</h2>
+    <div class="panel dorfplan"><a class="btn d3go" href="#xmas-dorf">Dorf in 3D ansehen</a>${window.DORFPLAN ? window.DORFPLAN.svg() : ""}<p class="note">Draufsicht aus den echten Bauplänen, 1 Pixel = 1 Block. Gebäude anklicken für die Bauanleitung. ${window.DORFPLAN ? window.DORFPLAN.legende() : ""} Lage nach eurer Skizze: Markt in der Mitte, Speicherstadt und Taverne am Hafen, Toy Shop im Süden, Kirche oben links. Abstände sind Vorschläge.</p></div>
     <h2 class="sec">Bauanleitungen nach Bereich</h2>
     ${window.DEKO_VIEW ? window.DEKO_VIEW.cats({ santa: (X.projekte || []).map(w => `<a href="#${esc(w.id)}" class="card" data-lv="3"><canvas class="th" data-th="santa" aria-hidden="true"></canvas><h3>${esc(w.name)}</h3><p>${esc(w.kurz)}</p><span class="row"><span class="badge lv lv3">Profi</span><span class="badge">Kuppel</span><span class="badge no">${esc(w.status)}</span></span></a>`).join("") }) : ""}
     <h2 class="sec">Werkzeuge</h2>

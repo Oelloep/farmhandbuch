@@ -7,7 +7,7 @@
     "Polished Diorite Stairs": ["#dfe0e2", "snow"], "Cracked Stone Bricks": ["#767676", "crack"], "Mossy Stone Bricks": ["#737a68", "bricks"], "Andesite": ["#888888", "noise"],
     "Polished Andesite": ["#848786", "plain"], "Calcite": ["#e4e5e0", "plain"], "Smooth Stone": ["#a3a3a3", "plain"], "Smooth Stone Slab": ["#a3a3a3", "plain"],
     "Black Concrete": ["#14161b", "plain"], "Gray Concrete": ["#3b3e43", "plain"], "Lime Concrete": ["#5ea918", "plain"], "Green Concrete": ["#495b24", "plain"], "Blue Concrete": ["#2d2f8f", "plain"],
-    "Blue Ice": ["#74a8fd", "ice"], "Iron Bars": ["#9a9d9f", "bars"], "Anvil": ["#4a4a4a", "plain"], "Loom": ["#8e6d4a", "planks"], "Stonecutter": ["#7a7a7a", "noise"],
+    "Blue Ice": ["#74a8fd", "ice"], "Granite": ["#9a6a55", "noise"], "Iron Bars": ["#9a9d9f", "bars"], "Anvil": ["#4a4a4a", "plain"], "Loom": ["#8e6d4a", "planks"], "Stonecutter": ["#7a7a7a", "noise"],
     "Block of Iron": ["#d8d8d8", "plain"], "Block of Redstone": ["#a81c0c", "noise"], "Redstone Lamp": ["#c27a3a", "lamp"], "Red Terracotta": ["#8f3d2e", "noise"],
     "White Terracotta": ["#d1b2a1", "noise"], "Brick Stairs": ["#966253", "bricks"], "Cobblestone Stairs": ["#7a7a7a", "noise"], "Green Wool": ["#546d1b", "noise"],
     "Stone Button": ["#8a8a8a", "plain"], "Brown Concrete": ["#603b1f", "plain"], "Cyan Concrete": ["#157788", "plain"], "Purple Wool": ["#7a2aad", "noise"],

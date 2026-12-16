@@ -97,7 +97,7 @@ window.DEKO_VIEW = (() => {
     { id: "santa", name: "Weihnachtsmann & Co. KG", d: "Die Glaskuppel und alles drumherum: Achterbahn, Startbahn, Schlitten." },
     { id: "iceracing", name: "Ice-Racing-Strecke", d: "Bootsrennen auf Eis mit Boxengasse und Startampel." }
   ];
-  const LV = { kirche: 3, toyshop: 3, taverne: 3, achterbahn: 3, rennbahn: 3, startampel: 2, wohnstube: 2, steg: 2, eislaufbahn: 2, lebkuchen: 2, startbahn: 2, baeckerei: 2, schmiede: 2, fischerei: 2, speicher: 2, leuchtturm: 2 };
+  const LV = { diagonalhaus: 3, segelschiff: 3, speicher: 3, kirche: 3, toyshop: 3, taverne: 3, achterbahn: 3, rennbahn: 3, startampel: 2, wohnstube: 2, steg: 2, eislaufbahn: 2, lebkuchen: 2, startbahn: 2, baeckerei: 2, schmiede: 2, fischerei: 2, speicher: 2, leuchtturm: 2 };
   const LVN = ["", "Einsteiger", "Fortgeschritten", "Profi"];
   const lv = i => LV[i.id] || (i.gross ? 3 : i.kind === "haus" ? 2 : 1);
   const lvBadge = n => `<span class="badge lv lv${n}" title="Niveau">${LVN[n]}</span>`;

@@ -276,6 +276,7 @@ function route(){
     else if (h === "paletten") { document.title = "Block-Paletten · Server-Wiki"; window.PAL_VIEW.view(); }
     else if (h === "weihnachtsdorf") window.XMAS_VIEW.hub();
     else if (h === "xmas-santa") { document.title = "Weihnachtsmann-Kuppel · Server-Wiki"; window.SANTA_VIEW.view(); }
+    else if (h === "xmas-dorf") window.DORF_VIEW.view();
     else if (h === "xmas-deko") { document.title = "Gebäude und Deko · Server-Wiki"; window.DEKO_VIEW.list(); }
     else if (h.startsWith("deko-")) window.DEKO_VIEW.view(h.slice(5));
     else if (h === "xmas-kuppel") { document.title = "Kuppel-Generator · Server-Wiki"; window.XMAS_VIEW.kuppel(); }

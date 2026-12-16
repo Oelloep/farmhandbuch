@@ -11,6 +11,8 @@ Reines HTML, CSS und JavaScript, ohne Build-Schritt. Läuft lokal per Doppelklic
 - `data/farms.js`: alle Farmen (hier pflegen)
 - `data/tipps.js`: Tipps (hier pflegen)
 - `data/weihnachten.js`: Weihnachtsdorf (Steckbrief, Werkzeuge, Tipps, eigene Baupläne in `bauten`, gleiches Format wie Farmen)
+- `data/dorf.js`: Lageplan des Weihnachtsdorfs (Position, Drehung, Status fertig/im Bau/geplant je Gebäude). Daraus entstehen die Draufsicht-Karte und das 3D-Dorf (`#xmas-dorf`). Wenn etwas fertig gebaut ist: `status: "fertig"` setzen und pushen.
+- `assets/vendor/three-orbit.min.js`: three.js 0.187 (MIT-Lizenz) mit OrbitControls, nur für das 3D-Dorf, wird erst beim Öffnen geladen.
 - `assets/geo.js` + `assets/xmas.js`: Weihnachtsdorf-Übersicht und Kuppel-Generator (`#xmas-kuppel`)
 - `assets/santa-model.js` + `assets/santa.js`: Weihnachtsmann-Kuppel (`#xmas-santa`), Modell wird im Browser gerechnet
 - `assets/deko.js`: Deko-Baupläne (`#xmas-deko`)

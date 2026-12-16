@@ -286,6 +286,7 @@
     return M;
   }
 
+  window.MEDIEVAL = { stein, sockel, fw, dach, girlande, linie, linieZ, fenster, laterne, kamin, zuckerstange, tanne, wohnGross };
   /* ---------- Bestehende Einträge ersetzen und neue anhängen ---------- */
   const IT = window.HAUS.items, byId = id => IT.find(i => i.id === id);
   const set = (id, patch) => { const i = byId(id); if (i) Object.assign(i, patch); };

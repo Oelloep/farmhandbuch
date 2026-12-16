@@ -7,7 +7,7 @@ window.SUCHE = (() => {
     const I = [], add = (t, d, h, typ, extra = "") => I.push({ t, d: d || "", h, typ, s: fold(t + " " + (d || "") + " " + extra) });
     [["start", "Start", "Überblick, Einstieg für neue Spieler"], ["farmen", "Farmen", "Alle Farmen mit Bauplan, Suche und Filter"], ["top10", "Top 10 Farmen", "Welche Farmen sich zuerst lohnen"],
      ["bauen", "Bauen", "Werkzeuge, Bau-Tipps"], ["xmas-kuppel", "Kuppel-Generator", "Kuppel, Kugel, Kreis, Turm berechnen"], ["paletten", "Block-Paletten", "Passende Blöcke zu einer Farbe"],
-     ["weihnachtsdorf", "Weihnachtsdorf", "Dorfplan und alle Bauanleitungen"], ["xmas-santa", "Weihnachtsmann-Kuppel", "Glaskuppel mit Interior, Weihnachtsmann & Co. KG"],
+     ["weihnachtsdorf", "Weihnachtsdorf", "Dorfplan und alle Bauanleitungen"], ["xmas-santa", "Weihnachtsmann-Kuppel", "Glaskuppel mit Interior, Weihnachtsmann & Co. KG"], ["xmas-dorf", "Dorf in 3D", "Ganzes Weihnachtsdorf als 3D-Modell, Lageplan, fertig oder geplant"],
      ["wissen", "Wissen", "Hotkeys, Begriffe, Alltagshilfen, Mechanik"]].forEach(([h, t, d]) => add(t, d, h, "Seite"));
     (window.FARM_DATA?.farms || []).forEach(f => add(f.name, f.kurz, "farm-" + f.id, "Farm", (f.kategorie || "") + " " + (f.legende ? Object.values(f.legende).map(l => l.block).join(" ") : "")));
     const cats = window.DEKO_VIEW?.CATS || [];
