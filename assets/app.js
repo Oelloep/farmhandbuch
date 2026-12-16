@@ -20,6 +20,7 @@ function farmCard(f){
   const art = f.typ === "info" ? "Kurzinfo" : "Bauplan";
   const blocks = f.legende ? [...new Set(Object.values(f.legende).map(l => l.block))].slice(0, 5) : [];
   return `<a class="card" href="#farm-${esc(f.id)}">
+    ${f.ebenen ? `<canvas class="th" data-th="farm:${esc(f.id)}" aria-hidden="true"></canvas>` : `<span class="th none" aria-hidden="true">${blocks.length ? "" : "ⓘ"}</span>`}
     ${blocks.length ? `<span class="ic">${blocks.map(b => `<i style="background-image:url(${icon(b)})" title="${esc(b)}"></i>`).join("")}</span>` : ""}
     <h3>${esc(f.name)}</h3><p>${esc(f.kurz)}</p>
     <span class="row"><span class="badge">${art}</span>${f.geprueft ? '<span class="badge">geprüft</span>' : '<span class="badge no">ungeprüft</span>'}${f.brauchen ? '<span class="badge">brauchen wir</span>' : ""}</span></a>`;
@@ -32,6 +33,7 @@ function viewFarmen(){
     const hit = D.farms.filter(f => (!onlyNeed || f.brauchen) && (!q || (f.name + " " + f.kurz + " " + (f.kategorie || "")).toLowerCase().includes(q)));
     const cats = [...KAT, ...new Set(hit.map(f => f.kategorie).filter(k => !KAT.includes(k)))];
     list.innerHTML = cats.map(k => { const fs = hit.filter(f => (f.kategorie || "Ressourcen") === k); return fs.length ? `<h2 class="sec">${esc(k)}</h2><div class="cards">${fs.map(farmCard).join("")}</div>` : ""; }).join("") || `<p>Keine Farm gefunden.</p>`;
+    window.THUMB && window.THUMB.scan(list);
   };
   document.getElementById("q").oninput = e => { filter = e.target.value; draw(); };
   document.getElementById("need").onchange = e => { onlyNeed = e.target.checked; draw(); };
@@ -176,11 +178,14 @@ function drawIso(cv, M){
   const nx = turn % 2 ? nz0 : nx0, nz = turn % 2 ? nx0 : nz0;
   const rot = (x, z) => { for (let k = 0; k < turn; k++) [x, z] = [(k % 2 ? nx0 : nz0) - 1 - z, x]; return [x, z]; };
   const rotV = v => { let a = v[0], b = v[2]; for (let k = 0; k < turn; k++) [a, b] = [-b, a]; return [a, 0, b]; };
-  const cx = Math.cos(Math.PI / 6), s = W / ((nx + nz) * cx + 1);
-  const H = (nx + nz) * s * 0.5 + ny * s + s, dpr = window.devicePixelRatio || 1;
+  const cx = Math.cos(Math.PI / 6), hOf = s => (nx + nz) * s * 0.5 + ny * s + s;
+  let s = W / ((nx + nz) * cx + 1), H = hOf(s);
+  if (M.maxH && H > M.maxH) { s *= M.maxH / H; H = M.maxH; }
+  if (M.fixH) H = M.fixH;
+  const dpr = window.devicePixelRatio || 1;
   cv.style.height = H + "px"; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
   const ctx = cv.getContext("2d");
-  const ox = nz * s * cx + s * 0.5, oy = ny * s + s * 0.5;
+  const ox = nz * s * cx + s * 0.5 + (W - ((nx + nz) * cx + 1) * s) / 2, oy = ny * s + s * 0.5 + (H - hOf(s)) / 2;
   const P = ([x, y, z]) => [(ox + (x - z) * s * cx) * dpr, (oy + (x + z) * s * 0.5 - y * s) * dpr];
   const face = (img, C, shade, alpha) => {
     const a = P(C[0]), b = P(C[1]), d = P(C[3]);
@@ -270,6 +275,7 @@ function route(){
     else if (h === "base") viewSoon("Base", "Treehouse, Glaskuppel, Höhle und Lager folgen später.");
     else viewFarmen();
   }
+  if (window.THUMB) window.THUMB.scan(main);
   if (h !== lastH) window.scrollTo(0, 0);
   lastH = h;
 }

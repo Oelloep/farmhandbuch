@@ -1,6 +1,6 @@
 /* Projektseite Weihnachtsmann-Kuppel (#xmas-santa). Modell aus assets/santa-model.js, 3D aus app.js (window.HB). */
 window.SANTA_VIEW = (() => {
-  let size = 61, P = null, sel = "alle", cur = null, layer = 0, turn = 0, play = null, pick = null;
+  let size = 41, P = null, sel = "alle", cur = null, layer = 0, turn = 0, play = null, pick = null;
   const ISO_MAX = 30000;
   const de = n => n.toLocaleString("de-DE");
   const stacks = n => { const s = Math.floor(n / 64), r = n % 64; return s ? `${s} × 64${r ? " + " + r : ""}` : `${n}`; };
@@ -13,18 +13,23 @@ window.SANTA_VIEW = (() => {
     "Pink Concrete Slab": "Tastatur (neu in 26.3)", "Light Gray Concrete Slab": "Hocker, Cushion obendrauf (neu in 26.3)",
     "Light Blue Concrete Stairs": "Zackenkante der Werkbank (neu in 26.3)", "Lever": "Hebel an der Wand links neben der Tür",
     "Hopper": "Die drei „Löcher“ im Seitenkasten", "Spruce Shelf": "Regal, Spielzeug hineinlegen", "White Carpet": "Bauplan auf der Werkbank",
-    "Spruce Leaves": "Selbst gesetzte Blätter verrotten nicht", "Block of Gold": "Baumspitze", "Green Terracotta": "Tannen-Muster", "Light Gray Stained Glass": "Ovale Fenster"
+    "Spruce Leaves": "Selbst gesetzte Blätter verrotten nicht",
+    "Pearlescent Froglight": "Bodenlicht gegen Monster-Spawns", "Verdant Froglight": "Bodenlicht gegen Monster-Spawns", "Red Wool Slab": "Sitzfläche (neu in 26.3)",
+    "Lectern": "Wunschzettel-Pult", "Chiseled Bookshelf": "Ablage für Wunschzettel (Bücher)", "Barrel": "Postablage", "Lantern": "Licht 15, drinnen kein Problem",
+    "Soul Lantern": "Licht 10, schmilzt keinen Schnee", "Light Gray Concrete": "Landebahn", "Block of Gold": "Baumspitze", "Green Terracotta": "Tannen-Muster", "Light Gray Stained Glass": "Ovale Fenster"
   };
 
   function selModel(){
     if (sel === "alle") return P.ALL;
+    if (sel === "site") return P.SITE;
+    const a = P.aussen.find(x => x.id === sel); if (a) return a.M;
     if (sel === "geschenke") return P.teile.find(t => t.id === "geschenk1").M;
     return P.teile.find(t => t.id === sel).M;
   }
   function parts(){
     const L = P.teile.filter(t => !t.id.startsWith("geschenk")).map(t => ({ id: t.id, name: t.name }));
     L.push({ id: "geschenke", name: `Geschenke (${P.teile.filter(t => t.id.startsWith("geschenk")).length}×)` });
-    return [{ id: "alle", name: "Alles zusammen" }, ...L];
+    return [{ id: "alle", name: "Kuppel komplett" }, ...L];
   }
 
   function view(){
@@ -43,11 +48,15 @@ window.SANTA_VIEW = (() => {
     <div class="facts" style="margin-top:14px" id="s-facts"></div>
     <h2 class="sec">Ansichten</h2>
     <div class="cols" style="margin-top:0">
-      <div class="panel"><h3>Von Süden (Eingang)</h3><canvas id="s-south" class="elev" role="img" aria-label="Ansicht von Süden"></canvas><p class="note">Band etwas über der halben Höhe, darüber Zacken mit Punkten, darunter Sechseck-Rahmen. Oben Schnee.</p></div>
+      <div class="panel"><h3>Von Süden (Eingang, mit Außenanlagen)</h3><canvas id="s-south" class="elev" role="img" aria-label="Ansicht von Süden"></canvas><p class="note">Band etwas über der halben Höhe, darüber Zacken mit Punkten, darunter Sechseck-Rahmen. Oben Schnee.</p></div>
+      <div class="panel"><h3>Lageplan mit Außenanlagen</h3><canvas id="s-site" class="elev" role="img" aria-label="Lageplan"></canvas><p class="note"></p></div>
       <div class="panel"><h3>Grundriss innen</h3><canvas id="s-plan" class="elev" role="img" aria-label="Grundriss"></canvas><p class="note">Norden oben. Zahlen siehe Liste unten, Eingang im Süden.</p></div>
     </div>
     <h2 class="sec">Schichtplan</h2>
-    <div class="chips" role="group" aria-label="Bauteil">${parts().map(t => `<button class="chip" data-part="${t.id}" aria-current="${t.id === sel}">${esc(t.name)}</button>`).join("")}</div>
+    <p class="lbl" style="margin:0 0 6px">In der Kuppel</p>
+    <div class="chips" role="group" aria-label="Bauteil innen">${parts().map(t => `<button class="chip" data-part="${t.id}" aria-current="${t.id === sel}">${esc(t.name)}</button>`).join("")}</div>
+    <p class="lbl" style="margin:0 0 6px">Außenanlagen (eigene Bauten neben der Kuppel)</p>
+    <div class="chips" role="group" aria-label="Außenanlagen">${P.aussen.map(t => `<button class="chip" data-part="${t.id}" aria-current="${t.id === sel}">${esc(t.name)}</button>`).join("")}<button class="chip" data-part="site" aria-current="${sel === "site"}">Gesamtanlage</button></div>
     <p class="note" id="s-partinfo"></p>
     <div class="panel">
       <div class="gviews">
@@ -86,7 +95,7 @@ window.SANTA_VIEW = (() => {
       if (x < 0 || z < 0 || x >= cur.W || z >= cur.D) return;
       const b = cur.L[layer][z][x], gx = x + cur.B.x0, gz = z + cur.B.z0;
       let pos;
-      if (sel === "alle") pos = `Von der Mitte: ${rel(gx - P.c, "Ost", "West")}, ${rel(gz - P.c, "Süd", "Nord")}`;
+      if (sel === "alle" || sel === "site") pos = `Von der Mitte: ${rel(gx - P.c, "Ost", "West")}, ${rel(gz - P.c, "Süd", "Nord")}`;
       else pos = `Im Teil: Spalte ${x + 1} von Westen, Reihe ${z + 1} von Norden`;
       pick = [x, z];
       $("s-pick").textContent = `${b ? b + (INFO[b] ? ": " + INFO[b] : "") : "Luft"}. ${pos}.`;
@@ -100,7 +109,9 @@ window.SANTA_VIEW = (() => {
   function load(l){
     cur = selModel().layers(); pick = null;
     const $ = id => document.getElementById(id), t = P.teile.find(x => x.id === sel) || (sel === "geschenke" ? P.teile.find(x => x.id === "geschenk1") : null);
-    let info = "Ganze Kuppel mit allem. Schicht 1 ist der Boden.";
+    let info = sel === "site" ? "Kuppel mit allen Außenanlagen an den vorgeschlagenen Plätzen." : "Ganze Kuppel mit allem. Schicht 1 ist der Boden.";
+    const au = P.aussen.find(x => x.id === sel);
+    if (au) info = `${au.info} Vorschlag zur Lage (Nordwest-Ecke): ${rel(au.dx - P.c, "Ost", "West")}, ${rel(au.dz - P.c, "Süd", "Nord")} von der Kuppelmitte${au.dy ? `, ${au.dy} über dem Boden` : ""}.`;
     if (t) {
       const all = sel === "geschenke" ? P.teile.filter(x => x.id.startsWith("geschenk")) : [t];
       info = `${t.info} Lage (Nordwest-Ecke des Teils): ${all.map(a => `${rel(a.dx - P.c, "Ost", "West")}, ${rel(a.dz - P.c, "Süd", "Nord")}`).join(" · ")} von der Kuppelmitte.`;
@@ -121,7 +132,7 @@ window.SANTA_VIEW = (() => {
   }
   function grid(){
     const c = document.getElementById("s-grid"); if (!c) return;
-    const { W, D, L } = cur, cs0 = Math.max(c.parentElement.clientWidth / W, 5), Wp = W * cs0, Hp = D * cs0, dpr = window.devicePixelRatio || 1;
+    const { W, D, L } = cur, cs0 = Math.min(Math.max(c.parentElement.clientWidth / Math.max(W, D * 0.6), 5), 28), Wp = W * cs0, Hp = D * cs0, dpr = window.devicePixelRatio || 1;
     c.style.width = Wp + "px"; c.style.height = Hp + "px"; c.width = Math.round(Wp * dpr); c.height = Math.round(Hp * dpr);
     const g = c.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.imageSmoothingEnabled = false;
     const dark = matchMedia("(prefers-color-scheme: dark)").matches && document.documentElement.dataset.theme !== "light";
@@ -137,7 +148,7 @@ window.SANTA_VIEW = (() => {
       g.strokeStyle = dark ? "rgba(255,255,255,.08)" : "rgba(0,0,0,.1)"; g.lineWidth = 1; g.beginPath();
       if (i <= W) { g.moveTo(i * cs0, 0); g.lineTo(i * cs0, Hp); } if (i <= D) { g.moveTo(0, i * cs0); g.lineTo(Wp, i * cs0); } g.stroke();
     }
-    if (sel === "alle") { const mx = (P.c - cur.B.x0 + 0.5) * cs0, mz = (P.c - cur.B.z0 + 0.5) * cs0; g.strokeStyle = "#d12a2a"; g.lineWidth = 2; g.beginPath(); g.moveTo(mx, 0); g.lineTo(mx, Hp); g.moveTo(0, mz); g.lineTo(Wp, mz); g.stroke(); }
+    if (sel === "alle" || sel === "site") { const mx = (P.c - cur.B.x0 + 0.5) * cs0, mz = (P.c - cur.B.z0 + 0.5) * cs0; g.strokeStyle = "#d12a2a"; g.lineWidth = 2; g.beginPath(); g.moveTo(mx, 0); g.lineTo(mx, Hp); g.moveTo(0, mz); g.lineTo(Wp, mz); g.stroke(); }
     if (pick) { g.strokeStyle = "#f2c230"; g.lineWidth = 3; g.strokeRect(pick[0] * cs0 + 1, pick[1] * cs0 + 1, cs0 - 2, cs0 - 2); }
   }
   function iso(){
@@ -153,7 +164,7 @@ window.SANTA_VIEW = (() => {
   }
   // Ansichten: von Süden (vorderster Block je Spalte) und Grundriss Schicht 2 mit Nummern
   function views(){
-    const { L, B, W, D } = P.ALL.layers(), H = L.length, dpr = window.devicePixelRatio || 1;
+    const { L, B, W, D } = P.SITE.layers(), H = L.length, dpr = window.devicePixelRatio || 1;
     const draw = (id, w, h, fn) => {
       const c = document.getElementById(id), cw = c.parentElement.clientWidth - 32, cs = Math.min(cw / w, 12);
       c.style.width = w * cs + "px"; c.style.height = h * cs + "px"; c.width = Math.round(w * cs * dpr); c.height = Math.round(h * cs * dpr);
@@ -166,25 +177,32 @@ window.SANTA_VIEW = (() => {
         for (let z = D - 1; z >= 0; z--) { const v = L[y][z][x]; if (v && !(b === null && v === "White Stained Glass" && false)) { b = v; depth = D - 1 - z; break; } }
         if (!b) continue;
         g.drawImage(window.HB.tex(b).side, x * cs, (H - 1 - y) * cs, cs, cs);
-        g.fillStyle = `rgba(0,0,0,${Math.min(0.35, depth / D * 0.6)})`; g.fillRect(x * cs, (H - 1 - y) * cs, cs, cs);
+        g.fillStyle = `rgba(0,0,0,${Math.min(0.25, depth / 80)})`; g.fillRect(x * cs, (H - 1 - y) * cs, cs, cs);
       }
     });
     const IN = new window.SANTA.Model(); P.teile.filter(t => t.id !== "huelle").forEach(t => IN.put(t.M, t.dx, 0, t.dz, t.k));
-    draw("s-plan", W, D, (g, cs) => {
-      g.fillStyle = "#f4f1ea"; g.fillRect(0, 0, W * cs, D * cs);
-      const top = {}; IN.each((x, y, z, b) => { const k = x + "," + z; if (!top[k] || top[k][0] < y) top[k] = [y, b]; });
-      for (const k in top) { const [x, z] = k.split(",").map(Number); g.globalAlpha = top[k][0] === 0 ? 0.4 : 1; g.drawImage(window.HB.tex(top[k][1]).top, (x - B.x0) * cs, (z - B.z0) * cs, cs, cs); }
-      g.globalAlpha = 1;
-      P.ALL.each((x, y, z, b) => { if (y === 1 && (b === "White Stained Glass" || b === "Light Blue Terracotta")) { g.fillStyle = "rgba(60,70,110,.8)"; g.fillRect((x - B.x0) * cs, (z - B.z0) * cs, cs, cs); } });
-      g.font = `700 ${Math.max(11, cs * 1.6)}px "Nunito Sans",sans-serif`; g.textAlign = "center"; g.textBaseline = "middle";
-      P.teile.filter(t => !["huelle", "boden"].includes(t.id)).forEach((t, i) => {
-        const bb = t.M.bounds(), x = (t.dx + (bb.x0 + bb.x1) / 2 - B.x0 + 0.5) * cs, z = (t.dz + (bb.z0 + bb.z1) / 2 - B.z0 + 0.5) * cs;
-        g.fillStyle = "rgba(0,0,0,.7)"; g.beginPath(); g.arc(x, z, Math.max(9, cs * 1.3), 0, 7); g.fill();
-        g.fillStyle = "#fff"; g.fillText(String(i + 1), x, z + 1);
+    const topView = (id, M, Bx, labels, ring) => {
+      const w = Bx.x1 - Bx.x0 + 1, h = Bx.z1 - Bx.z0 + 1;
+      draw(id, w, h, (g, cs) => {
+        g.fillStyle = "#f4f1ea"; g.fillRect(0, 0, w * cs, h * cs);
+        const top = {}; M.each((x, y, z, b) => { const k = x + "," + z; if (!top[k] || top[k][0] < y) top[k] = [y, b]; });
+        for (const k in top) { const [x, z] = k.split(",").map(Number); g.globalAlpha = top[k][0] === 0 && !ring ? 0.4 : 1; g.drawImage(window.HB.tex(top[k][1]).top, (x - Bx.x0) * cs, (z - Bx.z0) * cs, cs, cs); }
+        g.globalAlpha = 1;
+        if (!ring) P.ALL.each((x, y, z, b) => { if (y === 1 && (b === "White Stained Glass" || b === "Light Blue Terracotta")) { g.fillStyle = "rgba(60,70,110,.8)"; g.fillRect((x - Bx.x0) * cs, (z - Bx.z0) * cs, cs, cs); } });
+        g.font = `700 ${Math.max(11, cs * 1.6)}px "Nunito Sans",sans-serif`; g.textAlign = "center"; g.textBaseline = "middle";
+        labels.forEach(([lx, lz, txt]) => {
+          const x = (lx - Bx.x0 + 0.5) * cs, z = (lz - Bx.z0 + 0.5) * cs;
+          g.fillStyle = "rgba(0,0,0,.7)"; g.beginPath(); g.arc(x, z, Math.max(9, cs * 1.3), 0, 7); g.fill();
+          g.fillStyle = "#fff"; g.fillText(txt, x, z + 1);
+        });
       });
-    });
-    const list = P.teile.filter(t => !["huelle", "boden"].includes(t.id)).map((t, i) => `${i + 1} ${t.name}`).join(" · ");
-    document.querySelector("#s-plan + .note").textContent = `Norden oben, Eingang im Süden. ${list}`;
+    };
+    const inner = P.teile.filter(t => !["huelle", "boden"].includes(t.id));
+    const center = (M, dx, dz) => { const bb = M.bounds(); return [dx + (bb.x0 + bb.x1) / 2, dz + (bb.z0 + bb.z1) / 2]; };
+    topView("s-plan", IN, P.ALL.bounds(), inner.map((t, i) => [...center(t.M, t.dx, t.dz), String(i + 1)]), false);
+    document.querySelector("#s-plan + .note").textContent = `Norden oben, Eingang im Süden. ${inner.map((t, i) => `${i + 1} ${t.name}`).join(" · ")}`;
+    topView("s-site", P.SITE, P.SITE.bounds(), P.aussen.map((a, i) => [...center(a.M, a.dx, a.dz), String.fromCharCode(65 + i)]), true);
+    document.querySelector("#s-site + .note").textContent = `Vorschlag, frei verschiebbar. ${P.aussen.map((a, i) => `${String.fromCharCode(65 + i)} ${a.name}`).join(" · ")}`;
   }
   function facts(){
     const cnt = P.ALL.count(), tot = Object.values(cnt).reduce((a, b) => a + b, 0), { B } = P.ALL.layers();
@@ -198,7 +216,7 @@ window.SANTA_VIEW = (() => {
   }
   function mat(){
     const { esc } = window.HB, M = selModel(), cnt = M.count(), k = sel === "geschenke" ? P.teile.filter(t => t.id.startsWith("geschenk")).length : 1;
-    document.getElementById("s-matname").textContent = sel === "alle" ? "(alles)" : k > 1 ? `(für alle ${k})` : "(dieses Teil)";
+    document.getElementById("s-matname").textContent = sel === "alle" ? "(Kuppel komplett)" : sel === "site" ? "(mit Außenanlagen)" : k > 1 ? `(für alle ${k})` : "(dieses Teil)";
     const rows = Object.entries(cnt).map(([b, n]) => [b, n * k]).sort((a, b) => b[1] - a[1]);
     const extra = { maschine: [], computer: ["Cushion (grau)", 1], werkbank: ["Cushion (grau)", 1], pack: ["Spielzeug zum Hineinlegen", "nach Lust"] }[sel];
     document.getElementById("s-mat").innerHTML = `<table><tbody>${rows.map(([b, n]) => `<tr><td><i class="mi" style="background-image:url(${window.HB.icon(b)})"></i>${esc(b)}</td><td><small>${esc(INFO[b] || "")}</small></td><td class="n">${de(n)}</td><td class="n"><small>${n >= 64 ? stacks(n) : ""}</small></td></tr>`).join("")}

@@ -90,7 +90,21 @@ window.TEX = (() => {
   const terra = solid("#985e43", 0.06), bTerra = solid("#4d3323", 0.08), wConc = solid("#cfd5d6", 0.03), coalB = solid("#161616", 0.15), oTerra = solid("#a1531f", 0.06);
   const bWool = wool("#141519"), brWool = wool("#724728"), limeW = wool("#70b919"), lbW = wool("#3aafd9"), pkW = wool("#ed8dac");
   const candle = mk(p => { fill(p, "#e8e2cf", 0.05, 6, 6, 10, 16); p(8, 4, "#333"); p(8, 2, "#ffb43a"); p(8, 3, "#ffd34a"); });
+  const fl = (c, e) => solid(c, 0.05, p => { for (let i = 0; i < S; i++) { p(i, 0, e); p(0, i, e); p(i, 15, e); p(15, i, e); } });
+  const pearl = fl("#f2d6e6", "#c99ab5"), verd = fl("#d6f0c0", "#8cbf6a"), lgC = solid("#9b9b94", 0.03);
+  const barrelS = planks("#7a5632", "#5a3d22"), barrelT = solid("#7a5632", 0.08, p => { for (let i = 3; i < 13; i++) { p(i, 3, "#3e2a16"); p(i, 12, "#3e2a16"); p(3, i, "#3e2a16"); p(12, i, "#3e2a16"); } });
+  const chis = mk(p => { fill(p, "#a77d48", 0.1); for (let x = 0; x < S; x++) { p(x, 0, "#5e4422"); p(x, 7, "#5e4422"); p(x, 8, "#5e4422"); p(x, 15, "#5e4422"); } [[2, 1], [7, 1], [11, 9], [3, 9]].forEach(([x, y]) => fill(p, ["#7a2a2a", "#2a4a7a", "#2a6a3a", "#6a5a2a"][x % 4], 0.1, x, y, x + 3, y + 6)); });
+  const lant = (glow) => mk(p => { fill(p, "#3a3a44", 0.1, 4, 3, 12, 15); fill(p, glow, 0.1, 5, 5, 11, 13); fill(p, "#3a3a44", 0, 6, 1, 10, 3); });
+  const lantern = lant("#ffc04a"), soulLantern = lant("#6fe3e8");
   const blocks = {
+    "Pearlescent Froglight": { top: pearl, side: pearl },
+    "Verdant Froglight": { top: verd, side: verd },
+    "Light Gray Concrete": { top: lgC, side: lgC },
+    "Red Wool Slab": { top: rWool, side: rWool, half: true },
+    "Barrel": { top: barrelT, side: barrelS },
+    "Chiseled Bookshelf": { top: barrelT, side: chis, icon: chis },
+    "Lantern": { top: lantern, side: lantern, plant: true, icon: lantern },
+    "Soul Lantern": { top: soulLantern, side: soulLantern, plant: true, icon: soulLantern },
     "Bricks": { top: brick, side: brick },
     "Terracotta": { top: terra, side: terra },
     "Brown Terracotta": { top: bTerra, side: bTerra },

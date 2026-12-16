@@ -36,14 +36,14 @@ window.XMAS_VIEW = (() => {
     <div class="xhero"><div class="snow" aria-hidden="true"></div>
       <h2>Weihnachtsdorf</h2><p>${esc(X.intro)}</p></div>
     <h2 class="sec">Großprojekt</h2>
-    <div class="cards">${(X.projekte || []).map(w => `<a href="#${esc(w.id)}" class="card big"><span class="ic"><i style="background-image:url(${icon(w.icon)})"></i><i style="background-image:url(${icon("White Stained Glass")})"></i><i style="background-image:url(${icon("Snow Block")})"></i></span><h3>${esc(w.name)}</h3><p>${esc(w.kurz)}</p><span class="row"><span class="badge no">${esc(w.status)}</span></span></a>`).join("")}</div>
+    <div class="cards">${(X.projekte || []).map(w => `<a href="#${esc(w.id)}" class="card big"><canvas class="th" data-th="santa" aria-hidden="true"></canvas><span class="ic"><i style="background-image:url(${icon(w.icon)})"></i><i style="background-image:url(${icon("White Stained Glass")})"></i><i style="background-image:url(${icon("Snow Block")})"></i></span><h3>${esc(w.name)}</h3><p>${esc(w.kurz)}</p><span class="row"><span class="badge no">${esc(w.status)}</span></span></a>`).join("")}</div>
     <h2 class="sec">Werkzeuge</h2>
     <div class="cards">${X.werkzeuge.map(w => `<${w.id ? `a href="#${esc(w.id)}"` : "div"} class="card${w.id ? "" : " off"}">
-      <span class="ic"><i style="background-image:url(${icon(w.icon)})"></i></span>
+      ${w.th ? `<canvas class="th" data-th="${esc(w.th)}" aria-hidden="true"></canvas>` : `<span class="th none" aria-hidden="true"><i style="background-image:url(${icon(w.icon)})"></i></span>`}
       <h3>${esc(w.name)}</h3><p>${esc(w.kurz)}</p>
       <span class="row"><span class="badge${w.status === "fertig" ? "" : " no"}">${esc(w.status)}</span></span></${w.id ? "a" : "div"}>`).join("")}</div>
     <h2 class="sec">Bauanleitungen und Ideen</h2>
-    <div class="cards">${X.bereiche.map(b => `<${b.id ? `a href="#${esc(b.id)}"` : "div"} class="card${b.id ? "" : " off"}"><h3>${esc(b.name)}</h3><p>${esc(b.kurz)}</p><span class="row"><span class="badge no">${esc(b.status)}</span></span></${b.id ? "a" : "div"}>`).join("")}
+    <div class="cards">${X.bereiche.map(b => `<${b.id ? `a href="#${esc(b.id)}"` : "div"} class="card${b.id ? "" : " off"}">${b.th ? `<canvas class="th" data-th="${esc(b.th)}" aria-hidden="true"></canvas>` : ""}<h3>${esc(b.name)}</h3><p>${esc(b.kurz)}</p><span class="row"><span class="badge no">${esc(b.status)}</span></span></${b.id ? "a" : "div"}>`).join("")}
       ${X.bauten.map(f => `<a class="card" href="#bau-${esc(f.id)}"><h3>${esc(f.name)}</h3><p>${esc(f.kurz)}</p><span class="row"><span class="badge">Bauplan</span><span class="badge no">ungeprüft</span></span></a>`).join("")}</div>
     ${(X.tipps || []).map(k => `<h2 class="sec">${esc(k.kategorie)}</h2><div class="tips">${k.eintraege.map(t => `<div class="tip"><h3>${esc(t.titel)}</h3><p>${esc(t.text)}</p>${t.quelle ? `<a href="${esc(t.quelle.url)}" target="_blank" rel="noopener">${esc(t.quelle.text)}</a>` : ""}</div>`).join("")}</div>`).join("")}
     <h2 class="sec">Dorf-Steckbrief</h2>

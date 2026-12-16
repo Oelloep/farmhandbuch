@@ -15,12 +15,12 @@ window.XMAS_DATA = {
     { id: "xmas-santa", name: "Weihnachtsmann-Kuppel", kurz: "Großprojekt nach „Weihnachtsmann & Co. KG“: Glaskuppel mit Rahmenmuster und Schneehaube, drinnen Spielzeugmaschine, Computer, Werkbank, Packstation, Tannen und Sternwaage.", status: "Schichtplan fertig, ungetestet", icon: "Light Blue Terracotta" }
   ],
   werkzeuge: [
-    { id: "xmas-kuppel", name: "Kuppel-Generator", kurz: "Kuppel, Kugel, Schneekugel, Kreis oder Turm: Durchmesser eingeben, Schichtplan und Materialliste bekommen.", status: "fertig", icon: "Light Blue Stained Glass" },
+    { id: "xmas-kuppel", th: "kuppel", name: "Kuppel-Generator", kurz: "Kuppel, Kugel, Schneekugel, Kreis oder Turm: Durchmesser eingeben, Schichtplan und Materialliste bekommen.", status: "fertig", icon: "Light Blue Stained Glass" },
     { id: "", name: "Dach-Generator", kurz: "Steile Satteldächer mit Stairs und Slabs, passend zu euren hohen Dächern.", status: "kommt", icon: "Spruce Planks" },
     { id: "", name: "Materialrechner", kurz: "Stacks, Shulker Boxes und Rohstoffe für ganze Projekte.", status: "kommt", icon: "Chest" }
   ],
   bereiche: [
-    { id: "xmas-deko", name: "Deko-Baupläne", kurz: "Schneemann, Rentier, Schlitten, Lebkuchenhaus, Kamin und Tannenbaum mit wählbarer Höhe.", status: "fertig, ungetestet" },
+    { id: "xmas-deko", th: "deko:schneemann", name: "Deko-Baupläne", kurz: "Schneemann, Rentier, Schlitten, Lebkuchenhaus, Kamin und Tannenbaum mit wählbarer Höhe.", status: "fertig, ungetestet" },
     
     { name: "Dorfhäuser", kurz: "Diagonalhaus, Bäckerei, Toy Shop, Taverne: Schicht für Schicht.", status: "kommt" },
     

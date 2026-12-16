@@ -114,6 +114,11 @@
       let b = "Orange Concrete";
       if (r <= 2.6) b = "Ochre Froglight";
       else if (r <= 3.4 + spike * 2.4) b = "Red Concrete";
+      // Bodenlichter in zwei Ringen gegen Monster-Spawns, Farben wie Lichterkette
+      if (b === "Orange Concrete") for (const [rr, n] of [[0.5, 8], [0.8, 14]]) {
+        const k = Math.round(((a + Math.PI) / (2 * Math.PI)) * n) % n, ak = k / n * 2 * Math.PI - Math.PI;
+        if (Math.abs(r - rr * R) < 0.5 && Math.abs(Math.atan2(Math.sin(a - ak), Math.cos(a - ak))) * r < 0.5) b = ["Ochre Froglight", "Pearlescent Froglight", "Verdant Froglight"][k % 3];
+      }
       M.set(x, 0, z, b);
     }
     M.set(c, 1, c, "Heavy Core");
@@ -227,14 +232,88 @@
     return M;
   }
 
+
+  // ---------- Sessel des Weihnachtsmanns ----------
+  function sessel(){
+    const M = new Model(), R = "Red Wool", G = "Yellow Wool";
+    for (let x = 0; x <= 2; x++) { M.set(x, 1, 0, R); M.set(x, 2, 0, R); M.set(x, 3, 0, G); }
+    M.set(0, 1, 1, R); M.set(2, 1, 1, R); M.set(1, 1, 1, "Red Wool Slab");
+    M.set(0, 2, 1, "Red Wool Slab"); M.set(2, 2, 1, "Red Wool Slab");
+    return M;
+  }
+  // ---------- Wunschzettel-Pult ----------
+  function wunschzettel(){
+    const M = new Model();
+    ["Barrel", "Lectern", "Chiseled Bookshelf", "Barrel"].forEach((b, x) => M.set(x, 1, 0, b));
+    M.set(0, 2, 0, "Lantern"); M.set(3, 2, 0, "Lantern"); M.set(2, 2, 0, "Chiseled Bookshelf");
+    return M;
+  }
+
+  // ---------- Außenanlagen (stehen neben der Kuppel, nicht drin) ----------
+  function landebahn(L = 41){
+    const M = new Model();
+    for (let z = 0; z < L; z++) for (let x = 0; x < 7; x++) {
+      let b = x === 0 || x === 6 ? null : "Light Gray Concrete";
+      if (x === 3 && z % 6 < 3) b = "White Concrete";
+      if (z < 3 && x >= 1 && x <= 5 && Math.abs(x - 3) === 2 - z) b = "Red Concrete"; // Pfeil am Start
+      if (b) M.set(x, 0, z, b);
+      if ((x === 0 || x === 6) && z % 4 === 0) { M.set(x, 1, z, "Spruce Fence"); M.set(x, 2, z, "Soul Lantern"); }
+    }
+    return M;
+  }
+  function rutsche(){
+    const M = new Model(), O = "Orange Concrete";
+    for (let y = 1; y <= 4; y++) for (let z = 0; z < 6; z++) for (let x = 0; x < 6; x++) M.set(x, y, z, y === 4 && (x + z) % 3 === 0 ? "Orange Terracotta" : O);
+    for (let i = 0; i < 4; i++) for (let x = 2; x <= 3; x++) M.set(x, i + 1, 6 + 3 - i, "Orange Concrete Stairs");
+    for (let i = 0; i < 4; i++) for (let x = 2; x <= 3; x++) for (let y = 1; y <= i; y++) M.set(x, y, 6 + 3 - i, O);
+    // gelbe Röhre als Bogen nach Westen: hoch, Looping-Bogen, wieder runter
+    const pts = 160;
+    for (let k = 0; k <= pts; k++) {
+      const t = k / pts, x = Math.round(1 - t * 22), y = Math.round(5 + 9 * Math.sin(Math.PI * Math.min(1, t * 1.25)) - (t > 0.8 ? (t - 0.8) * 25 : 0));
+      if (y < 1) continue;
+      for (const z of [2, 3]) M.set(x, y, z, "Yellow Concrete");
+    }
+    return M;
+  }
+  function geschenkwuerfel(){
+    const M = new Model(), N = 7;
+    for (let y = 1; y <= N; y++) for (let z = 0; z < N; z++) for (let x = 0; x < N; x++) {
+      if (!(x === 0 || x === N - 1 || z === 0 || z === N - 1 || y === N)) continue;
+      const band = x === 3 || z === 3 || y === 4;
+      M.set(x, y, z, band ? "Yellow Concrete" : ((x >> 1) + (y >> 1) + (z >> 1)) % 2 ? "Red Concrete" : "Orange Concrete");
+    }
+    for (let y = 1; y <= 2; y++) M.set(3, y, N - 1, null); // Tür
+    for (let z = -1; z <= N; z++) for (let x = -1; x <= N; x++) if (x < 0 || x >= N || z < 0 || z >= N ? (x * 7 + z * 3) % 4 !== 0 : true) M.set(x, N + 1, z, "Snow Block");
+    for (let z = 1; z < N - 1; z++) for (let x = 1; x < N - 1; x++) if ((x + z) % 3) M.set(x, N + 2, z, "Snow Block");
+    return M;
+  }
+  function schlittenschiff(){
+    const M = new Model(), L = 11;
+    for (let z = 0; z < L; z++) {
+      const w = z < 2 || z > L - 3 ? 1 : 2;
+      for (let y = 1; y <= 3; y++) {
+        const ww = y === 1 ? w - 1 : w;
+        for (let x = -ww; x <= ww; x++) {
+          const wall = Math.abs(x) === ww || y === 1 || z === 0 || z === L - 1;
+          if (!wall) continue;
+          M.set(x + 2, y, z, (x + z + y) % 4 === 0 ? "Red Concrete" : "Yellow Concrete");
+        }
+      }
+    }
+    for (const z of [1, 5, 9]) { for (let y = 4; y <= 6; y++) M.set(2, y, z, "Spruce Fence"); M.set(2, 7, z, "Red Concrete"); }
+    [[0, 4, 3], [4, 4, 3], [0, 4, 7], [4, 4, 7]].forEach(([x, y, z]) => M.set(x, y, z, "Red Concrete"));
+    return M;
+  }
+
   // ---------- Alles zusammen ----------
   const SIZES = {
-    41: { felder: 8, turm: 17, maschine: [-6, -9], computer: [4, -4], werkbank: [8, 6], pack: [-13, 4], baeume: [[8, -11, 11], [14, -2, 10], [-8, 10, 8]], geschenke: [[3, -12], [-4, 7], [3, 10]] },
-    61: { felder: 12, turm: 21, maschine: [-9, -14], computer: [3, -10], werkbank: [15, 2], pack: [-19, 6], baeume: [[3, -18, 17], [17, -7, 15], [-12, 15, 12]], geschenke: [[6, -15], [-5, 8], [14, 7], [-15, -3]] },
-    81: { felder: 16, turm: 21, maschine: [-12, -18], computer: [4, -13], werkbank: [20, 3], pack: [-25, 8], baeume: [[4, -24, 22], [22, -9, 19], [-16, 20, 16], [12, 22, 14]], geschenke: [[13, -17], [-7, 11], [18, 9], [-20, -4]] }
+    41: { felder: 8, turm: 17, maschine: [-6, -9], computer: [4, -4], werkbank: [8, 6], pack: [-13, 4], sessel: [-14, -3], pult: [10, -8], baeume: [[8, -11, 11], [14, -2, 10], [-8, 10, 8]], geschenke: [[3, -12], [-4, 7], [3, 10]] },
+    51: { felder: 10, turm: 20, maschine: [-8, -11], computer: [3, -6], werkbank: [11, 4], pack: [-16, 5], sessel: [-18, -4], pult: [12, -10], baeume: [[9, -15, 14], [17, -4, 12], [-10, 13, 10]], geschenke: [[4, -14], [-5, 8], [5, 12]] },
+    61: { felder: 12, turm: 21, maschine: [-9, -14], computer: [3, -10], werkbank: [15, 2], pack: [-19, 6], sessel: [-22, -5], pult: [14, -14], baeume: [[3, -18, 17], [17, -7, 15], [-12, 15, 12]], geschenke: [[6, -15], [-5, 8], [14, 7], [-15, -3]] },
+
   };
-  function build(dIn = 61, opt = {}){
-    const d = SIZES[dIn] ? dIn : 61, S = SIZES[d], c = (d - 1) / 2;
+  function build(dIn = 41, opt = {}){
+    const d = SIZES[dIn] ? dIn : 41, S = SIZES[d], c = (d - 1) / 2;
     const o = { d, felder: S.felder, band: 34 * Math.PI / 180, zackenOben: 64 * Math.PI / 180, schneeAb: 57 * Math.PI / 180, linie: 0.72, punkt: 0.9, innenLila: true, schnee: true, ...opt };
     const teile = [];
     const add = (id, name, M, dx, dz, k, info) => teile.push({ id, name, M, dx, dz, k, info });
@@ -245,12 +324,28 @@
     add("computer", "Computer-Platz", computer(), c + S.computer[0], c + S.computer[1], 0, "Rosa Rundbildschirm auf Birkentisch, Hocker davor.");
     add("werkbank", "Werkbank", werkbank(), c + S.werkbank[0], c + S.werkbank[1], 0, "Hellblauer Tisch mit Bauplan (White Carpet), Hocker davor.");
     add("pack", "Packstation mit Regal", packstation(), c + S.pack[0], c + S.pack[1], 0, "Regal (Spruce Shelf) für Spielzeug, roter Ständer mit Papierrolle.");
+    add("sessel", "Sessel des Weihnachtsmanns", sessel(), c + S.sessel[0], c + S.sessel[1], 0, "Roter Wollsessel mit goldener Kante. Wool Stairs/Slabs sind neu in 26.3, roter Cushion als Sitzkissen.");
+    add("pult", "Wunschzettel-Pult", wunschzettel(), c + S.pult[0], c + S.pult[1], 0, "Lectern für den Wunschzettel, Barrels und Chiseled Bookshelf als Postablage, Lanterns als Licht.");
     S.baeume.forEach(([x, z, h], i) => add("baum" + (i + 1), `Tanne ${i + 1} (${h + 1} hoch)`, tanne(h), c + x, c + z, 0, "Spruce Leaves mit gelber und roter Girlande, bunte Kugeln, Block of Gold als Spitze."));
     const farben = [["Light Blue Concrete", "Red Wool"], ["Red Concrete", "Yellow Wool"], ["Light Blue Concrete", "Red Wool"], ["Red Concrete", "Yellow Wool"]];
     S.geschenke.forEach(([x, z], i) => add("geschenk" + (i + 1), `Geschenk ${i + 1}`, geschenk(...farben[i % 4]), c + x, c + z, 0, "3 × 3 Geschenk mit Schleife."));
     const ALL = new Model();
     teile.forEach(t => ALL.put(t.M, t.dx, 0, t.dz, t.k));
-    return { d, c, o, teile, ALL };
+    // Außenanlagen mit Vorschlag zur Lage (nicht Teil der Kuppel)
+    const R = d / 2, top = Math.ceil(R) + 1;
+    const aussen = [
+      { id: "a-landebahn", name: "Landebahn", M: landebahn(), dx: c - 3, dy: 0, dz: d + 8, info: "7 breit, 41 lang, Richtung Süden. Soul Lanterns am Rand (schmelzen keinen Schnee), rote Pfeilspitze am Start." },
+      { id: "a-rutsche", name: "Rutsche mit Sockel", M: rutsche(), dx: -12, dy: 0, dz: c - 3, info: "Oranger Sockel mit Treppe, gelbe Röhre als Bogen nach Westen. Reine Deko, keine echte Rutsche." },
+      { id: "a-geschenk", name: "Geschenkwürfel-Haus", M: geschenkwuerfel(), dx: c + 6, dy: 0, dz: d + 2, info: "7 × 7 × 7, rot-orange kariert mit gelber Schleife und Schneehaube, Tür nach Süden. Innen Platz als Geschenke-Lager." },
+      { id: "a-schiff", name: "Schlitten-Schiff auf dem Dach", M: schlittenschiff(), dx: c - 6, dy: top - 1, dz: c - 7, info: "Gelb-rot gestreiftes Schlitten-Schiff mit roten Kugeln, sitzt schräg auf der Schneehaube. Gerüst nötig." }
+    ];
+    // Schiff so tief setzen, wie es geht, ohne in die Schneehaube zu ragen
+    const sh = aussen.find(a => a.id === "a-schiff");
+    const hits = dy => { let h = false; sh.M.each((x, y, z) => { if (ALL.get(x + sh.dx, y + dy, z + sh.dz)) h = true; }); return h; };
+    sh.dy = top + 3; while (sh.dy > 0 && !hits(sh.dy - 1)) sh.dy--;
+    const SITE = new Model().put(ALL, 0, 0, 0);
+    aussen.forEach(a => SITE.put(a.M, a.dx, a.dy, a.dz));
+    return { d, c, o, teile, ALL, aussen, SITE };
   }
 
   const api = { build, Model, tanne, geschenk, SIZES: Object.keys(SIZES).map(Number) };
