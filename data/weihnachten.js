@@ -20,9 +20,9 @@ window.XMAS_DATA = {
     { id: "", name: "Materialrechner", kurz: "Stacks, Shulker Boxes und Rohstoffe für ganze Projekte.", status: "kommt", icon: "Chest" }
   ],
   bereiche: [
-    { id: "xmas-deko", th: "deko:schneemann", name: "Deko-Baupläne", kurz: "Schneemann, Rentier, Schlitten, Lebkuchenhaus, Kamin und Tannenbaum mit wählbarer Höhe.", status: "fertig, ungetestet" },
     
-    { name: "Dorfhäuser", kurz: "Diagonalhaus, Bäckerei, Toy Shop, Taverne: Schicht für Schicht.", status: "kommt" },
+    
+    { name: "Weitere Dorfhäuser", kurz: "Taverne mit Durchgang, Schmiede, Fischerei, Speicher, Diagonalhaus.", status: "kommt" },
     
     
     

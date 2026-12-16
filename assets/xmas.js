@@ -35,8 +35,14 @@ window.XMAS_VIEW = (() => {
     main.innerHTML = `
     <div class="xhero"><div class="snow" aria-hidden="true"></div>
       <h2>Weihnachtsdorf</h2><p>${esc(X.intro)}</p></div>
+    <h2 class="sec">So könnte das Dorf aussehen</h2>
+    <div class="panel dorfplan">${window.DORFPLAN ? window.DORFPLAN.svg() : ""}<p class="note">Grobe Idee, nicht maßstäblich. Gebäude mit Bauplan sind anklickbar. Lage nach eurer Planung: Markt in der Mitte, Hafen im Osten, Kirche erhöht.</p></div>
     <h2 class="sec">Großprojekt</h2>
     <div class="cards">${(X.projekte || []).map(w => `<a href="#${esc(w.id)}" class="card big"><canvas class="th" data-th="santa" aria-hidden="true"></canvas><span class="ic"><i style="background-image:url(${icon(w.icon)})"></i><i style="background-image:url(${icon("White Stained Glass")})"></i><i style="background-image:url(${icon("Snow Block")})"></i></span><h3>${esc(w.name)}</h3><p>${esc(w.kurz)}</p><span class="row"><span class="badge no">${esc(w.status)}</span></span></a>`).join("")}</div>
+    <h2 class="sec">Dorfgebäude</h2>
+    <div class="cards">${(window.DEKO_VIEW ? window.DEKO_VIEW.ITEMS : []).filter(d => d.kind === "haus").map(d => `<a class="card" href="#deko-${esc(d.id)}"><canvas class="th" data-th="deko:${esc(d.id)}" aria-hidden="true"></canvas><h3>${esc(d.name)}</h3><p>${esc(d.kurz)}</p><span class="row"><span class="badge">Bauplan</span><span class="badge no">ungeprüft</span></span></a>`).join("")}</div>
+    <h2 class="sec">Weihnachts-Deko</h2>
+    <div class="cards">${(window.DEKO_VIEW ? window.DEKO_VIEW.ITEMS : []).filter(d => d.kind !== "haus").map(d => `<a class="card" href="#deko-${esc(d.id)}"><canvas class="th" data-th="deko:${esc(d.id)}" aria-hidden="true"></canvas><h3>${esc(d.name)}</h3><p>${esc(d.kurz)}</p><span class="row"><span class="badge">Bauplan</span><span class="badge no">ungeprüft</span></span></a>`).join("")}</div>
     <h2 class="sec">Werkzeuge</h2>
     <div class="cards">${X.werkzeuge.map(w => `<${w.id ? `a href="#${esc(w.id)}"` : "div"} class="card${w.id ? "" : " off"}">
       ${w.th ? `<canvas class="th" data-th="${esc(w.th)}" aria-hidden="true"></canvas>` : `<span class="th none" aria-hidden="true"><i style="background-image:url(${icon(w.icon)})"></i></span>`}

@@ -58,19 +58,31 @@ window.DEKO_VIEW = (() => {
     { id: "lebkuchen", name: "Lebkuchenhaus", kurz: "7 × 7 Haus aus Terracotta mit Zuckerguss-Dach (White Concrete Stairs, neu in 26.3) und Zuckerstangen an den Ecken.", m: lebkuchenhaus, tipp: "Stairs am Dach zeigen mit der hohen Seite zur Mitte. Bonbons sind Wool-Blöcke an der Front." },
     { id: "kamin", name: "Kamin", kurz: "Kamin aus Bricks mit Campfire, Sims aus Spruce Slabs und Candles.", m: kamin, tipp: "Campfire-Feuer breitet sich nicht aus, wer drauf steht nimmt aber Schaden. Rauch steigt etwa 10 Blöcke, mit Hay Bale darunter etwa 24. Der Schornstein muss offen sein, damit der Rauch nach oben kann." },
     { id: "tanne", name: "Tannenbaum", kurz: "Höhe frei wählbar, mit oder ohne Girlanden und Kugeln.", m: null, tipp: "Selbst gesetzte Spruce Leaves verrotten nie, auch ohne Stamm." }
-  ];
+  ].map(i => ({ kind: "deko", ...i })).concat(window.HAUS ? window.HAUS.items : []);
 
   let cur = null, L = null, layer = 0, turn = 0, sel = "schneemann", treeH = 14, treeDeko = true;
-  function view(){
+  // Übersicht: jede Deko und jedes Gebäude als eigene Karte
+  function list(){
     const { esc, main } = window.HB;
+    const card = i => `<a class="card" href="#deko-${esc(i.id)}"><canvas class="th" data-th="deko:${esc(i.id)}" aria-hidden="true"></canvas><h3>${esc(i.name)}</h3><p>${esc(i.kurz)}</p><span class="row"><span class="badge">Bauplan</span><span class="badge no">ungeprüft</span></span></a>`;
     main.innerHTML = `<a class="back" href="#weihnachtsdorf">← Weihnachtsdorf</a>
-    <div class="head"><div><h2>Deko-Baupläne</h2><p>Kleine Bauten für Dorf und Kuppel. Schicht für Schicht, mit 3D-Ansicht und Materialliste.</p></div>
-      <div class="badges"><span class="badge no">ungeprüft</span><span class="badge">Java 26.3</span></div></div>
-    <div class="chips" role="group" aria-label="Deko">${ITEMS.map(i => `<button class="chip" data-d="${i.id}" aria-current="${i.id === sel}">${esc(i.name)}</button>`).join("")}</div>
+    <div class="head"><div><h2>Gebäude und Deko</h2><p>Jedes Stück einzeln, mit Schichtplan, 3D-Ansicht und Materialliste. Eigene Entwürfe im Dorfstil, nicht im Spiel getestet.</p></div></div>
+    <h2 class="sec">Dorfgebäude</h2><div class="cards">${ITEMS.filter(i => i.kind === "haus").map(card).join("")}</div>
+    <h2 class="sec">Weihnachts-Deko</h2><div class="cards">${ITEMS.filter(i => i.kind !== "haus").map(card).join("")}</div>`;
+  }
+  function view(id){
+    const { esc, main } = window.HB;
+    const it = ITEMS.find(i => i.id === id); if (!it) return list();
+    sel = it.id; layer = 0; turn = 0;
+    document.title = it.name + " · Server-Wiki";
+    main.innerHTML = `<a class="back" href="#xmas-deko">← Gebäude und Deko</a>
+    <div class="head"><div><h2>${esc(it.name)}</h2><p>${esc(it.kurz)}</p></div>
+      <div class="badges"><span class="badge">${it.kind === "haus" ? "Dorfgebäude" : "Deko"}</span><span class="badge no">ungeprüft</span><span class="badge">Java 26.3</span></div></div>
+    ${it.gag ? `<div class="gag"><strong>Geheimraum Ü18 (Augenzwinkern)</strong><p>${esc(it.gag)}</p></div>` : ""}
     <div class="panel" id="d-tree" hidden><div class="flds">
       <label class="fld"><span>Höhe</span><input type="range" id="d-h" min="8" max="30" value="${treeH}"><small id="d-hv"></small></label>
       <label class="chk"><input type="checkbox" id="d-deko" ${treeDeko ? "checked" : ""}> Girlanden und Kugeln</label></div></div>
-    <p class="fazit" id="d-kurz"></p>
+    <p class="fazit" id="d-kurz" hidden></p>
     <div class="panel">
       <div class="gviews">
         <div><p class="lbl">Schicht von oben (Norden oben, Vorderseite unten). Blass = Schicht darunter</p><canvas id="d-grid" class="lgrid" role="img" aria-label="Schichtplan"></canvas></div>
@@ -81,10 +93,9 @@ window.DEKO_VIEW = (() => {
       <div class="ctrl"><button class="btn" id="d-dn" aria-label="Schicht runter">▼</button><input type="range" id="d-rng" min="0" value="0" aria-label="Schicht"><button class="btn" id="d-up" aria-label="Schicht hoch">▲</button></div>
       <div class="legend" id="d-legend"></div>
     </div>
-    <div class="cols"><div class="panel"><h3>Material</h3><div id="d-mat"></div></div><div class="panel"><h3>Tipp</h3><p id="d-tipp"></p><p class="note">Mechanik-Hinweise nach Minecraft Wiki (Java), nicht im Spiel getestet.</p></div></div>`;
+    <div class="cols"><div class="panel"><h3>Material</h3><div id="d-mat"></div></div><div class="panel">${it.schritte ? `<h3>Bauablauf</h3><ol class="steps">${it.schritte.map(t => `<li>${esc(t)}</li>`).join("")}</ol>` : ""}<h3>Tipp</h3><p id="d-tipp"></p>${it.quelle ? `<p><a class="src" href="${esc(it.quelle.url)}" target="_blank" rel="noopener">${esc(it.quelle.text)} ↗</a></p>` : ""}<p class="note">Mechanik-Hinweise nach Minecraft Wiki (Java), nicht im Spiel getestet.</p></div></div>`;
     const $ = id => document.getElementById(id);
-    document.querySelectorAll("[data-d]").forEach(b => b.onclick = () => { sel = b.dataset.d; document.querySelectorAll("[data-d]").forEach(x => x.setAttribute("aria-current", x === b)); load(); });
-    $("d-h").oninput = () => { treeH = +$("d-h").value; load(); };
+        $("d-h").oninput = () => { treeH = +$("d-h").value; load(); };
     $("d-deko").onchange = () => { treeDeko = $("d-deko").checked; load(); };
     $("d-rng").oninput = () => setL(+$("d-rng").value);
     $("d-up").onclick = () => setL(layer + 1); $("d-dn").onclick = () => setL(layer - 1);
@@ -133,5 +144,5 @@ window.DEKO_VIEW = (() => {
     names.forEach((b, i) => { const k = String.fromCharCode(48 + i); ch[b] = k; leg[k] = { block: b }; });
     window.HB.drawIso(cv, { E: L.L.map(l => ({ raster: l.map(r => r.map(b => b ? ch[b] : ".").join("")) })), leg, layer, turn });
   }
-  return { view, ITEMS };
+  return { view, list, ITEMS };
 })();

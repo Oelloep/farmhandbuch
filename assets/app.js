@@ -275,7 +275,8 @@ function route(){
     else if (h === "top10") viewTop();
     else if (h === "weihnachtsdorf") window.XMAS_VIEW.hub();
     else if (h === "xmas-santa") { document.title = "Weihnachtsmann-Kuppel · Server-Wiki"; window.SANTA_VIEW.view(); }
-    else if (h === "xmas-deko") { document.title = "Deko-Baupläne · Server-Wiki"; window.DEKO_VIEW.view(); }
+    else if (h === "xmas-deko") { document.title = "Gebäude und Deko · Server-Wiki"; window.DEKO_VIEW.list(); }
+    else if (h.startsWith("deko-")) window.DEKO_VIEW.view(h.slice(5));
     else if (h === "xmas-kuppel") { document.title = "Kuppel-Generator · Server-Wiki"; window.XMAS_VIEW.kuppel(); }
     else if (h === "base") viewSoon("Base", "Treehouse, Glaskuppel, Höhle und Lager folgen später.");
     else viewFarmen();
