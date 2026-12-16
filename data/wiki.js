@@ -7,7 +7,7 @@ window.WIKI = {
     // Von Öllöp auszufüllen. Leere Werte werden als „fehlt noch“ angezeigt.
     server: [
       { k: "Version", v: "Java 26.3 (Vanilla-Server)" },
-      { k: "Erlaubte Mods", v: "Client-Mods wie Sodium, Voxy, Litematica laufen (Server ist Vanilla). Offizielle Liste fehlt noch." },
+      { k: "Mods", v: "Bei Öllöp laufen Sodium, Voxy, Litematica (nur Client, Server ist Vanilla). Was erlaubt ist, fehlt noch." },
       { k: "Simulation Distance", v: "Planung mit 10 Chunks (Server-Wert nicht bestätigt)" },
       { k: "Regeln", v: "" },
       { k: "Wichtige Orte", v: "" }
