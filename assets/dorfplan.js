@@ -35,13 +35,13 @@ window.DORFPLAN = (() => {
       <g class="pop" style="animation-delay:.55s;transform-origin:204px 121px"><rect x="198" y="70" width="12" height="50" fill="#8f8f8b"/><polygon points="196,70 204,48 212,70" fill="#6e4f30"/><circle cx="204" cy="45" r="2.5" fill="#f2c230"/></g>
       ${H(450, 150, 34, 26, "#8e2121", "#c9b38a", "Toy Shop", "#deko-toyshop", 0.8)}
       ${H(282, 262, 30, 24, "#6e4f30", "#e3c9a0", "Bäckerei", "#deko-baeckerei", 1.0)}
-      ${H(418, 300, 40, 26, "#5a3d22", "#b9a07a", "Taverne mit Durchgang", null, 1.2)}
-      ${H(240, 330, 30, 22, "#3a3a3a", "#8f8f8b", "Schmiede", null, 1.35)}
-      ${H(520, 92, 22, 36, "#6e4f30", "#9a6a4a", "", null, 1.5)}${H(546, 92, 22, 36, "#6e4f30", "#9a6a4a", "Speicher", null, 1.55, -12)}
-      ${H(548, 330, 28, 20, "#2a5a7a", "#c9b38a", "Fischerei", null, 1.7)}
+      ${H(418, 300, 40, 26, "#5a3d22", "#b9a07a", "Taverne mit Durchgang", "#deko-taverne", 1.2)}
+      ${H(240, 330, 30, 22, "#3a3a3a", "#8f8f8b", "Schmiede", "#deko-schmiede", 1.35)}
+      ${H(520, 92, 22, 36, "#6e4f30", "#9a6a4a", "", null, 1.5)}${H(546, 92, 22, 36, "#6e4f30", "#9a6a4a", "Speicher", "#deko-speicher", 1.55, -12)}
+      ${H(548, 330, 28, 20, "#2a5a7a", "#c9b38a", "Fischerei", "#deko-fischerei", 1.7)}
       <g class="pop" style="animation-delay:1.9s;transform-origin:620px 240px">${[[600, 190, 70], [600, 238, 90], [600, 286, 60]].map(([x, y, l]) => `<rect x="${x}" y="${y}" width="${l}" height="7" fill="#6e4f30"/>${Array.from({ length: Math.floor(l / 18) }, (_, k) => `<rect x="${x + 8 + k * 18}" y="${y + 7}" width="3" height="6" fill="#553a22"/>`).join("")}`).join("")}<text x="640" y="315" class="dl">Hafen mit Stegen</text></g>
       <g class="pop" style="animation-delay:2.1s;transform-origin:720px 250px"><g class="bob"><path d="M690 255 L750 255 L740 270 L700 270Z" fill="#6e4f30"/><rect x="718" y="205" width="3" height="50" fill="#553a22"/><polygon points="721,208 745,240 721,240" fill="#f4f1ea"/><polygon points="718,212 698,240 718,240" fill="#e8e2cf"/></g><text x="720" y="290" class="dl">festgefrorenes Segelschiff</text></g>
-      <g class="pop" style="animation-delay:2.3s;transform-origin:735px 110px"><polygon points="728,120 742,120 739,75 731,75" fill="#f4f1ea" stroke="#c0392b" stroke-width="3" stroke-dasharray="6 6"/><rect x="729" y="66" width="12" height="9" fill="#f2c230"/><polygon class="beam" points="735,70 800,50 800,90" fill="#f2c230" opacity=".35" style="transform-origin:735px 70px"/><text x="735" y="136" class="dl">Leuchtturm (Idee)</text></g>
+      <a href="#deko-leuchtturm"><g class="pop" style="animation-delay:2.3s;transform-origin:735px 110px"><polygon points="728,120 742,120 739,75 731,75" fill="#f4f1ea" stroke="#c0392b" stroke-width="3" stroke-dasharray="6 6"/><rect x="729" y="66" width="12" height="9" fill="#f2c230"/><polygon class="beam" points="735,70 800,50 800,90" fill="#f2c230" opacity=".35" style="transform-origin:735px 70px"/><text x="735" y="136" class="dl">Leuchtturm</text></g></a>
       <a href="#xmas-santa"><g class="pop" style="animation-delay:2.5s;transform-origin:110px 360px"><path d="M70 380 A40 34 0 0 1 150 380Z" fill="#b9d8f0" stroke="#5a6a8a" stroke-width="2"/><path d="M84 356 A40 34 0 0 1 136 356" fill="none" stroke="#fff" stroke-width="5"/><text x="110" y="398" class="dl">Weihnachtsmann-Kuppel (Ort offen)</text></g></a>
       <g class="snowfx">${flakes}</g>
       <g class="compass"><circle cx="40" cy="420" r="16" fill="#fff" opacity=".8"/><path d="M40 406 L35 420 L40 416 L45 420Z" fill="#c0392b"/><text x="40" y="432" class="dl">N</text></g>
