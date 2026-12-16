@@ -64,7 +64,7 @@ window.WIKI_VIEW = (() => {
       <div class="panel"><h3>Diese Farmen brauchen wir</h3><div class="mini">${need.map(f => `<a href="#farm-${esc(f.id)}">${f.ebenen ? `<canvas class="th sm" data-th="farm:${esc(f.id)}" aria-hidden="true"></canvas>` : `<div class="th sm thinfo" aria-hidden="true"><b>Kurzinfo</b><small>kein Bauplan</small></div>`}<span>${esc(f.name)}</span></a>`).join("")}</div></div>
     </div>
     <h2 class="sec">Schnell nachschauen</h2>
-    <div class="tips">${[W.hotkeys[7], { k: "F3 + G", t: W.f3[0].t }, (window.TIPPS ? window.TIPPS.flatMap(c => c.eintraege || []).find(t => t && /Hopper mit Strom/.test(t.titel || "")) : null) || W.alltag[0]].map(x => x.titel ? tipCard(x) : `<div class="tip"><h3><kbd>${esc(x.k)}</kbd></h3><p>${esc(x.t)}</p><a href="#wissen">Alle Hotkeys</a></div>`).join("")}</div>`;
+    <div class="tips">${[W.hotkeys.find(h => /Pick Block/.test(h.t)), { k: "F3 + G", t: W.f3[0].t }, (window.TIPPS ? window.TIPPS.flatMap(c => c.eintraege || []).find(t => t && /Hopper mit Strom/.test(t.titel || "")) : null) || W.alltag[0]].map(x => x.titel ? tipCard(x) : `<div class="tip"><h3><kbd>${esc(x.k)}</kbd></h3><p>${esc(x.t)}</p><a href="#wissen">Alle Hotkeys</a></div>`).join("")}</div>`;
     if (window.DEKO_VIEW) window.DEKO_VIEW.jumpers();
   }
 
@@ -86,21 +86,19 @@ window.WIKI_VIEW = (() => {
   }
 
   // ---------- Wissen: Tastatur-Werkzeug ----------
+  // Deutsche Tastatur (QWERTZ). [Taste, Breite]; Breite 1 = normale Taste
   const ROWS = [
-    ["Esc", "F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10", "F11", "F12"],
-    ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"],
-    ["Tab", "Q", "W", "E", "R", "T", "Z", "U", "I", "O", "P"],
-    ["A", "S", "D", "F", "G", "H", "J", "K", "L"],
-    ["Shift", "Y", "X", "C", "V", "B", "N", "M"],
-    ["Ctrl", "Leertaste"]
+    [["Esc", 1.3], ["F1"], ["F2"], ["F3"], ["F4"], ["F5"], ["F6"], ["F7"], ["F8"], ["F9"], ["F10"], ["F11"], ["F12"]],
+    [["^"], ["1"], ["2"], ["3"], ["4"], ["5"], ["6"], ["7"], ["8"], ["9"], ["0"], ["ß"], ["´"], ["⌫", 1.8]],
+    [["Tab", 1.5], ["Q"], ["W"], ["E"], ["R"], ["T"], ["Z"], ["U"], ["I"], ["O"], ["P"], ["Ü"], ["+"], ["↵", 1.3]],
+    [["Feststell", 1.8], ["A"], ["S"], ["D"], ["F"], ["G"], ["H"], ["J"], ["K"], ["L"], ["Ö"], ["Ä"], ["#"], ["", 1]],
+    [["Umschalt", 1.4], ["<"], ["Y"], ["X"], ["C"], ["V"], ["B"], ["N"], ["M"], [","], ["."], ["-"], ["Umschalt ", 2.4]],
+    [["Strg", 1.4], ["Alt", 1.2], ["Leertaste", 6.2], ["Alt Gr", 1.2], ["Strg ", 1.4]]
   ];
   let f3 = false;
   function keyInfo(k){
-    if (f3) { const e = W.f3.find(x => x.k === k); return e ? [`F3 + ${k}`, e.t] : null; }
-    const e = W.hotkeys.find(x => x.k === k || x.k.split(/ \/ |-/).includes(k) || (x.k === "1-9" && /^[1-9]$/.test(k)) || (x.k.startsWith("Ctrl") && k === "Ctrl"));
-    if (k === "F3") return ["F3", "Debug-Bildschirm mit Koordinaten, Biom und Blickrichtung. Gedrückt halten und eine zweite Taste drücken für die Kombinationen unten."];
-    if (k === "W") return ["W", "Vorwärts. Zweimal schnell drücken: Sprinten"];
-    if (k === "Leertaste") return ["Leertaste", "Springen. Auf Scaffolding: hochklettern"];
+    if (f3) { if (k === "F3") return ["F3", "wird gehalten"]; const e = W.f3.find(x => x.k === k); return e ? [`F3 + ${k}`, e.t] : null; }
+    const e = W.hotkeys.find(x => (x.tasten || []).includes(k));
     return e ? [e.k, e.t] : null;
   }
   function wissen(){
@@ -115,7 +113,7 @@ window.WIKI_VIEW = (() => {
       <p class="note">${esc(W.mac)}</p>
     </div>
     <div class="cols">
-      <div class="panel"><h3>Alle Hotkeys</h3><table><tbody>${W.hotkeys.map(h => `<tr><td style="width:11em"><kbd>${esc(h.k)}</kbd></td><td>${esc(h.t)}</td></tr>`).join("")}</tbody></table></div>
+      <div class="panel"><h3>Alle Hotkeys</h3><table><tbody>${W.hotkeys.map(h => `<tr><td style="width:11em"><kbd>${esc(h.k)}</kbd></td><td>${esc(h.t)}${h.g ? ` <span class="badge">${esc(h.g)}</span>` : ""}</td></tr>`).join("")}</tbody></table></div>
       <div class="panel"><h3>F3 + Taste</h3><table><tbody>${W.f3.map(h => `<tr><td style="width:6em"><kbd>F3</kbd> + <kbd>${esc(h.k)}</kbd></td><td>${esc(h.t)}</td></tr>`).join("")}</tbody></table>
         <p class="note">Quellen: ${W.hotkeyQuellen.map(q => `<a href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.text)}</a>`).join(" · ")}</p></div>
     </div>
@@ -126,10 +124,11 @@ window.WIKI_VIEW = (() => {
     ${(window.TIPPS || []).filter(k => k.kategorie === "Lifehacks").map(k => `<h2 class="sec">Mechanik-Kniffe</h2><div class="tips">${k.eintraege.map(t => tipCard(t, null, 3)).join("")}</div>`).join("")}`;
     const kb = document.getElementById("kb"), info = document.getElementById("kinfo");
     const draw = () => {
-      kb.innerHTML = ROWS.map(r => `<div class="kr">${r.map(k => { const i = keyInfo(k); return `<button class="key${i ? " on" : ""}${k === "Leertaste" ? " space" : ""}${["Shift", "Ctrl", "Tab"].includes(k) ? " wide" : ""}${f3 && k === "F3" ? " held" : ""}" data-k="${esc(k)}">${esc(k)}</button>`; }).join("")}</div>`).join("");
+      kb.innerHTML = ROWS.map(r => `<div class="kr">${r.map(([k, w = 1]) => { const i = k ? keyInfo(k) : null;
+        return k ? `<button class="key${i && !(f3 && k === "F3") ? " on" : ""}${f3 && k === "F3" ? " held" : ""}" style="flex-grow:${w}" data-k="${esc(k)}">${esc(k.trim())}</button>` : `<span class="key gap" style="flex-grow:${w}"></span>`; }).join("")}</div>`).join("");
       kb.querySelectorAll(".key").forEach(b => b.onclick = () => {
         const i = keyInfo(b.dataset.k); kb.querySelectorAll(".sel").forEach(x => x.classList.remove("sel")); b.classList.add("sel");
-        info.innerHTML = i ? `<kbd>${esc(i[0])}</kbd> ${esc(i[1])}` : `<kbd>${esc(b.dataset.k)}</kbd> hat ${f3 ? "mit F3 " : ""}keine besondere Funktion.`;
+        info.innerHTML = i ? `<kbd>${esc(i[0])}</kbd> ${esc(i[1])}` : `<kbd>${esc(b.dataset.k.endsWith(" ") ? b.dataset.k.trim() + " (rechts)" : b.dataset.k)}</kbd> ist ${f3 ? "mit F3 " : ""}nicht belegt.`;
       });
     };
     const mode = v => { f3 = v; document.getElementById("k-n").setAttribute("aria-pressed", !v); document.getElementById("k-f3").setAttribute("aria-pressed", v); info.textContent = v ? "F3 wird gehalten. Grüne Tasten haben eine Kombination." : "Taste antippen, um zu sehen, was sie macht."; draw(); };

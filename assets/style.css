@@ -179,9 +179,9 @@ kbd{display:inline-block;font:700 13px/1 "Nunito Sans",sans-serif;padding:5px 8p
 .kbdhead .seg{margin:0}
 .kb{display:flex;flex-direction:column;gap:6px;overflow-x:auto;padding-bottom:4px}
 .kr{display:flex;gap:6px}
-.kr:nth-child(3){padding-left:10px}.kr:nth-child(4){padding-left:30px}.kr:nth-child(5){padding-left:0}
-.key{flex:0 0 auto;min-width:44px;height:44px;padding:0 8px;border-radius:8px;border:1px solid var(--line);border-bottom-width:4px;background:var(--bg);color:var(--mute);font:700 14px "Nunito Sans",sans-serif;cursor:pointer}
-.key.wide{min-width:74px}.key.space{min-width:260px}
+.kb{min-width:0}.kr{width:100%;min-width:640px}
+.key{flex:1 1 0;min-width:0;height:44px;padding:0 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-radius:8px;border:1px solid var(--line);border-bottom-width:4px;background:var(--bg);color:var(--mute);font:700 14px "Nunito Sans",sans-serif;cursor:pointer}
+.key.gap{visibility:hidden}.kr:first-child{margin-bottom:6px}
 .key.on{background:light-dark(#eef3ea,#22301b);color:var(--ink);border-color:var(--grass)}
 .key.held{background:var(--acc);color:#1d1a16}
 .key.sel{outline:3px solid var(--acc);outline-offset:1px}
@@ -355,3 +355,4 @@ details.help ul{margin:8px 0 0;padding-left:20px}
 .d3sel .dot{flex:none;width:14px;height:14px;border-radius:50%;margin-top:5px}
 .d3list td,.d3list th{vertical-align:middle}.d3list select{font:inherit;padding:3px}.d3act{white-space:nowrap;text-align:right}
 @media (max-width:600px){.d3lab{font-size:10.5px}.d3act{white-space:normal}.d3act .btn{display:block;margin:3px 0;text-align:center}.d3list td,.d3list th{padding:6px 3px}.d3list select{max-width:88px}.d3box{height:62vh}.dorfplan .d3go{float:none;display:block;text-align:center;margin:0 0 8px}}
+@media (max-width:600px){.kr{min-width:540px}.key{height:38px;font-size:12px;border-radius:6px}.kr,.kb{gap:4px}}

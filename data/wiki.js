@@ -13,20 +13,38 @@ window.WIKI = {
       { k: "Wichtige Orte", v: "" }
     ]
   },
+  // Standardbelegung Java 26.3, beschriftet wie auf einer deutschen Tastatur (QWERTZ).
+  // tasten = Tasten auf dem Spickzettel (Namen wie in assets/wiki.js, ROWS). Quelle: Minecraft Wiki "Controls" und de.minecraft.wiki "Steuerung".
   hotkeys: [
-    { k: "F1", t: "HUD ausblenden, gut für Screenshots", g: "Ansicht" },
-    { k: "F2", t: "Screenshot", g: "Ansicht" },
-    { k: "F5", t: "Kamera: 1. Person, von hinten, von vorne", g: "Ansicht" },
-    { k: "F11", t: "Vollbild an/aus", g: "Ansicht" },
-    { k: "Q", t: "Item fallen lassen. Mit Ctrl: ganzer Stack", g: "Items" },
-    { k: "F", t: "Item in die zweite Hand tauschen", g: "Items" },
-    { k: "1-9", t: "Hotbar-Platz wählen. Im Inventar: Item unter der Maus in diesen Platz legen", g: "Items" },
+    { k: "W A S D", tasten: ["W", "A", "S", "D"], t: "Laufen: W vorwärts, S rückwärts, A links, D rechts. W zweimal schnell: sprinten", g: "Bewegen" },
+    { k: "Leertaste", tasten: ["Leertaste"], t: "Springen. Im Wasser: aufsteigen, auf Scaffolding: hochklettern", g: "Bewegen" },
+    { k: "Umschalt (links)", tasten: ["Umschalt"], t: "Schleichen: man fällt nicht von Kanten. Auch: Block an Chest oder Crafting Table setzen, ohne sie zu öffnen", g: "Bewegen" },
+    { k: "Strg (links)", tasten: ["Strg"], t: "Sprinten", g: "Bewegen" },
+    { k: "E", tasten: ["E"], t: "Inventar öffnen und schließen", g: "Items" },
+    { k: "Q", tasten: ["Q"], t: "Item wegwerfen. Strg + Q: ganzen Stapel wegwerfen", g: "Items" },
+    { k: "F", tasten: ["F"], t: "Item mit der Zweithand tauschen", g: "Items" },
+    { k: "1 bis 9", tasten: ["1", "2", "3", "4", "5", "6", "7", "8", "9"], t: "Platz in der Schnellleiste wählen. Im Inventar: Item unter der Maus auf diesen Platz legen", g: "Items" },
+    { k: "R", tasten: ["R"], t: "Rezept oder Handel wiederholen: füllt das Crafting-Feld bzw. den Handel aus dem Inventar nach. Mit Umschalt: ganze Stapel", g: "Items" },
     { k: "Mittlere Maustaste", t: "Pick Block: angeschauten Block in die Hand nehmen", g: "Bauen" },
-    { k: "Shift", t: "Schleichen. Auch: Block an Chest oder Crafting Table setzen, ohne sie zu öffnen", g: "Bauen" },
-    { k: "Ctrl / doppelt W", t: "Sprinten", g: "Bewegen" },
-    { k: "Shift + Klick", t: "Im Inventar: Stack direkt in die Kiste oder zurück schieben", g: "Inventar" },
-    { k: "Doppelklick", t: "Alle gleichen Items auf einen Stack sammeln. Mit Shift: alle gleichen verschieben", g: "Inventar" },
-    { k: "Linksklick ziehen", t: "Stack gleichmäßig auf mehrere Plätze verteilen", g: "Inventar" },
+    { k: "T", tasten: ["T"], t: "Chat öffnen", g: "Chat" },
+    { k: "- (Minus)", tasten: ["-"], t: "Befehlszeile öffnen (Chat mit / am Anfang). Auf der deutschen Tastatur ist das die Minus-Taste, weil dort auf der US-Tastatur der / liegt. Alternativ T drücken und / tippen", g: "Chat" },
+    { k: "Tab", tasten: ["Tab"], t: "Spielerliste anzeigen, solange gedrückt", g: "Mehrspieler" },
+    { k: "O", tasten: ["O"], t: "Freundesliste öffnen", g: "Mehrspieler" },
+    { k: "P", tasten: ["P"], t: "Andere Spieler: Liste der Spieler auf dem Server, dort z. B. Chat einzelner Spieler ausblenden oder melden", g: "Mehrspieler" },
+    { k: "G", tasten: ["G"], t: "Schnellaktionen: öffnet Dialoge, die der Server anbietet. Ohne solche Dialoge passiert nichts", g: "Mehrspieler" },
+    { k: "L", tasten: ["L"], t: "Fortschritte (Advancements) öffnen", g: "Menüs" },
+    { k: "Esc", tasten: ["Esc"], t: "Spielmenü öffnen, offenes Fenster schließen", g: "Menüs" },
+    { k: "F1", tasten: ["F1"], t: "HUD ausblenden, gut für Screenshots", g: "Ansicht" },
+    { k: "F2", tasten: ["F2"], t: "Screenshot (Ordner screenshots)", g: "Ansicht" },
+    { k: "F3", tasten: ["F3"], t: "Debug-Bildschirm mit Koordinaten, Biom und Blickrichtung. Gedrückt halten und eine zweite Taste drücken für die Kombinationen", g: "Ansicht" },
+    { k: "F4", tasten: ["F4"], t: "Zuschauer-Shader an/aus (Bildfilter, wenn man als Zuschauer in einem Mob steckt)", g: "Ansicht" },
+    { k: "F5", tasten: ["F5"], t: "Kamera: 1. Person, von hinten, von vorne", g: "Ansicht" },
+    { k: "F11", tasten: ["F11"], t: "Vollbild an/aus", g: "Ansicht" },
+    { k: "C + 1 bis 9", tasten: ["C"], t: "Nur Kreativmodus: aktuelle Schnellleiste speichern", g: "Kreativ" },
+    { k: "X + 1 bis 9", tasten: ["X"], t: "Nur Kreativmodus: gespeicherte Schnellleiste laden", g: "Kreativ" },
+    { k: "Umschalt + Klick", t: "Im Inventar: Stapel direkt in die Kiste oder zurück schieben", g: "Inventar" },
+    { k: "Doppelklick", t: "Alle gleichen Items auf einen Stapel sammeln. Mit Umschalt: alle gleichen verschieben", g: "Inventar" },
+    { k: "Linksklick ziehen", t: "Stapel gleichmäßig auf mehrere Plätze verteilen", g: "Inventar" },
     { k: "Rechtsklick ziehen", t: "Je 1 Item pro Platz legen", g: "Inventar" }
   ],
   f3: [
@@ -35,18 +53,28 @@ window.WIKI = {
     { k: "H", t: "Erweiterte Tooltips: IDs und Haltbarkeit" },
     { k: "C", t: "Position als Befehl kopieren. Nicht 10 Sekunden halten, das crasht das Spiel absichtlich" },
     { k: "A", t: "Alle Chunks neu laden, hilft bei Grafikfehlern" },
-    { k: "D", t: "Chat leeren" },
+    { k: "D", t: "Chat leeren (getippte Nachrichten bleiben mit Pfeil hoch erreichbar)" },
     { k: "T", t: "Resource Packs neu laden" },
     { k: "P", t: "Automatische Pause bei Fensterwechsel an/aus" },
-    { k: "X", t: "Verbesserte Transparenz an/aus (neu in 26.3)" },
+    { k: "X", t: "Verbesserte Transparenz an/aus" },
+    { k: "I", t: "Block- oder Entity-Daten als Befehl kopieren" },
+    { k: "N", t: "Zwischen Zuschauermodus und letztem Spielmodus wechseln. Nur mit Rechten für /gamemode" },
+    { k: "F4", t: "Spielmodus-Auswahl öffnen. Wechseln klappt nur mit Rechten für /gamemode" },
     { k: "F6", t: "Debug-Optionen (früher F3 + F5)" },
-    { k: "I", t: "Block- oder Entity-Daten kopieren" }
+    { k: "L", t: "Leistungs-Messung (Profiling) starten oder stoppen" },
+    { k: "V", t: "Spielversion in den Chat schreiben" },
+    { k: "1", t: "Profiler-Diagramm an/aus" },
+    { k: "2", t: "FPS-Diagramm an/aus" },
+    { k: "3", t: "Netzwerk-Diagramm an/aus" },
+    { k: "4", t: "Lightmap-Diagramm an/aus" },
+    { k: "Esc", t: "Pause ohne Pausenmenü (nur Einzelspieler)" }
   ],
   hotkeyQuellen: [
     { text: "Minecraft Wiki: Debug hotkey", url: "https://minecraft.wiki/w/Debug_hotkey" },
-    { text: "Minecraft Wiki: Controls", url: "https://minecraft.wiki/w/Controls" }
+    { text: "Minecraft Wiki: Controls", url: "https://minecraft.wiki/w/Controls" },
+    { text: "Minecraft Wiki (deutsch): Steuerung", url: "https://de.minecraft.wiki/w/Steuerung" }
   ],
-  mac: "Auf dem Mac lösen F-Tasten oft Systemfunktionen aus. Dann fn gedrückt halten, also fn + F3 + G. F3 + Q (Hilfeliste) gibt es seit 1.21.11 nicht mehr.",
+  mac: "Minecraft belegt Tasten nach ihrer Position auf der US-Tastatur. Deshalb öffnet bei uns die Minus-Taste (-) die Befehlszeile, nicht /. Y und Z sind nicht belegt. Mac: Strg ist die ctrl-Taste, F-Tasten lösen oft Systemfunktionen aus, dann fn gedrückt halten (fn + F3 + G). F3 + Q (Hilfeliste) gibt es seit 1.21.11 nicht mehr.",
   // Begriffe für Einsteiger (Wissen-Seite und Suche). Quelle: Minecraft Wiki (Java).
   begriffe: [
     { k: "Chunk", t: "Feld von 16 × 16 Blöcken über die ganze Höhe. Die Welt wird in Chunks geladen. F3 + G zeigt die Grenzen." },
@@ -69,7 +97,7 @@ window.WIKI = {
     { titel: "Tiefe statt flacher Wand", text: "Rahmen 1 Block vor, Fenster 1 Block zurück. Schon ein Block Tiefe macht eine Wand lebendig.", bild: "tiefe" },
     { titel: "Erst Umriss, dann Material", text: "Grobform mit Wolle oder Erde abstecken, von außen anschauen, dann erst echtes Material verbauen." },
     { titel: "Palette aus 3 bis 5 Blöcken", text: "Eine Hauptfarbe, eine Nebenfarbe, ein Akzent. Fürs Weihnachtsdorf Spruce und Stone Bricks, Akzent Rot oder Gold." },
-    { titel: "Scaffolding als Gerüst", text: "Scaffolding stapelt sich nach oben, man klettert mit Leertaste hoch und mit Shift runter. Unten abbauen bricht den ganzen Turm.", quelle: { text: "Minecraft Wiki: Scaffolding", url: "https://minecraft.wiki/w/Scaffolding" } },
+    { titel: "Scaffolding als Gerüst", text: "Scaffolding stapelt sich nach oben, man klettert mit Leertaste hoch und mit Umschalt runter. Unten abbauen bricht den ganzen Turm.", quelle: { text: "Minecraft Wiki: Scaffolding", url: "https://minecraft.wiki/w/Scaffolding" } },
     { titel: "Litematica nutzen", text: "Litematica zeigt einen Bauplan als Geisterbild, genau dort, wo jeder Block hin muss. Ob es auf dem Server erlaubt ist, gehört in die Regeln (fehlen noch). Baupläne hier auf der Seite gibt es bisher nur als Schichtplan." },
     { titel: "Licht gegen Monster", text: "Monster wie Zombies spawnen nur bei Licht 0. Große Hallen und Kuppeln innen gleichmäßig beleuchten.", quelle: { text: "Minecraft Wiki: Zombie", url: "https://minecraft.wiki/w/Zombie" } }
   ],
