@@ -13,7 +13,7 @@ function tex(name){ return T.blocks[name] || T.blocks["Stone Bricks"]; }
 function icon(name){ const t = tex(name); return T.url(t.icon || t.top); }
 const srcList = q => `<ul class="mh">${(q || []).map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.text)}</a></li>`).join("")}</ul>`;
 const unkBox = f => f.ungeprueft && f.ungeprueft.length ? `<div class="unk"><h3>Ungeprüft, vor dem Nachbau im Creative testen</h3><ul>${f.ungeprueft.map(u => `<li>${esc(u)}</li>`).join("")}</ul></div>` : "";
-const back = `<a class="back" href="#farmen">← Alle Farmen</a>`;
+const backFarm = `<a class="back" href="#farmen">← Alle Farmen</a>`, back = backFarm;
 
 /* ---------- Farmübersicht ---------- */
 function farmCard(f){
@@ -73,6 +73,7 @@ function raw(c){
   return r;
 }
 function viewBau(f){
+  const back = f.zurueck ? `<a class="back" href="#${esc(f.zurueck.hash)}">← ${esc(f.zurueck.text)}</a>` : backFarm;
   E = buildLayers();
   const used = [...new Set(Object.values(f.legende).map(l => l.block))];
   main.innerHTML = `${back}
@@ -114,11 +115,11 @@ function viewBau(f){
   $("dn").onclick = () => setLayer(Math.max(layer - 1, 0));
   $("prev").onclick = () => setStep(step - 1);
   $("next").onclick = () => setStep(step + 1);
-  $("turn").onclick = () => { turn = (turn + 1) % 4; drawIso(); };
+  $("turn").onclick = () => { turn = (turn + 1) % 4; isoFarm(); };
   if (f.ausbau) { $("m1").onclick = () => { full = false; viewBau(f); }; $("m2").onclick = () => { full = true; viewBau(f); }; }
   document.querySelectorAll("#steps li").forEach((li, i) => li.onclick = () => setStep(i));
   drawMat();
-  isoObs.disconnect(); isoObs.observe($("iso"));
+  isoRedraw = isoFarm; isoObs.disconnect(); isoObs.observe($("iso"));
   setStep(Math.min(step, f.schritte.length - 1));
 }
 function drawMat(){
@@ -147,7 +148,7 @@ function setLayer(l){
   document.getElementById("rng").value = layer;
   document.getElementById("layname").textContent = `Ebene ${layer + 1} von ${E.length}: ${E[layer].name}`;
   document.getElementById("pick").textContent = "Block antippen für Details.";
-  drawGrid(); drawIso();
+  drawGrid(); isoFarm();
 }
 const cellAt = (l, x, z) => E[l]?.raster[z]?.[x] ?? ".";
 function drawGrid(){
@@ -168,8 +169,9 @@ function drawGrid(){
     g.querySelectorAll(".sel").forEach(s => s.classList.remove("sel")); c.classList.add("sel");
   });
 }
-function drawIso(){
-  const cv = document.getElementById("iso"); if (!cv || !F || !E.length) return;
+function drawIso(cv, M){
+  if (!cv || !M || !M.E.length) return;
+  const E = M.E, layer = M.layer, turn = M.turn, LEG = M.leg;
   const W = cv.clientWidth || 300, nz0 = E[0].raster.length, nx0 = E[0].raster[0].length, ny = E.length;
   const nx = turn % 2 ? nz0 : nx0, nz = turn % 2 ? nx0 : nz0;
   const rot = (x, z) => { for (let k = 0; k < turn; k++) [x, z] = [(k % 2 ? nx0 : nz0) - 1 - z, x]; return [x, z]; };
@@ -189,7 +191,8 @@ function drawIso(){
   };
   const orient = (C, d) => { let best = C, bv = -9; for (let r = 0; r < 4; r++) { const R = [0, 1, 2, 3].map(i => C[(i + r) % 4]); const v = (R[0][0] + R[1][0]) * d[0] + (R[0][2] + R[1][2]) * d[2]; if (v > bv) { bv = v; best = R; } } return best; };
   const cubes = [];
-  for (let y = 0; y <= layer; y++) E[y].raster.forEach((row, z0) => [...row].forEach((ch, x0) => { const l = F.legende[ch]; if (l) { const [x, z] = rot(x0, z0); cubes.push({x, y, z, l}); } }));
+  for (let y = 0; y <= layer; y++) E[y].raster.forEach((row, z0) => [...row].forEach((ch, x0) => { const l = LEG[ch]; if (l) { const [x, z] = rot(x0, z0); cubes.push({x, y, z, l}); } }));
+  const solid = M.cull ? new Set(cubes.map(c => c.x + "," + c.y + "," + c.z)) : null;
   cubes.sort((a, b) => a.y - b.y || (a.x + a.z) - (b.x + b.z));
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
   cubes.forEach(({x, y, z, l}) => {
@@ -207,6 +210,7 @@ function drawIso(){
       { n: [0, 0, 1], C: [[X0, Y1, Z1], [X1, Y1, Z1], [X1, y, Z1], [X0, y, Z1]], sh: 0.18 },
       { n: [1, 0, 0], C: [[X1, Y1, Z1], [X1, Y1, Z0], [X1, y, Z0], [X1, y, Z1]], sh: 0.34 }
     ].forEach(fc => {
+      if (solid && solid.has((x + fc.n[0]) + "," + (y + fc.n[1]) + "," + (z + fc.n[2]))) return;
       const dot = d ? fc.n[0] * d[0] + fc.n[2] * d[2] : 0;
       const img = dot === 1 && t.front ? t.front : dot === -1 && t.back ? t.back : fc.n[1] ? t.top : t.side;
       face(img, d && t.rotIcon && !dot ? orient(fc.C, d) : fc.C, fc.sh + dim, al);
@@ -214,7 +218,9 @@ function drawIso(){
   });
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
 }
-const isoObs = new ResizeObserver(() => drawIso());
+const isoFarm = () => drawIso(document.getElementById("iso"), F && { E, leg: F.legende, layer, turn });
+let isoRedraw = null;
+const isoObs = new ResizeObserver(() => isoRedraw && isoRedraw());
 
 /* ---------- Tipps, Top 10, später ---------- */
 function viewTipps(){
@@ -238,10 +244,16 @@ function viewSoon(name, text){
 let lastH = "";
 function route(){
   const h = location.hash.slice(1) || "farmen";
-  const sec = h.startsWith("farm-") ? "farmen" : h;
+  const sec = h.startsWith("farm-") ? "farmen" : h.startsWith("xmas-") || h.startsWith("bau-") ? "weihnachtsdorf" : h;
   document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === sec ? "page" : "false"));
-  isoObs.disconnect();
-  if (h.startsWith("farm-")) {
+  isoObs.disconnect(); isoRedraw = null;
+  if (h.startsWith("bau-")) {
+    const f = (window.XMAS_DATA?.bauten || []).find(x => x.id === h.slice(4));
+    if (!f) { location.hash = "weihnachtsdorf"; return; }
+    if (f !== F) { F = f; step = 0; layer = 0; turn = 0; full = false; }
+    document.title = f.name + " · Weihnachtsdorf";
+    viewBau(f);
+  } else if (h.startsWith("farm-")) {
     const f = D.farms.find(x => x.id === h.slice(5));
     if (!f) return viewFarmen();
     if (f !== F) { F = f; step = 0; layer = 0; turn = 0; full = false; }
@@ -251,7 +263,8 @@ function route(){
     F = null; document.title = "Farm-Handbuch";
     if (h === "tipps") viewTipps();
     else if (h === "top10") viewTop();
-    else if (h === "weihnachtsdorf") viewSoon("Weihnachtsdorf", "Planung, Modelle und Bauanleitungen folgen, sobald die Farmen stehen.");
+    else if (h === "weihnachtsdorf") window.XMAS_VIEW.hub();
+    else if (h === "xmas-kuppel") { document.title = "Kuppel-Generator · Farm-Handbuch"; window.XMAS_VIEW.kuppel(); }
     else if (h === "base") viewSoon("Base", "Treehouse, Glaskuppel, Höhle und Lager folgen später.");
     else viewFarmen();
   }
@@ -264,6 +277,7 @@ document.addEventListener("keydown", e => {
   if (e.key === "ArrowRight") setStep(step + 1);
   if (e.key === "ArrowLeft") setStep(step - 1);
 });
+window.HB = { esc, tex, icon, main, drawIso, isoObserve: (cv, fn) => { isoRedraw = fn; isoObs.disconnect(); isoObs.observe(cv); } };
 window.addEventListener("hashchange", route);
 route();
 }

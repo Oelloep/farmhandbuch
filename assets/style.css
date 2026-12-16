@@ -112,3 +112,35 @@ nav button{text-decoration:none}
 .scroll{overflow-x:auto}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-size:13px}.stack td:empty{display:none}.top10 td.r{padding-inline-start:0}.top10 td.r::before{display:none}}
 .views.one{grid-template-columns:minmax(0,1fr)}
+/* Weihnachtsdorf */
+.xhero{position:relative;overflow:hidden;margin:18px 0 22px;padding:28px 24px;border-radius:14px;background:linear-gradient(160deg,#173a5e,#0e2238 70%);color:#eef4fa}
+.xhero h2{font-size:clamp(34px,6vw,56px);position:relative}
+.xhero p{position:relative;max-width:62ch;margin:8px 0 0;color:#cfe0ee}
+.snow{position:absolute;inset:-40px 0 0;background-image:radial-gradient(2px 2px at 20px 30px,#fff 50%,transparent 51%),radial-gradient(2px 2px at 90px 70px,#fff 50%,transparent 51%),radial-gradient(3px 3px at 160px 20px,#fff 50%,transparent 51%),radial-gradient(2px 2px at 230px 90px,#fff 50%,transparent 51%),radial-gradient(3px 3px at 300px 50px,#fff 50%,transparent 51%);background-size:320px 120px;opacity:.7}
+@media(prefers-reduced-motion:no-preference){.snow{animation:fall 9s linear infinite}@keyframes fall{to{transform:translateY(120px)}}}
+.card.off{cursor:default;opacity:.8}.card.off:hover{border-color:var(--line)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.chip.sm{min-height:36px;padding:4px 10px;font-size:14px}
+.gen{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;margin-bottom:20px;align-items:start}
+.gen .facts{margin:0;grid-template-columns:minmax(0,1fr)}
+@media(max-width:860px){.gen{grid-template-columns:minmax(0,1fr)}.gen .facts{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}}
+.ctlp .seg{display:flex;flex-wrap:wrap;margin:0 0 14px}
+.ctlp .seg button{flex:1 1 auto}
+.flds{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:12px 16px}
+.fld{display:flex;flex-direction:column;gap:4px;font-size:14px}
+.fld>span:first-child{font-weight:700}
+.fld small{color:var(--mute)}
+.numrow{display:flex;gap:4px}
+.fld input,.fld select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.numrow input{text-align:center;flex:1}
+.btn.sm{min-height:36px;padding:0 10px}
+.numrow .btn.sm{min-height:44px;min-width:44px}
+.chk{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer;align-self:end}
+.chk input{width:20px;height:20px;accent-color:var(--grass)}
+.lgrid{display:block;cursor:crosshair;border-radius:6px;image-rendering:pixelated}
+.howto{margin:0 0 16px;padding-left:22px}.howto li{margin-bottom:8px}
+.rows{margin-top:14px}.rows ul{columns:2 220px;font-size:14px}
+.perlayer{display:flex;flex-wrap:wrap;gap:6px;max-height:260px;overflow:auto}
+[hidden]{display:none!important}
+.gviews{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:760px){.gviews{grid-template-columns:minmax(0,1fr)}}

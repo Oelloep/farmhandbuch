@@ -64,7 +64,20 @@ window.TEX = (() => {
   const hiveFront = mk(p => { fill(p, "#d6a64a", 0.12); [3, 7, 11].forEach(y => { for (let x = 0; x < S; x++) p(x, y, "#a8792a"); }); fill(p, "#3a2a12", 0, 6, 8, 10, 11); });
   const hiveTop = mk(p => { fill(p, "#d6a64a", 0.12); frame(p, "#a8792a"); fill(p, "#c08f3a", 0.1, 4, 4, 12, 12); });
   const poppy = mk(p => { for (let y = 7; y < 16; y++) p(7, y, "#3d7a22"); p(6, 11, "#4f9a2a"); p(8, 12, "#4f9a2a"); fill(p, "#d1271c", 0.1, 5, 2, 10, 7); fill(p, "#2b1a14", 0, 7, 4, 8, 5); });
+  // Weihnachtsdorf
+  const tglass = (tint, edge, a) => mk((p, g) => { g.fillStyle = tint; g.fillRect(0, 0, S, S); for (let i = 0; i < S; i++) { p(i, 0, edge); p(i, 15, edge); p(0, i, edge); p(15, i, edge); } [[3, 4], [4, 3], [5, 2]].forEach(([x, y]) => p(x, y, "#ffffff")); });
+  const wGlass = tglass("rgba(245,248,250,.55)", "#e6edf0"), lbGlass = tglass("rgba(120,180,230,.5)", "#8ec3ea");
+  const snowB = mk(p => { fill(p, "#f3f7f8", 0.04); for (let i = 0; i < 14; i++) p(rnd() * S | 0, rnd() * S | 0, "#dfe8ec"); });
+  const pIce = mk(p => { fill(p, "#8db4f0", 0.08); for (let i = 0; i < 10; i++) { const x = rnd() * S | 0, y = rnd() * S | 0; p(x, y, "#b9d2f7"); p(x + 1, y, "#b9d2f7"); } });
+  const qtz = mk(p => { fill(p, "#ece6dc", 0.04); for (let i = 0; i < 8; i++) p(rnd() * S | 0, rnd() * S | 0, "#d9d1c4"); });
   const blocks = {
+    "White Stained Glass": { top: wGlass, side: wGlass, alpha: 0.85 },
+    "Light Blue Stained Glass": { top: lbGlass, side: lbGlass, alpha: 0.85 },
+    "Snow Block": { top: snowB, side: snowB },
+    "Packed Ice": { top: pIce, side: pIce },
+    "Quartz Block": { top: qtz, side: qtz },
+    "Spruce Planks": { top: spruce, side: spruce },
+    "Oak Planks": { top: oak, side: oak },
     "Stone": { top: stoneT, side: stoneT },
     "Sand": { top: sand, side: sand },
     "Moss Block": { top: moss, side: moss },
