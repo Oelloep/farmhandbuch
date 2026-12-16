@@ -9,7 +9,7 @@ window.SANTA_VIEW = (() => {
   const INFO = {
     "White Stained Glass": "Kuppelglas", "Light Blue Terracotta": "Rahmen außen (blaugrau)", "Purpur Block": "Rahmen innen (lila)", "Snow Block": "Schneehaube, schmilzt nicht",
     "Orange Concrete": "Boden / Gesims", "Ochre Froglight": "Leuchtende Mitte der Sternwaage", "Heavy Core": "Gewicht auf der Waage",
-    "Orange Concrete Stairs": "Dachtreppe, hohe Seite zum First (neu in 26.3)", "Yellow Concrete Slab": "Türstufe, untere Hälfte (neu in 26.3)",
+    "Orange Concrete Stairs": "Dachtreppe, hohe Seite zum First (neu in 26.3)", "Yellow Concrete Slab": "Türstufe, untere Hälfte (neu in 26.3)", "Powered Rail": "Start der Rutsche: mit Hebel an startet der Wagen weg vom Block dahinter", "Ladder": "Aufstieg zum Rutschen-Turm", "Yellow Stained Glass": "Röhre der Rutsche, 3 hoch", "Glass": "Ende der Rutsche: an Glas bleibt der Wagen stehen (an festen Blöcken prallt er zurück)",
     "Pink Concrete Slab": "Tastatur (neu in 26.3)", "Light Gray Concrete Slab": "Hocker, Cushion obendrauf (neu in 26.3)",
     "Light Blue Concrete Stairs": "Zackenkante der Werkbank (neu in 26.3)", "Lever": "Hebel an der Wand links neben der Tür",
     "Hopper": "Die drei „Löcher“ im Seitenkasten", "Spruce Shelf": "Regal, Spielzeug hineinlegen", "White Carpet": "Bauplan auf der Werkbank",

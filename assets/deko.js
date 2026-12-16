@@ -19,28 +19,7 @@ window.DEKO_VIEW = (() => {
       [".....", ".....", "..B..", ".....", "....."]
     ]);
   }
-  function rentier(){
-    const L = { B: "Brown Terracotta", F: "Spruce Fence", W: "White Wool", R: "Red Concrete", K: "Block of Coal" };
-    return fromRows(L, [
-      [".F.F.", ".....", ".....", ".F.F.", ".....", "....."],
-      [".F.F.", ".....", ".....", ".F.F.", ".....", "....."],
-      [".BBB.", ".BBB.", ".BBB.", ".BBB.", ".....", "....."],
-      [".WBB.", ".BBB.", ".BBB.", ".BBB.", ".....", "....."],
-      [".....", ".....", ".....", ".BBB.", ".....", "....."],
-      [".....", ".....", ".....", ".BBB.", ".KBK.", "..R.."],
-      [".....", ".....", ".....", "F...F", ".....", "....."],
-      [".....", ".....", "F...F", ".F.F.", ".....", "....."]
-    ]);
-  }
-  function schlitten(){
-    const L = { G: "Block of Gold", R: "Red Concrete", W: "White Wool", Y: "Yellow Concrete", S: "Brown Wool" };
-    return fromRows(L, [
-      ["G.G", "G.G", "G.G", "G.G", "G.G", "G.G", "..."],
-      ["RRR", "RRR", "RRR", "RRR", "RRR", "RRR", "G.G"],
-      ["RRR", "RWR", "R.R", "RSR", "RSR", "RRR", "..."],
-      ["YYY", "Y.Y", "...", ".S.", "...", "...", "..."]
-    ]);
-  }
+  const rentier = () => window.SANTA.rentier(), schlitten = () => window.SANTA.schlitten();
   function lebkuchenhaus(){
     const M = Model(), T = "Terracotta", W = "White Concrete";
     for (let y = 1; y <= 4; y++) for (let z = 0; z < 7; z++) for (let x = 0; x < 7; x++) {

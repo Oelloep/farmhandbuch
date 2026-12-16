@@ -1,9 +1,17 @@
 /* Wiki-Seiten: Start, Bauen, Wissen (mit Tastatur-Werkzeug). Inhalte aus data/wiki.js und data/tipps.js. */
 window.WIKI_VIEW = (() => {
   const W = window.WIKI;
-  const tipCard = (t, bild) => {
-    const { esc } = window.HB;
-    return `<div class="tip">${bild && SVG[bild] ? `<div class="tipimg" aria-hidden="true">${SVG[bild]}</div>` : ""}<h3>${esc(t.titel)}</h3><p>${esc(t.text)}</p>${t.quelle ? `<a href="${esc(t.quelle.url)}" target="_blank" rel="noopener">${esc(t.quelle.text)}</a>` : ""}</div>`;
+  // Passendes Block-Symbol zum Tipp (nach Stichwort), sonst Crafting Table
+  const ICON = [[/hopper/i, "Hopper"], [/redstone|signal|observer/i, "Redstone Dust"], [/eis\b|ice/i, "Packed Ice"], [/schnee|snow/i, "Snow Block"], [/wasser|water|kelp/i, "Water"],
+    [/licht|lantern|fackel|leucht|spawn/i, "Lantern"], [/kerze|candle/i, "Candle"], [/villager|handel/i, "Lectern"], [/bett|bed/i, "Red Bed"], [/woll|wool|farbe|palette/i, "Red Wool"],
+    [/tanne|spruce|baum|leaves/i, "Spruce Leaves"], [/chunk|f3|farm/i, "Grass Block"], [/kiste|chest|shulker|bundle|ender/i, "Chest"], [/slab|stufe/i, "Stone Brick Slab"], [/stair|treppe|dach/i, "Spruce Planks"]];
+  const iconFor = t => { const s = t.titel + " " + t.text; const hit = ICON.find(([re]) => re.test(s)); return hit ? hit[1] : "Crafting Table"; };
+  const tipCard = (t, bild, cat = 0) => {
+    const { esc, icon } = window.HB;
+    const mech = !!t.quelle;
+    return `<div class="tip c${cat % 4}">${bild && SVG[bild] ? `<div class="tipimg" aria-hidden="true">${SVG[bild]}</div>` : ""}
+      <div class="tiphead"><i class="tipic" style="background-image:url(${icon(iconFor(t))})" aria-hidden="true"></i><div><span class="tag">${mech ? "Mechanik" : "Gestaltung"}</span><h3>${esc(t.titel)}</h3></div></div>
+      <p>${esc(t.text)}</p>${t.quelle ? `<a class="src" href="${esc(t.quelle.url)}" target="_blank" rel="noopener">${esc(t.quelle.text)} ↗</a>` : ""}</div>`;
   };
   // Kleine animierte Erklär-Grafiken (SVG, eigene Zeichnung)
   const SVG = {
@@ -60,7 +68,7 @@ window.WIKI_VIEW = (() => {
       <div class="card off"><span class="th none" aria-hidden="true">⌂</span><h3>Dach-Generator</h3><p>Steile Satteldächer mit Stairs und Slabs.</p><span class="row"><span class="badge no">kommt</span></span></div></div>
     <h2 class="sec">Bau-Tipps</h2>
     <div class="tips">${W.bautipps.map(t => tipCard(t, t.bild)).join("")}</div>
-    ${(window.TIPPS || []).filter(k => k.kategorie !== "Lifehacks").map(k => `<h2 class="sec">${esc(k.kategorie)}</h2><div class="tips">${k.eintraege.map(t => tipCard(t)).join("")}</div>`).join("")}`;
+    ${(window.TIPPS || []).filter(k => k.kategorie !== "Lifehacks").map((k, i) => `<h2 class="sec">${esc(k.kategorie)}</h2><div class="tips">${k.eintraege.map(t => tipCard(t, null, i + 1)).join("")}</div>`).join("")}`;
   }
 
   // ---------- Wissen: Tastatur-Werkzeug ----------
@@ -98,8 +106,8 @@ window.WIKI_VIEW = (() => {
         <p class="note">Quellen: ${W.hotkeyQuellen.map(q => `<a href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.text)}</a>`).join(" · ")}</p></div>
     </div>
     <h2 class="sec">Alltagshilfen</h2>
-    <div class="tips">${W.alltag.map(t => tipCard(t)).join("")}</div>
-    ${(window.TIPPS || []).filter(k => k.kategorie === "Lifehacks").map(k => `<h2 class="sec">Mechanik-Kniffe</h2><div class="tips">${k.eintraege.map(t => tipCard(t)).join("")}</div>`).join("")}`;
+    <div class="tips">${W.alltag.map(t => tipCard(t, null, 2)).join("")}</div>
+    ${(window.TIPPS || []).filter(k => k.kategorie === "Lifehacks").map(k => `<h2 class="sec">Mechanik-Kniffe</h2><div class="tips">${k.eintraege.map(t => tipCard(t, null, 3)).join("")}</div>`).join("")}`;
     const kb = document.getElementById("kb"), info = document.getElementById("kinfo");
     const draw = () => {
       kb.innerHTML = ROWS.map(r => `<div class="kr">${r.map(k => { const i = keyInfo(k); return `<button class="key${i ? " on" : ""}${k === "Leertaste" ? " space" : ""}${["Shift", "Ctrl", "Tab"].includes(k) ? " wide" : ""}${f3 && k === "F3" ? " held" : ""}" data-k="${esc(k)}">${esc(k)}</button>`; }).join("")}</div>`).join("");
@@ -113,5 +121,5 @@ window.WIKI_VIEW = (() => {
     document.getElementById("k-f3").onclick = () => mode(true);
     draw();
   }
-  return { start, bauen, wissen };
+  return { tipCard, start, bauen, wissen };
 })();

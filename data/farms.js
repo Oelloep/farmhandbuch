@@ -124,8 +124,8 @@ window.FARM_DATA = {
  "farms": [
   {
    "id": "wolle16",
-   "name": "Wollfarm, alle 16 Farben",
-   "kurz": "Je Farbe ein gefärbtes Schaf in einer Zelle. Frisst es Gras, merkt das ein Observer und ein Dispenser mit Shears schert es.",
+   "name": "Große Wollfarm, alle 16 Farben",
+   "kurz": "Die komplette Anlage für alle 16 Farben: 4 Module mit je 4 gefärbten Schafen. Frisst ein Schaf Gras, merkt das ein Observer und ein Dispenser mit Shears schert es.",
    "geprueft": false,
    "version": "Java 26.3",
    "groesse": "9 × 4 × 7 je Modul (4 Farben), ganze Farm 33 × 4 × 7",
@@ -343,77 +343,12 @@ window.FARM_DATA = {
     "ueberlappung": 1,
     "label": "Ganze Farm (16 Farben)",
     "text": "4 Module nebeneinander, die Außenwand teilen sich je zwei Module. Ergibt 33 × 4 Blöcke Grundfläche und 16 Zellen mit je eigener Chest."
+   },
+   "video": {
+    "url": "https://www.youtube.com/watch?v=YV0i18Vsrs8",
+    "titel": "Ultimate 16-Color Automatic Wool Farm Tutorial (Minecraft 26.3+)",
+    "kanal": "Triloms"
    }
-  },
-  {
-   "id": "dye",
-   "name": "Farbstoffe (Dye)",
-   "typ": "info",
-   "kurz": "Brauchen wir eine eigene Dye-Farm?",
-   "geprueft": false,
-   "version": "Java 26.3",
-   "fazit": "Für Wolle nein: gefärbte Schafe behalten ihre Farbe, je Farbe reicht 1 Dye einmalig. Eine Dye-Farm lohnt erst, wenn ihr viel farbigen Concrete, Glas oder Terracotta verbaut (1 Dye = 8 Blöcke).",
-   "abschnitte": [
-    {
-     "titel": "Quellen für die Grundfarben",
-     "punkte": [
-      "White: Bone Meal oder Lily of the Valley",
-      "Red: Poppy (fällt bei der Iron-Farm ab)",
-      "Yellow: Dandelion oder Sunflower",
-      "Blue: Cornflower (per Bone Meal auf Gras in Plains, Flower Forest, Meadow) oder Lapis",
-      "Green: Cactus schmelzen (Farm läuft schon)",
-      "Brown: Cocoa Beans (Dschungel)",
-      "Magenta: Allium · Light Gray: Azure Bluet/Oxeye Daisy · Orange/Pink: Tulips",
-      "Black: nur Ink Sac (Squid) oder Wither Rose, der Engpass"
-     ]
-    },
-    {
-     "titel": "Mischen",
-     "punkte": [
-      "Orange = Red + Yellow",
-      "Lime = Green + White",
-      "Cyan = Blue + Green",
-      "Light Blue = Blue + White",
-      "Purple = Blue + Red",
-      "Pink = Red + White",
-      "Gray = Black + White",
-      "Light Gray = Black + 2 White"
-     ]
-    },
-    {
-     "titel": "Empfehlung",
-     "punkte": [
-      "Erst halbmanuell: Grasfläche in Flower Forest oder Plains mit Bone Meal düngen, Blumen abernten",
-      "Tall Flowers (Sunflower, Lilac, Rose Bush, Peony) mit Bone Meal duplizieren, auch per Dispenser automatisch",
-      "Alle 16 Dyes gibt es auch beim Wandering Trader",
-      "Biom auf der Map prüfen (F3 zeigt es)"
-     ]
-    }
-   ],
-   "ungeprueft": [
-    "Welche kleinen Blumen in welchem Biom per Bone Meal wachsen",
-    "Automatisches Design (Dispenser düngt, Pistons verschieben Boden) nicht geprüft"
-   ],
-   "quellen": [
-    {
-     "text": "Minecraft Wiki: Dye",
-     "url": "https://minecraft.wiki/w/Dye"
-    },
-    {
-     "text": "Minecraft Wiki: Flower",
-     "url": "https://minecraft.wiki/w/Flower"
-    },
-    {
-     "text": "Minecraft Wiki: Tutorial Flower farming",
-     "url": "https://minecraft.wiki/w/Tutorial:Flower_farming"
-    },
-    {
-     "text": "Minecraft Wiki: Squid",
-     "url": "https://minecraft.wiki/w/Squid"
-    }
-   ],
-   "kategorie": "Farben & Deko",
-   "brauchen": true
   },
   {
    "id": "concrete",
@@ -542,7 +477,13 @@ window.FARM_DATA = {
      "text": "Minecraft Wiki: Sand",
      "url": "https://minecraft.wiki/w/Sand"
     }
-   ]
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=oVsVhS4WTq4",
+    "titel": "EASY Concrete Converter in Minecraft 1.21 Java – Fastest Concrete Farm!",
+    "kanal": "Havok Tutorials",
+    "hinweis": "Automatischer Konverter statt unserer Handstation."
+   }
   },
   {
    "id": "bonemeal",
@@ -711,7 +652,12 @@ window.FARM_DATA = {
      "text": "Minecraft Wiki: Tutorial Bone Meal farming",
      "url": "https://minecraft.wiki/w/Tutorial:Bone_meal_farming"
     }
-   ]
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=vxGq4TN759w",
+    "titel": "Minecraft - BONE MEAL FARM & MOSS FARM - (1.21 - 26.2+)",
+    "kanal": "Chapman Farms"
+   }
   },
   {
    "id": "gunpowder",
@@ -1030,7 +976,12 @@ window.FARM_DATA = {
      "text": "Minecraft Wiki: Mob spawning",
      "url": "https://minecraft.wiki/w/Mob_spawning"
     }
-   ]
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=5pDWav12IG4",
+    "titel": "Minecraft EASY CREEPER Farm Java 1.21/26.4+ Tutorial - 2600+ Gunpowder Per Hour!",
+    "kanal": "Vikas Brine"
+   }
   },
   {
    "id": "slime",
@@ -1298,7 +1249,12 @@ window.FARM_DATA = {
      "text": "Minecraft Wiki: Tutorial Slime farming",
      "url": "https://minecraft.wiki/w/Tutorial:Slime_farming"
     }
-   ]
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=j_BPhn7nVw4",
+    "titel": "OP yet Simple Slime farm [TUTORIAL] 1.21.0-26.3+",
+    "kanal": "Rays Works"
+   }
   },
   {
    "id": "kelp",
@@ -1472,7 +1428,12 @@ window.FARM_DATA = {
      "text": "Minecraft Wiki: Dried Kelp Block",
      "url": "https://minecraft.wiki/w/Dried_Kelp_Block"
     }
-   ]
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=s_0d5Jw4MrM",
+    "titel": "AFK Kelp Farm in Minecraft Java 26.4+ (6000+ per hour)",
+    "kanal": "ReytGood"
+   }
   },
   {
    "id": "crops",
@@ -1645,7 +1606,12 @@ window.FARM_DATA = {
      "text": "Minecraft Wiki: Hopper",
      "url": "https://minecraft.wiki/w/Hopper"
     }
-   ]
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=QXcquTk3W_k",
+    "titel": "Auto Crop Farm Minecraft 1.21+ Java | Wheat, Carrot, Potatoes, Beets",
+    "kanal": "LaZ1en Farms"
+   }
   },
   {
    "id": "breeder",
@@ -1791,7 +1757,12 @@ window.FARM_DATA = {
      "text": "Minecraft Wiki: Villager",
      "url": "https://minecraft.wiki/w/Villager"
     }
-   ]
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=oSoEW_UUsWI",
+    "titel": "BEST Villager Breeder in Minecraft 26.4+ Tutorial",
+    "kanal": "ReytGood"
+   }
   },
   {
    "id": "trading",
@@ -1902,7 +1873,12 @@ window.FARM_DATA = {
      "text": "Minecraft Wiki: Lectern",
      "url": "https://minecraft.wiki/w/Lectern"
     }
-   ]
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=eoIkrPqs1Hg",
+    "titel": "The ONLY Villager Trading Hall you'll ever need! - Minecraft 1.21/26.1+",
+    "kanal": "Slashpixel"
+   }
   },
   {
    "id": "honey",
@@ -2045,7 +2021,12 @@ window.FARM_DATA = {
      "text": "Minecraft Wiki: Bee Nest",
      "url": "https://minecraft.wiki/w/Bee_Nest"
     }
-   ]
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=LThgDUhlE9c",
+    "titel": "Minecraft Honey Farm 1.21.11 - 26.1+ - BEST DESIGN",
+    "kanal": "moretingz"
+   }
   },
   {
    "id": "gold",
@@ -2250,7 +2231,12 @@ window.FARM_DATA = {
     "Ertrag ist eine Schätzung"
    ],
    "kategorie": "Ressourcen",
-   "brauchen": false
+   "brauchen": false,
+   "video": {
+    "url": "https://www.youtube.com/watch?v=8qBbilXqA98",
+    "titel": "Sugarcane Farm Minecraft 26.4+ [JAVA & BEDROCK]",
+    "kanal": "ReytGood"
+   }
   },
   {
    "id": "ice",
@@ -2416,7 +2402,12 @@ window.FARM_DATA = {
      "text": "Minecraft Wiki: Water (Quellen)",
      "url": "https://minecraft.wiki/w/Water"
     }
-   ]
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=wVn4T7OcRkA",
+    "titel": "Minecraft Ice Farm Java 1.21.10",
+    "kanal": "MC Farmz"
+   }
   },
   {
    "id": "smelter",
@@ -2550,7 +2541,13 @@ window.FARM_DATA = {
      "text": "Minecraft Wiki: Fuel",
      "url": "https://minecraft.wiki/w/Fuel"
     }
-   ]
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=9vLe0buvKM8",
+    "titel": "The EASIEST Furnace Array in Minecraft Java 1.21+ (Tutorial)",
+    "kanal": "UForced",
+    "hinweis": "Mit automatischer Verteilung, mehr als unsere einfache Reihe."
+   }
   }
  ],
  "top10": [

@@ -261,18 +261,25 @@
     }
     return M;
   }
+  // Achterbahn-Rutsche: Minecart-Strecke in gelber Glasröhre. Start per Hebel (Powered Rail), Ende stoppt an Glas.
   function rutsche(){
-    const M = new Model(), O = "Orange Concrete";
-    for (let y = 1; y <= 4; y++) for (let z = 0; z < 6; z++) for (let x = 0; x < 6; x++) M.set(x, y, z, y === 4 && (x + z) % 3 === 0 ? "Orange Terracotta" : O);
-    for (let i = 0; i < 4; i++) for (let x = 2; x <= 3; x++) M.set(x, i + 1, 6 + 3 - i, "Orange Concrete Stairs");
-    for (let i = 0; i < 4; i++) for (let x = 2; x <= 3; x++) for (let y = 1; y <= i; y++) M.set(x, y, 6 + 3 - i, O);
-    // gelbe Röhre als Bogen nach Westen: hoch, Looping-Bogen, wieder runter
-    const pts = 160;
-    for (let k = 0; k <= pts; k++) {
-      const t = k / pts, x = Math.round(1 - t * 22), y = Math.round(5 + 9 * Math.sin(Math.PI * Math.min(1, t * 1.25)) - (t > 0.8 ? (t - 0.8) * 25 : 0));
-      if (y < 1) continue;
-      for (const z of [2, 3]) M.set(x, y, z, "Yellow Concrete");
+    const M = new Model(), O = "Orange Concrete", Y = "Yellow Concrete", G = "Yellow Stained Glass", H = 8;
+    for (let y = 1; y <= H; y++) for (let z = 0; z < 5; z++) for (let x = 1; x <= 5; x++) M.set(x, y, z, (x + y + z) % 4 === 0 ? "Orange Terracotta" : O);
+    for (let y = 1; y <= H; y++) M.set(6, y, 2, "Ladder");                       // Leiter an der Ostseite
+    for (let z = 0; z < 5; z++) for (let x = 1; x <= 5; x++) {                     // Geländer oben, Lücken für Start und Leiter
+      const edge = x === 1 || x === 5 || z === 0 || z === 4;
+      if (edge && !(z === 2 && (x === 1 || x === 5))) M.set(x, H + 1, z, "Spruce Fence");
     }
+    M.set(1, H + 1, 2, "Powered Rail"); M.set(2, H + 1, 2, O); M.set(1, H + 1, 3, "Lever"); // Start: Block dahinter, Hebel daneben
+    const track = [];
+    for (let i = 0; i < H; i++) track.push([-i, H - i, "Rail"]);                    // Gefälle nach Westen
+    for (let i = 1; i <= 12; i++) track.push([-H + 1 - i, 1, "Rail"]);             // Auslauf
+    track.forEach(([x, y, b], k) => {
+      M.set(x, y, 2, b); M.set(x, y - 1, 2, Y);
+      if (k < track.length - 3) { for (let h = 0; h <= 2; h++) { M.set(x, y + h, 1, G); M.set(x, y + h, 3, G); } M.set(x, y + 3, 2, G); } // Röhre 3 hoch, Kopf stößt nirgends an
+    });
+    const end = track[track.length - 1][0] - 1;
+    M.set(end, 1, 2, "Glass"); M.set(end, 0, 2, Y);                                // Glas stoppt den Wagen
     return M;
   }
   function geschenkwuerfel(){
@@ -287,21 +294,50 @@
     for (let z = 1; z < N - 1; z++) for (let x = 1; x < N - 1; x++) if ((x + z) % 3) M.set(x, N + 2, z, "Snow Block");
     return M;
   }
-  function schlittenschiff(){
-    const M = new Model(), L = 11;
-    for (let z = 0; z < L; z++) {
-      const w = z < 2 || z > L - 3 ? 1 : 2;
-      for (let y = 1; y <= 3; y++) {
-        const ww = y === 1 ? w - 1 : w;
-        for (let x = -ww; x <= ww; x++) {
-          const wall = Math.abs(x) === ww || y === 1 || z === 0 || z === L - 1;
-          if (!wall) continue;
-          M.set(x + 2, y, z, (x + z + y) % 4 === 0 ? "Red Concrete" : "Yellow Concrete");
-        }
-      }
+  // Ebenen als Textzeilen: von unten nach oben, Zeilen von Nord nach Süd
+  const fromRows = (leg, layers) => { const M = new Model(); layers.forEach((rows, y) => rows.forEach((r, z) => [...r].forEach((ch, x) => { if (leg[ch]) M.set(x, y + 1, z, leg[ch]); }))); return M; };
+  function rentier(){
+    const L = { B: "Brown Terracotta", F: "Spruce Fence", W: "White Wool", R: "Red Concrete", K: "Block of Coal" };
+    return fromRows(L, [
+      [".F.F.", ".....", ".....", ".F.F.", ".....", "....."],
+      [".F.F.", ".....", ".....", ".F.F.", ".....", "....."],
+      [".BBB.", ".BBB.", ".BBB.", ".BBB.", ".....", "....."],
+      [".WBB.", ".BBB.", ".BBB.", ".BBB.", ".....", "....."],
+      [".....", ".....", ".....", ".BBB.", ".....", "....."],
+      [".....", ".....", ".....", ".BBB.", ".KBK.", "..R.."],
+      [".....", ".....", ".....", "F...F", ".....", "....."],
+      [".....", ".....", "F...F", ".F.F.", ".....", "....."]
+    ]);
+  }
+  function schlitten(){
+    const L = { G: "Block of Gold", R: "Red Concrete", W: "White Wool", Y: "Yellow Concrete", S: "Brown Wool" };
+    return fromRows(L, [
+      ["G.G", "G.G", "G.G", "G.G", "G.G", "G.G", "..."],
+      ["RRR", "RRR", "RRR", "RRR", "RRR", "RRR", "G.G"],
+      ["RRR", "RWR", "R.R", "RSR", "RSR", "RRR", "..."],
+      ["YYY", "Y.Y", "...", ".S.", "...", "...", "..."]
+    ]);
+  }
+  // Landebahn mit Schlitten und drei Rentieren davor (Blick nach Süden)
+  function startbahn(){
+    const M = landebahn();
+    M.put(schlitten(), 2, 0, 4);
+    [12, 19, 26].forEach(z => M.put(rentier(), 1, 0, z));
+    return M;
+  }
+  // Satellitenschüssel für die Spitze der Kuppel, schaut nach Süden in den Himmel
+  function schuessel(){
+    const M = new Model(), L = "Light Gray Concrete", W = "White Concrete", R = 3.6, cy = 7;
+    for (let u = -4; u <= 4; u++) for (let v = -4; v <= 4; v++) {
+      const r = Math.hypot(u, v); if (r > R) continue;
+      const rim = r > R - 1.2;
+      const z = -Math.floor((v + 4) / 2) - (rim ? 0 : 1);          // nach hinten gekippt, Mitte tiefer = Schüssel
+      M.set(u, cy + v, z, rim ? L : W);
     }
-    for (const z of [1, 5, 9]) { for (let y = 4; y <= 6; y++) M.set(2, y, z, "Spruce Fence"); M.set(2, 7, z, "Red Concrete"); }
-    [[0, 4, 3], [4, 4, 3], [0, 4, 7], [4, 4, 7]].forEach(([x, y, z]) => M.set(x, y, z, "Red Concrete"));
+    const zc = -Math.floor(4 / 2) - 1;                              // Rückseite der Mitte
+    for (let y = 1; y <= cy - 1; y++) M.set(0, y, zc - 1, L);       // Mast hinter der Schüssel
+    M.set(0, cy, zc - 1, L);
+    for (let k = 1; k <= 3; k++) M.set(0, cy, zc + k, k === 3 ? "Red Concrete" : L); // Arm nach vorn mit Empfänger
     return M;
   }
 
@@ -333,22 +369,23 @@
     teile.forEach(t => ALL.put(t.M, t.dx, 0, t.dz, t.k));
     // Außenanlagen mit Vorschlag zur Lage (nicht Teil der Kuppel)
     const R = d / 2, top = Math.ceil(R) + 1;
+    // Satellitenschüssel oben auf die Schneehaube
+    let topY = 0; ALL.each((x, y, z) => { if (x === c && z === c) topY = Math.max(topY, y); });
+    const sch = new Model().put(schuessel(), c, topY, c + 4);           // Mast steht genau auf der Mitte
+    for (let y = topY; y > 0 && !ALL.get(c, y, c); y--) sch.set(c, y, c, "Light Gray Concrete");
+    add("schuessel", "Satellitenschüssel auf dem Dach", sch, 0, 0, 0, "Mast aus Light Gray Concrete, weiße Schüssel schräg nach Süden, roter Empfänger am Arm. Gerüst nötig.");
+    ALL.put(sch, 0, 0, 0);
     const aussen = [
-      { id: "a-landebahn", name: "Landebahn", M: landebahn(), dx: c - 3, dy: 0, dz: d + 8, info: "7 breit, 41 lang, Richtung Süden. Soul Lanterns am Rand (schmelzen keinen Schnee), rote Pfeilspitze am Start." },
-      { id: "a-rutsche", name: "Rutsche mit Sockel", M: rutsche(), dx: -12, dy: 0, dz: c - 3, info: "Oranger Sockel mit Treppe, gelbe Röhre als Bogen nach Westen. Reine Deko, keine echte Rutsche." },
-      { id: "a-geschenk", name: "Geschenkwürfel-Haus", M: geschenkwuerfel(), dx: c + 6, dy: 0, dz: d + 2, info: "7 × 7 × 7, rot-orange kariert mit gelber Schleife und Schneehaube, Tür nach Süden. Innen Platz als Geschenke-Lager." },
-      { id: "a-schiff", name: "Schlitten-Schiff auf dem Dach", M: schlittenschiff(), dx: c - 6, dy: top - 1, dz: c - 7, info: "Gelb-rot gestreiftes Schlitten-Schiff mit roten Kugeln, sitzt schräg auf der Schneehaube. Gerüst nötig." }
+      { id: "a-landebahn", name: "Startbahn mit Schlitten und Rentieren", M: startbahn(), dx: c - 3, dy: 0, dz: d + 8, info: "7 breit, 41 lang, Richtung Süden. Vorne der Schlitten, davor drei Rentiere in einer Reihe. Soul Lanterns am Rand (schmelzen keinen Schnee)." },
+      { id: "a-rutsche", name: "Achterbahn-Rutsche (Minecart)", M: rutsche(), dx: -14, dy: 0, dz: c - 2, info: "Echte Fahrt: 9 hoher Turm mit Leiter, oben Minecart auf die Powered Rail, einsteigen, Hebel umlegen. Die Bahn fällt 8 Blöcke nach Westen in einer gelben Glasröhre und rollt aus, Glas am Ende stoppt den Wagen." },
+      { id: "a-geschenk", name: "Geschenkwürfel-Haus", M: geschenkwuerfel(), dx: c + 6, dy: 0, dz: d + 2, info: "7 × 7 × 7, rot-orange kariert mit gelber Schleife und Schneehaube, Tür nach Süden. Innen Platz als Geschenke-Lager." }
     ];
-    // Schiff so tief setzen, wie es geht, ohne in die Schneehaube zu ragen
-    const sh = aussen.find(a => a.id === "a-schiff");
-    const hits = dy => { let h = false; sh.M.each((x, y, z) => { if (ALL.get(x + sh.dx, y + dy, z + sh.dz)) h = true; }); return h; };
-    sh.dy = top + 3; while (sh.dy > 0 && !hits(sh.dy - 1)) sh.dy--;
     const SITE = new Model().put(ALL, 0, 0, 0);
     aussen.forEach(a => SITE.put(a.M, a.dx, a.dy, a.dz));
     return { d, c, o, teile, ALL, aussen, SITE };
   }
 
-  const api = { build, Model, tanne, geschenk, SIZES: Object.keys(SIZES).map(Number) };
+  const api = { build, Model, tanne, geschenk, rentier, schlitten, schuessel, SIZES: Object.keys(SIZES).map(Number) };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.SANTA = api;
 })(typeof window !== "undefined" ? window : globalThis);

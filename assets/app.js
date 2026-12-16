@@ -11,6 +11,7 @@ let F = null, E = [], layer = 0, step = 0, turn = 0, full = false, filter = "", 
 
 function tex(name){ return T.blocks[name] || T.blocks["Stone Bricks"]; }
 function icon(name){ const t = tex(name); return T.url(t.icon || t.top); }
+const vidBox = f => f.video ? `<a class="vid" href="${esc(f.video.url)}" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span><span><small>Erklärvideo auf YouTube · ${esc(f.video.kanal)}</small><strong>${esc(f.video.titel)}</strong><em>${esc(f.video.hinweis || "Aufbau kann von unserem Plan abweichen, das Prinzip ist gleich.")}</em></span></a>` : `<p class="vid none">Noch kein geprüftes Erklärvideo für Java 26.x gefunden.</p>`;
 const srcList = q => `<ul class="mh">${(q || []).map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.text)}</a></li>`).join("")}</ul>`;
 const unkBox = f => f.ungeprueft && f.ungeprueft.length ? `<div class="unk"><h3>Ungeprüft, vor dem Nachbau im Creative testen</h3><ul>${f.ungeprueft.map(u => `<li>${esc(u)}</li>`).join("")}</ul></div>` : "";
 const backFarm = `<a class="back" href="#farmen">← Alle Farmen</a>`, back = backFarm;
@@ -23,7 +24,7 @@ function farmCard(f){
     ${f.ebenen ? `<canvas class="th" data-th="farm:${esc(f.id)}" aria-hidden="true"></canvas>` : `<span class="th none" aria-hidden="true">${blocks.length ? "" : "ⓘ"}</span>`}
     ${blocks.length ? `<span class="ic">${blocks.map(b => `<i style="background-image:url(${icon(b)})" title="${esc(b)}"></i>`).join("")}</span>` : ""}
     <h3>${esc(f.name)}</h3><p>${esc(f.kurz)}</p>
-    <span class="row"><span class="badge">${art}</span>${f.geprueft ? '<span class="badge">geprüft</span>' : '<span class="badge no">ungeprüft</span>'}${f.brauchen ? '<span class="badge">brauchen wir</span>' : ""}</span></a>`;
+    <span class="row"><span class="badge">${art}</span>${f.geprueft ? '<span class="badge">geprüft</span>' : '<span class="badge no">ungeprüft</span>'}${f.brauchen ? '<span class="badge">brauchen wir</span>' : ""}${f.video ? '<span class="badge yt">▶ Video</span>' : ""}</span></a>`;
 }
 function viewFarmen(){
   main.innerHTML = `<div class="tools"><input type="search" id="q" placeholder="Farm suchen, z. B. Wolle oder Slime" value="${esc(filter)}" aria-label="Farm suchen"><label><input type="checkbox" id="need" ${onlyNeed ? "checked" : ""}> Nur was wir brauchen</label><a class="btn" href="#top10">Top 10 Farmen</a></div><div id="list"></div>`;
@@ -46,6 +47,7 @@ function viewInfo(f){
   <div class="head"><div><h2>${esc(f.name)}</h2><p>${esc(f.kurz)}</p></div>
     <div class="badges"><span class="badge">Kurzinfo</span><span class="badge">${esc(f.version)}</span></div></div>
   <p class="fazit"><strong>Fazit:</strong> ${esc(f.fazit)}</p>
+  ${vidBox(f)}
   ${unkBox(f)}
   <div class="cols">${(f.abschnitte || []).map(a => `<div class="panel"><h3>${esc(a.titel)}</h3><ul class="mh">${a.punkte.map(p => `<li>${esc(p)}</li>`).join("")}</ul></div>`).join("")}
     <div class="panel"><h3>Quellen</h3>${srcList(f.quellen)}<p class="note">Mechanik im Minecraft Wiki nachgelesen, nichts davon im Spiel getestet.</p></div>
@@ -87,6 +89,7 @@ function viewBau(f){
     <div><span>Schwierigkeit</span><strong>${esc(f.schwierigkeit || "–")}</strong></div>
     <div><span>Ebenen</span><strong>${f.ebenen.length}</strong></div>
   </div>
+  ${vidBox(f)}
   ${unkBox(f)}
   <div class="viewer">
     <div class="panel">

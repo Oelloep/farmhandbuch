@@ -45,7 +45,7 @@ window.XMAS_VIEW = (() => {
     <h2 class="sec">Bauanleitungen und Ideen</h2>
     <div class="cards">${X.bereiche.map(b => `<${b.id ? `a href="#${esc(b.id)}"` : "div"} class="card${b.id ? "" : " off"}">${b.th ? `<canvas class="th" data-th="${esc(b.th)}" aria-hidden="true"></canvas>` : ""}<h3>${esc(b.name)}</h3><p>${esc(b.kurz)}</p><span class="row"><span class="badge no">${esc(b.status)}</span></span></${b.id ? "a" : "div"}>`).join("")}
       ${X.bauten.map(f => `<a class="card" href="#bau-${esc(f.id)}"><h3>${esc(f.name)}</h3><p>${esc(f.kurz)}</p><span class="row"><span class="badge">Bauplan</span><span class="badge no">ungeprüft</span></span></a>`).join("")}</div>
-    ${(X.tipps || []).map(k => `<h2 class="sec">${esc(k.kategorie)}</h2><div class="tips">${k.eintraege.map(t => `<div class="tip"><h3>${esc(t.titel)}</h3><p>${esc(t.text)}</p>${t.quelle ? `<a href="${esc(t.quelle.url)}" target="_blank" rel="noopener">${esc(t.quelle.text)}</a>` : ""}</div>`).join("")}</div>`).join("")}
+    ${(X.tipps || []).map((k, ci) => `<h2 class="sec">${esc(k.kategorie)}</h2><div class="tips">${k.eintraege.map(t => window.WIKI_VIEW.tipCard(t, null, ci)).join("")}</div>`).join("")}
     <h2 class="sec">Dorf-Steckbrief</h2>
     <div class="panel"><table><tbody>${X.steckbrief.map(s => `<tr><td style="width:9em"><strong>${esc(s.k)}</strong></td><td>${esc(s.v)}</td></tr>`).join("")}</tbody></table>
       <p class="note">Stand der Planung vom 14.12.2026. Maße sind Vorschläge.</p></div>`;

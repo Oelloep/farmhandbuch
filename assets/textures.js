@@ -74,6 +74,9 @@ window.TEX = (() => {
   const lava = mk(p => { fill(p, "#d9661a", 0.12); for (let i = 0; i < 14; i++) p(rnd() * S | 0, rnd() * S | 0, "#f5b13a"); });
   const furSide = mk(p => { fill(p, "#7d7d79", 0.2); frame(p, "#5a5a56"); });
   const furFront = mk(p => { fill(p, "#7d7d79", 0.2); frame(p, "#5a5a56"); fill(p, "#2a2a2a", 0, 4, 9, 12, 14); fill(p, "#e0782a", 0.2, 5, 11, 11, 13); fill(p, "#5a5a56", 0, 3, 3, 13, 5); });
+  const prail = mk(p => { [1, 5, 9, 13].forEach(y => { fill(p, "#5a3d22", 0.1, 1, y, 15, y + 2); }); for (let y = 0; y < S; y++) { p(3, y, "#e8c040"); p(4, y, "#b08a20"); p(11, y, "#e8c040"); p(12, y, "#b08a20"); if (y % 4 === 2) { p(7, y, "#d22"); p(8, y, "#d22"); } } });
+  const ladder = mk(p => { for (let y = 0; y < S; y++) { p(2, y, "#8a6a3c"); p(3, y, "#6e5230"); p(12, y, "#8a6a3c"); p(13, y, "#6e5230"); } [2, 6, 10, 14].forEach(y => fill(p, "#9a7a48", 0.1, 2, y, 14, y + 1)); });
+  const yGlass = tglass("rgba(250,210,60,.5)", "#e8b820");
   const solid = (col, j = 0.08, extra) => mk(p => { fill(p, col, j); if (extra) extra(p); });
   const specks = (col) => p => { for (let i = 0; i < 12; i++) p(rnd() * S | 0, rnd() * S | 0, col); };
   const purpur = solid("#a77ca7", 0.06, p => { for (let i = 0; i < S; i++) { p(i, 0, "#8a5f8a"); p(0, i, "#8a5f8a"); p(i, 8, "#8a5f8a"); p(8, i, "#8a5f8a"); } });
@@ -182,6 +185,9 @@ window.TEX = (() => {
     "Redstone Dust": { top: dust, side: dust, flat: true },
     "Dispenser": { top: cobble, side: cobble, front: dispFront, back: cobble, icon: dispFront },
     "Stone Bricks": { top: stone, side: stone },
+    "Powered Rail": { top: prail, side: prail, flat: true },
+    "Ladder": { top: ladder, side: ladder, icon: ladder },
+    "Yellow Stained Glass": { top: yGlass, side: yGlass, alpha: 0.85 },
     "Ice": { top: ice, side: ice, alpha: 0.85 },
     "Lava": { top: lava, side: lava },
     "Cobblestone": { top: cobble, side: cobble },
