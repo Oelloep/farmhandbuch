@@ -230,7 +230,7 @@ window.SANTA_VIEW = (() => {
       ["Boden", "boden", 0, "Orange Concrete als Kreis, in der Mitte Sternwaage. Der Boden ist Schicht 1."],
       ["Kuppel bis zum Band", "huelle", 0, "Glas und Rahmen Schicht für Schicht. Die Sechseck-Rahmen entstehen von selbst, wenn du dem Plan folgst. Eingang im Süden offen lassen."],
       ["Band, Zacken, Punkte", "huelle", yb, "Ab dem Band wird es steiler. Innen hinter jedem Rahmenblock einen Purpur Block setzen. Scaffolding innen mitziehen."],
-      ...(P.o.kappe ? [["Spitze ab Schicht 20", "huelle", 19, "Ab Schicht 20 läuft die Kuppel langsam zu statt flach: 8 Rahmen-Rippen laufen von den Zackenspitzen zur Mitte, oben ein 3 × 3 Schlussstein für den Mast der Schüssel."]] : []),
+      ...(P.o.kappe ? [["Rundung bis zur Mitte", "huelle", 19, "Schicht 20 bis 22 setzen die Rundung fort statt einer flachen Fläche. Die Zackenspitzen aus Schicht 19 laufen als dunkle Rippen weiter, ganz oben ein kleines Kreuz als Schlussstein für den Mast der Schüssel."]] : []),
       ["Schnee drauf", "huelle", ys, "Erstmal nur Schneeschichten (Snow) auf die Kuppel, keine Snow Blocks. Snow schmilzt ab Blocklicht 12, Snow Blocks nicht. Die alte Schneehaube aus Snow Blocks kann später nachgerüstet werden."],
       ["Spielzeugmaschine", "maschine", 0, "Zuerst, weil sie am höchsten ist und Gerüst braucht. Tür nach Süden."],
       ["Tannen", "baum1", 0, "Vom Stamm aus nach oben, Girlanden während des Baus mitsetzen."],

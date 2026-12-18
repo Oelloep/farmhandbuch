@@ -83,7 +83,7 @@
       if (K.length && y >= ya) {
         // Kappe: 8 Rippen (Rahmen) laufen von den Zackenspitzen zur Mitte, oben ein Schlussstein aus Rahmen
         const px = x - c, pz = z - c, rh = Math.hypot(px, pz), az = Math.atan2(pz, px);
-        const rip = rippen.some(a => Math.abs(Math.atan2(Math.sin(az - a), Math.cos(az - a))) * rh < o.linie);
+        const rip = rh > 3 && rippen.some(a => Math.abs(Math.atan2(Math.sin(az - a), Math.cos(az - a))) * rh < o.linie);
         const f = rh <= o.schluss || rip;
         M.set(x, y, z, f ? "Light Blue Terracotta" : "White Stained Glass");
         if (f) frame.add(M.key(x, y, z));
@@ -415,7 +415,7 @@
 
   };
   // Radius je Schicht ab Schicht 20 (Ø41). sanft: 8 Schichten bis zur Spitze, kompakt: 5.
-  const KAPPE = { rund: [7.6, 6.7, 5.7, 4.6, 3.2, 1.5], hoch: [8.1, 7.2, 6.6, 5.7, 4.6, 3.3, 1.5] };
+  const KAPPE = { rund: [6.9, 4.6, 1.6] };
   function build(dIn = 41, opt = {}){
     const d = SIZES[dIn] ? dIn : 41, S = SIZES[d], c = (d - 1) / 2;
     // Kappe nur für Ø41 entworfen (Öllöp, 18.12.): Schichten 1–19 wie gehabt, ab 20 sanft zulaufend statt flach.
@@ -425,7 +425,7 @@
     const teile = [];
     const add = (id, name, M, dx, dz, k, info) => teile.push({ id, name, M, dx, dz, k, info });
     const DOME = dome(o);
-    add("huelle", "Kuppelhülle mit Rahmen", DOME.M, 0, 0, 0, "Glas, Rahmen außen blaugrau, innen lila. Oben ab Schicht 20 sanft zulaufende Spitze mit 8 Rippen. Eingang im Süden 3 × 4.");
+    add("huelle", "Kuppelhülle mit Rahmen", DOME.M, 0, 0, 0, "Glas, Rahmen außen blaugrau, innen lila. Schicht 20 bis 22 setzen die Rundung bis zur Mitte fort. Eingang im Süden 3 × 4.");
     add("boden", "Boden mit Sternwaage", floor(o), 0, 0, 0, "Orange Boden, in der Mitte roter Stern mit leuchtender Mitte und Gewicht.");
     add("maschine", "Spielzeugmaschine", maschine(S.turm), c + S.maschine[0], c + S.maschine[1], 0, "Gelbes Haus mit Tannen-Muster, Rundbogentür nach Süden, Hebel links, Kasten mit 3 Löchern im Westen.");
     add("computer", "Computer-Platz", computer(), c + S.computer[0], c + S.computer[1], 0, "Rosa Rundbildschirm auf Birkentisch, Hocker davor.");
