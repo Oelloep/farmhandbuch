@@ -36,7 +36,7 @@ window.SANTA_VIEW = (() => {
     const { esc, main } = window.HB;
     P = window.SANTA.build(size);
     main.innerHTML = `<a class="back" href="#weihnachtsdorf">← Weihnachtsdorf</a>
-    <div class="head"><div><h2>Weihnachtsmann-Kuppel</h2><p>Die Werkstatt-Kuppel aus „Weihnachtsmann &amp; Co. KG“, nachempfunden: Glaskuppel mit Rahmenmuster und Schneehaube, drinnen Spielzeugmaschine, Computer, Werkbank, Packstation, Tannen und Sternwaage.</p></div>
+    <div class="head"><div><h2>Weihnachtsmann-Kuppel</h2><p>Die Werkstatt-Kuppel aus „Weihnachtsmann &amp; Co. KG“, nachempfunden: Glaskuppel mit Rahmenmuster, drinnen Spielzeugmaschine, Computer, Werkbank, Packstation, Tannen und Sternwaage.</p></div>
       <div class="badges"><span class="badge no">ungeprüft</span><span class="badge">Java 26.3</span></div></div>
     <div class="unk"><h3>Ehrlich gesagt</h3><ul>
       <li>Nach Screenshots aus der Serie frei nachempfunden. Echte Maße gibt es nicht, Farben und Proportionen sind meine Übersetzung in Blöcke.</li>
@@ -230,7 +230,8 @@ window.SANTA_VIEW = (() => {
       ["Boden", "boden", 0, "Orange Concrete als Kreis, in der Mitte Sternwaage. Der Boden ist Schicht 1."],
       ["Kuppel bis zum Band", "huelle", 0, "Glas und Rahmen Schicht für Schicht. Die Sechseck-Rahmen entstehen von selbst, wenn du dem Plan folgst. Eingang im Süden offen lassen."],
       ["Band, Zacken, Punkte", "huelle", yb, "Ab dem Band wird es steiler. Innen hinter jedem Rahmenblock einen Purpur Block setzen. Scaffolding innen mitziehen."],
-      ["Schneehaube", "huelle", ys, "Snow Block außen auf die oberen Schichten. Snow Blocks schmelzen nicht, Schneeschichten (Snow) schon."],
+      ...(P.o.kappe ? [["Rundung bis zur Mitte", "huelle", 19, "Schicht 20 bis 22 setzen die Rundung fort statt einer flachen Fläche. Die Zackenspitzen aus Schicht 19 laufen als dunkle Rippen weiter, ganz oben ein kleines Kreuz als Schlussstein für den Mast der Schüssel."]] : []),
+      ["Schnee drauf", "huelle", ys, "Erstmal nur Schneeschichten (Snow) auf die Kuppel, keine Snow Blocks. Snow schmilzt ab Blocklicht 12, Snow Blocks nicht. Die alte Schneehaube aus Snow Blocks kann später nachgerüstet werden."],
       ["Spielzeugmaschine", "maschine", 0, "Zuerst, weil sie am höchsten ist und Gerüst braucht. Tür nach Süden."],
       ["Tannen", "baum1", 0, "Vom Stamm aus nach oben, Girlanden während des Baus mitsetzen."],
       ["Computer, Werkbank, Packstation", "computer", 0, "Kleine Teile zum Schluss, dazu Cushions auf die Hocker. Danach Licht verteilen, etwa Froglights im Boden oder Lanterns, damit drinnen nichts spawnt."],
