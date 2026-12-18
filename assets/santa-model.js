@@ -50,10 +50,15 @@
   function dome(o){
     const d = o.d, R = d / 2, c = (d - 1) / 2, M = new Model(), n = o.felder;
     const In = (x, y, z) => { const px = x - c, pz = z - c, py = y - 0.5; return py >= 0 && (px * px + pz * pz + py * py) <= R * R; };
+    // Kappe: ab Schicht kappeAb läuft die Kuppel nicht als Kugel aus (wäre oben eine flache Scheibe),
+    // sondern schrumpft Schicht für Schicht nach o.kappe (Radius je Schicht). Darunter bleibt alles Kugel.
+    const K = o.kappe || [], ya = o.kappeAb, yTop = K.length ? ya + K.length - 1 : Math.ceil(R) + 1;
+    const InK = (x, y, z) => { const px = x - c, pz = z - c, r = K[y - ya]; return r !== undefined && px * px + pz * pz <= r * r; };
     const shell = [];
-    for (let y = 1; y <= Math.ceil(R) + 1; y++) for (let z = 0; z < d; z++) for (let x = 0; x < d; x++) {
-      if (!In(x, y, z)) continue;
-      const out = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, 0, 1], [0, 0, -1]].some(([a, b, e]) => !In(x + a, y + b, z + e));
+    for (let y = 1; y <= yTop; y++) for (let z = 0; z < d; z++) for (let x = 0; x < d; x++) {
+      const kap = K.length && y >= ya, inside = kap ? InK : In;
+      if (!inside(x, y, z)) continue;
+      const out = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, 0, 1], [0, 0, -1]].some(([a, b, e]) => !inside(x + a, y + b, z + e));
       if (out) shell.push([x, y, z]);
     }
     // Muster in Winkeln. Süden (az = π/2) ist die Eingangsseite, dort steht ein Sechseck-Fenster.
@@ -72,7 +77,18 @@
     const dots = [];
     for (let i = 0; i < n; i++) dots.push(sph(Math.PI / 2 + i * step + step / 2, (elBand + elTop) / 2 - 3 * rad));
     const frame = new Set();
+    const rippen = [];
+    for (let i = 0; i < n; i++) rippen.push(Math.PI / 2 + i * step + step / 2); // Feldgrenzen, dort enden unten die Zacken
     for (const [x, y, z] of shell) {
+      if (K.length && y >= ya) {
+        // Kappe: 8 Rippen (Rahmen) laufen von den Zackenspitzen zur Mitte, oben ein Schlussstein aus Rahmen
+        const px = x - c, pz = z - c, rh = Math.hypot(px, pz), az = Math.atan2(pz, px);
+        const rip = rippen.some(a => Math.abs(Math.atan2(Math.sin(az - a), Math.cos(az - a))) * rh < o.linie);
+        const f = rh <= o.schluss || rip;
+        M.set(x, y, z, f ? "Light Blue Terracotta" : "White Stained Glass");
+        if (f) frame.add(M.key(x, y, z));
+        continue;
+      }
       const p = norm([x - c, y - 0.5, z - c]), el = Math.asin(p[1]);
       let f = Math.abs(el - elBand) * R < o.linie * 1.0;
       if (!f && el < elTop + 2 * rad) f = lines.some(([A, B]) => arcDist(p, A, B) < w);
@@ -82,7 +98,15 @@
     }
     // Innenrahmen: direkt innen hinter jedem Rahmenblock ein Purpur Block
     if (o.innenLila) for (const k of frame) {
-      const [x, y, z] = k.split(",").map(Number), p = norm([x - c, y - 0.5, z - c]);
+      const [x, y, z] = k.split(",").map(Number);
+      if (K.length && y >= ya) {
+        // in der Kappe waagerecht nach innen, damit die fertigen Schichten darunter unverändert bleiben
+        const px = x - c, pz = z - c, rh = Math.hypot(px, pz); if (rh < 1) continue;
+        const X = Math.round(x - px / rh), Z = Math.round(z - pz / rh);
+        if (InK(X, y, Z) && !M.get(X, y, Z)) M.set(X, y, Z, "Purpur Block");
+        continue;
+      }
+      const p = norm([x - c, y - 0.5, z - c]);
       const X = Math.round(x - p[0]), Y = Math.round(y - p[1]), Z = Math.round(z - p[2]);
       if (Y >= 1 && !M.get(X, Y, Z)) M.set(X, Y, Z, "Purpur Block");
     }
@@ -390,13 +414,18 @@
     61: { felder: 12, turm: 21, maschine: [-9, -14], computer: [3, -10], werkbank: [15, 2], pack: [-19, 6], sessel: [-22, -5], pult: [14, -14], baeume: [[3, -18, 17], [17, -7, 15], [-12, 15, 12]], geschenke: [[6, -15], [-5, 8], [14, 7], [-15, -3]] },
 
   };
+  // Radius je Schicht ab Schicht 20 (Ø41). sanft: 8 Schichten bis zur Spitze, kompakt: 5.
+  const KAPPE = { rund: [7.6, 6.7, 5.7, 4.6, 3.2, 1.5], hoch: [8.1, 7.2, 6.6, 5.7, 4.6, 3.3, 1.5] };
   function build(dIn = 41, opt = {}){
     const d = SIZES[dIn] ? dIn : 41, S = SIZES[d], c = (d - 1) / 2;
-    const o = { d, felder: S.felder, band: 34 * Math.PI / 180, zackenOben: 64 * Math.PI / 180, schneeAb: 57 * Math.PI / 180, linie: 0.72, punkt: 0.9, innenLila: true, schnee: true, ...opt };
+    // Kappe nur für Ø41 entworfen (Öllöp, 18.12.): Schichten 1–19 wie gehabt, ab 20 sanft zulaufend statt flach.
+    // Snow Blocks erstmal weg (nur Schneeschicht drauf), schnee: true schaltet die alte Schneehaube wieder ein.
+    const kappe = d === 41 ? { kappeAb: 20, kappe: KAPPE.rund } : {};
+    const o = { d, felder: S.felder, band: 34 * Math.PI / 180, zackenOben: 64 * Math.PI / 180, schneeAb: 57 * Math.PI / 180, linie: 0.72, punkt: 0.9, schluss: 1, innenLila: true, schnee: false, ...kappe, ...opt };
     const teile = [];
     const add = (id, name, M, dx, dz, k, info) => teile.push({ id, name, M, dx, dz, k, info });
     const DOME = dome(o);
-    add("huelle", "Kuppelhülle mit Rahmen und Schneehaube", DOME.M, 0, 0, 0, "Glas, Rahmen außen blaugrau, innen lila, oben Schnee. Eingang im Süden 3 × 4.");
+    add("huelle", "Kuppelhülle mit Rahmen", DOME.M, 0, 0, 0, "Glas, Rahmen außen blaugrau, innen lila. Oben ab Schicht 20 sanft zulaufende Spitze mit 8 Rippen. Eingang im Süden 3 × 4.");
     add("boden", "Boden mit Sternwaage", floor(o), 0, 0, 0, "Orange Boden, in der Mitte roter Stern mit leuchtender Mitte und Gewicht.");
     add("maschine", "Spielzeugmaschine", maschine(S.turm), c + S.maschine[0], c + S.maschine[1], 0, "Gelbes Haus mit Tannen-Muster, Rundbogentür nach Süden, Hebel links, Kasten mit 3 Löchern im Westen.");
     add("computer", "Computer-Platz", computer(), c + S.computer[0], c + S.computer[1], 0, "Rosa Rundbildschirm auf Birkentisch, Hocker davor.");
@@ -427,7 +456,7 @@
     return { d, c, o, teile, ALL, aussen, SITE };
   }
 
-  const api = { build, Model, tanne, geschenk, rentier, schlitten, schuessel, achterbahn, startbahn, geschenkwuerfel, coasterPath, COASTER, SIZES: Object.keys(SIZES).map(Number) };
+  const api = { build, KAPPE, Model, tanne, geschenk, rentier, schlitten, schuessel, achterbahn, startbahn, geschenkwuerfel, coasterPath, COASTER, SIZES: Object.keys(SIZES).map(Number) };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.SANTA = api;
 })(typeof window !== "undefined" ? window : globalThis);
