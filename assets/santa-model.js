@@ -79,11 +79,14 @@
     const frame = new Set();
     const rippen = [];
     for (let i = 0; i < n; i++) rippen.push(Math.PI / 2 + i * step + step / 2); // Feldgrenzen, dort enden unten die Zacken
+    let kRip = null;
     for (const [x, y, z] of shell) {
       if (K.length && y >= ya) {
         // Kappe: 8 Rippen (Rahmen) laufen von den Zackenspitzen zur Mitte, oben ein Schlussstein aus Rahmen
         const px = x - c, pz = z - c, rh = Math.hypot(px, pz), az = Math.atan2(pz, px);
-        const rip = rh > 3 && rippen.some(a => Math.abs(Math.atan2(Math.sin(az - a), Math.cos(az - a))) * rh < o.linie);
+        // Rippen laufen genau auf der Linie von den dunklen Blöcken der letzten Kugelschicht zur Mitte, damit sie ohne Versatz anschließen
+        if (!kRip) { kRip = []; for (const k of frame) { const [fx, fy, fz] = k.split(",").map(Number); if (fy === ya - 1) kRip.push(norm([fx - c, 0, fz - c])); } }
+        const rip = rh > 3 && kRip.some(v => px * v[0] + pz * v[2] > 0 && Math.abs(px * v[2] - pz * v[0]) < o.linie);
         const f = rh <= o.schluss || rip;
         M.set(x, y, z, f ? "Light Blue Terracotta" : "White Stained Glass");
         if (f) frame.add(M.key(x, y, z));
@@ -96,6 +99,12 @@
       M.set(x, y, z, f ? "Light Blue Terracotta" : "White Stained Glass");
       if (f) frame.add(M.key(x, y, z));
     }
+    // Übergang: in der letzten Kugelschicht die Glasblöcke auf der Rippenlinie dunkel machen, sonst klafft zwischen Zacke und Rippe eine Lücke
+    if (K.length && kRip) M.each((x, y, z, b) => {
+      if (y !== ya - 1 || b !== "White Stained Glass") return;
+      const px = x - c, pz = z - c;
+      if (kRip.some(v => px * v[0] + pz * v[2] > 0 && Math.abs(px * v[2] - pz * v[0]) < 0.5)) M.set(x, y, z, "Light Blue Terracotta"); // 8 Blöcke, ohne Purpur dahinter
+    });
     // Innenrahmen: direkt innen hinter jedem Rahmenblock ein Purpur Block
     if (o.innenLila) for (const k of frame) {
       const [x, y, z] = k.split(",").map(Number);
