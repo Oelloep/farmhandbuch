@@ -116,7 +116,7 @@ window.DEKO_VIEW = (() => {
     });
   }
   function jumpers(){ lvFilter(); document.querySelectorAll("[data-jump]").forEach(a => a.onclick = e => { e.preventDefault(); const t = document.getElementById(a.dataset.jump); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); }); }
-  let cur = null, L = null, layer = 0, turn = 0, sel = "schneemann", treeH = 14, treeDeko = true;
+  let cur = null, L = null, part = null, lo = 0, hi = 0, layer = 0, turn = 0, sel = "schneemann", treeH = 14, treeDeko = true;
   // Übersicht: jede Deko und jedes Gebäude als eigene Karte
   function list(){
     const { main } = window.HB;
@@ -127,7 +127,7 @@ window.DEKO_VIEW = (() => {
   function view(id){
     const { esc, main } = window.HB;
     const it = ITEMS.find(i => i.id === id); if (!it) return list();
-    sel = it.id; layer = 0; turn = 0;
+    sel = it.id; layer = 0; turn = 0; part = it.teile ? it.teile[0] : null;
     document.title = it.name + " · Server-Wiki";
     const kat = CATS.find(c => c.id === it.kat);
     main.innerHTML = `<a class="back" href="#xmas-deko">← Bauanleitungen${kat ? " · " + esc(kat.name) : ""}</a>
@@ -147,6 +147,7 @@ window.DEKO_VIEW = (() => {
       <label class="fld"><span>Höhe</span><input type="range" id="d-h" min="8" max="30" value="${treeH}"><small id="d-hv"></small></label>
       <label class="chk"><input type="checkbox" id="d-deko" ${treeDeko ? "checked" : ""}> Girlanden und Kugeln</label></div></div>
     <p class="fazit" id="d-kurz" hidden></p>
+    ${it.teile ? `<p class="lbl" style="margin:0 0 6px">Was willst du bauen? Schichten und Material passen sich an.</p><div class="chips" role="group" aria-label="Bauabschnitt">${it.teile.map(t => `<button class="chip" data-teil="${esc(t.id)}" aria-current="${t === part}">${esc(t.name)}</button>`).join("")}</div><p class="note" id="d-teilinfo"></p>` : ""}
     <div class="panel">
       <div class="gviews">
         <div><p class="lbl">Schicht von oben (Norden oben, Vorderseite unten). Blass = Schicht darunter</p><canvas id="d-grid" class="lgrid" role="img" aria-label="Schichtplan"></canvas></div>
@@ -161,6 +162,7 @@ window.DEKO_VIEW = (() => {
     const $ = id => document.getElementById(id);
         $("d-h").oninput = () => { treeH = +$("d-h").value; load(); };
     $("d-deko").onchange = () => { treeDeko = $("d-deko").checked; load(); };
+    main.querySelectorAll("[data-teil]").forEach(b => b.onclick = () => { part = it.teile.find(t => t.id === b.dataset.teil); main.querySelectorAll("[data-teil]").forEach(x => x.setAttribute("aria-current", x === b)); load(); });
     $("d-rng").oninput = () => setL(+$("d-rng").value);
     $("d-up").onclick = () => setL(layer + 1); $("d-dn").onclick = () => setL(layer - 1);
     $("d-turn").onclick = () => { turn = (turn + 1) % 4; iso(); };
@@ -177,17 +179,24 @@ window.DEKO_VIEW = (() => {
     $("d-hv").textContent = `${treeH + (treeDeko ? 1 : 0)} Blöcke hoch`;
     cur = sel === "tanne" ? window.SANTA.tanne(treeH, treeDeko) : it.m();
     L = cur.layers();
+    if (part) {
+      $("d-teilinfo").textContent = part.info;
+      // Nur die Blöcke des Bauabschnitts, Raster und Schichtnummern bleiben die der ganzen Kirche
+      if (part.tags) L.L = L.L.map((l, y) => l.map((r, z) => r.map((b, x) => b && part.tags.includes(cur.teil.get(cur.key(x + L.B.x0, y + L.B.y0, z + L.B.z0))) ? b : null)));
+    }
+    const voll = L.L.map((l, i) => l.some(r => r.some(Boolean)) ? i : -1).filter(i => i >= 0);
+    lo = voll[0]; hi = voll[voll.length - 1];
     $("d-kurz").textContent = it.kurz; $("d-tipp").textContent = it.tipp;
-    $("d-rng").max = L.L.length - 1;
-    const cnt = cur.count(), { esc, icon } = window.HB;
+    $("d-rng").min = lo; $("d-rng").max = hi;
+    const cnt = {}; L.L.flat(2).forEach(b => { if (b) cnt[b] = (cnt[b] || 0) + 1; }); const { esc, icon } = window.HB;
     $("d-mat").innerHTML = `<table><tbody>${Object.entries(cnt).sort((a, b) => b[1] - a[1]).map(([b, n]) => `<tr><td><i class="mi" style="background-image:url(${icon(b)})"></i>${esc(b)}</td><td class="n">${n}</td></tr>`).join("")}</tbody></table>`;
-    setL(it.start != null ? it.start : L.L.length - 1);
+    setL(it.start != null ? it.start : hi);
   }
   function setL(l){
-    layer = Math.max(0, Math.min(l, L.L.length - 1));
+    layer = Math.max(lo, Math.min(l, hi));
     const $ = id => document.getElementById(id);
     $("d-rng").value = layer;
-    $("d-layname").textContent = `Schicht ${layer + 1} von ${L.L.length}`;
+    $("d-layname").textContent = `Schicht ${layer + 1} von ${L.L.length}${lo > 0 || hi < L.L.length - 1 ? ` (dieser Abschnitt: ${lo + 1} bis ${hi + 1})` : ""}`;
     $("d-legend").innerHTML = [...new Set(L.L[layer].flat().filter(Boolean))].map(b => `<span><i style="background-image:url(${window.HB.icon(b)})"></i>${window.HB.esc(b)}</span>`).join("");
     grid(); iso();
   }
