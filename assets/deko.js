@@ -90,7 +90,7 @@ window.DEKO_VIEW = (() => {
   const CATS = [
     { id: "exterior", name: "Exterior", d: "Gebäude und Deko draußen: Spielzeugfabrik, Schmiede, Schneemann, Laternen." },
     { id: "interior", name: "Interior", d: "Innenausbau: Wohnstube, Kamin, Festtafel, Adventskranz." },
-    { id: "kirche", name: "Kirche", d: "Kirche auf dem Hügel und die Krippe daneben." },
+    { id: "kirche", name: "Kirche", d: "Kirche mit Uhrturm in zweiter Reihe am Markt und die Krippe daneben." },
     { id: "baeckerei", name: "Bäckerei", d: "Bäckerei mit Fachwerk und das Lebkuchenhaus." },
     { id: "marktplatz", name: "Marktplatz", d: "Taverne, Marktstände, Eislaufbahn und der große Baum." },
     { id: "hafen", name: "Hafenbereich", d: "Fischerei, Speicher, Leuchtturm und Steg." },

@@ -12,7 +12,7 @@ const SH = [0.93, 0.88, 1, 0.6, 0.96, 0.85];
 
 // Dünne Blöcke kleiner zeichnen: [x0, y0, z0, x1, y1, z1] im Block
 function form(b){
-  if (/Fence|Iron Bars|Wall$/.test(b)) return [0.37, 0, 0.37, 0.63, 1, 0.63];
+  if (/Fence|Iron Bars|Wall$|Chain$|Lightning Rod/.test(b)) return [0.37, 0, 0.37, 0.63, 1, 0.63];
   if (/Lantern|Candle|Torch|Flower Pot|Bell/.test(b)) return [0.3, 0, 0.3, 0.7, 0.6, 0.7];
   if (/Carpet|Rail|Pressure Plate|Redstone Dust|Snow$/.test(b)) return [0, 0, 0, 1, 0.1, 1];
   if (/Trapdoor/.test(b)) return [0, 0.8, 0, 1, 1, 1];

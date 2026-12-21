@@ -139,11 +139,11 @@ window.DORFPLAN = (() => {
       const body = `<rect class="hot" x="${x0}" y="${z0}" width="${w}" height="${h}" rx="2"/><title>${esc(t.name)} · ${esc(t.status)}</title>${lab}`;
       return t.href ? `<a href="${t.href}">${body}</a>` : `<g>${body}</g>`; }).join("");
     const kx = W.kueste(0) + 40;
-    return `<svg viewBox="${W.x0} ${W.z0 - 14} ${W.w} ${W.h + 14}" class="dorfsvg karte" role="img" aria-label="Lageplan Weihnachtsdorf von oben: Markt in der Mitte, Speicherstadt und Taverne am Hafen im Osten, Toy Shop im Süden, Kirche im Nordwesten">
+    return `<svg viewBox="${W.x0} ${W.z0 - 14} ${W.w} ${W.h + 14}" class="dorfsvg karte" role="img" aria-label="Lageplan Weihnachtsdorf von oben: Markt in der Mitte, Speicherstadt und Taverne am Hafen im Osten, Toy Shop im Süden, Kirche nördlich in zweiter Reihe mit der Längsseite zum Markt">
       <rect x="${W.x0}" y="${W.z0 - 14}" width="${W.w}" height="${W.h + 14}" fill="#f2f5f8"/>
       <image href="${url}" x="${W.x0}" y="${W.z0}" width="${W.w}" height="${W.h}" style="image-rendering:pixelated"/>
       <text x="${kx + 14}" y="150" class="dl sea big">Meer</text>
-      <text x="0" y="-40" class="dl big">Marktplatz</text>
+      <text x="0" y="-26" class="dl big">Marktplatz</text>
       <text x="${W.kueste(-120) + 6}" y="-150" class="dl sea">Hafen</text>
       ${spots}
       <g class="snowfx">${flakes}</g>

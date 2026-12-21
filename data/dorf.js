@@ -4,7 +4,7 @@
    k = Drehung in 90°-Schritten im Uhrzeigersinn: 0 Vorderseite Süden, 1 Westen, 2 Norden, 3 Osten.
    status: "fertig", "im Bau" oder "geplant". Wenn etwas fertig ist, hier umstellen und pushen. */
 window.DORF = {
-  stand: "16.12.2026",
+  stand: "21.12.2026",
   // Küstenlinie: x der Kaikante abhängig von z (Meer liegt östlich davon)
   kueste: [[118, -190], [118, 40], [112, 110], [100, 190], [92, 260]],
   gebaeude: [
@@ -30,8 +30,8 @@ window.DORF = {
     { id: "wohn-klein", x: -112, z: 20, k: 3, status: "geplant" },
     { id: "wohn-mittel", x: -112, z: 52, k: 3, status: "geplant" },
     { id: "wohn-gross", x: -132, z: 92, k: 2, status: "geplant" },
-    { id: "kirche", x: -112, z: -88, k: 0, status: "geplant" },
-    { id: "krippe", x: -80, z: -66, k: 0, status: "geplant" },
+    { id: "kirche", x: -5, z: -54, k: 1, status: "geplant" },   // zweite Reihe hinter den Ständen, Längsseite zum Markt
+    { id: "krippe", x: -48, z: -60, k: 0, status: "geplant" },
     { id: "kuppel", name: "Weihnachtsmann & Co. KG (Kuppel Ø41)", x: -205, z: -10, k: 0, status: "geplant" },
     { id: "achterbahn", x: -245, z: -10, k: 0, status: "geplant" },
     { id: "startbahn", x: -205, z: 50, k: 0, status: "geplant" },
@@ -47,7 +47,8 @@ window.DORF = {
   wege: [
     { b: 5, pts: [[0, 0], [30, 28], [78, 28], [118, 28]] },                  // Markt -> Taverne (Durchgang) -> Kai
     { b: 4, pts: [[20, -20], [60, -60], [80, -66], [86, -40], [86, 0], [80, 10]] },  // Markt -> Öllöps Haus -> hinter der Speicherstadt
-    { b: 4, pts: [[-20, -20], [-60, -50], [-100, -62]] },                     // Markt -> Kirche
+    { b: 5, pts: [[0, -18], [0, -36]] },                                      // Markt -> Seitenportal der Kirche
+    { b: 4, pts: [[-20, -20], [-34, -32], [-40, -46], [-30, -54]] },          // Markt -> Krippe und Turmportal der Kirche
     { b: 4, pts: [[-30, 0], [-50, -4]] },                                     // Markt -> Diagonalhaus
     { b: 4, pts: [[-82, 6], [-100, 20], [-100, 70], [-110, 80]] },            // Diagonalhaus -> Wohnhäuser
     { b: 5, pts: [[0, 22], [6, 50], [8, 74]] },                               // Markt -> Toy Shop

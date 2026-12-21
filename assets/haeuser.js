@@ -198,34 +198,6 @@ window.HAUS = (() => {
     return M;
   }
 
-  /* ---------- Kirche ---------- */
-  function kirche(){
-    const M = Model(), W = 10, D = 20, SB = "Stone Bricks";
-    box(M, -1, 0, -1, W + 1, 0, D + 6, SB);                                         // Sockel, Kirche steht erhöht
-    box(M, 0, 1, 0, W, 9, D, SB); box(M, 1, 1, 1, W - 1, 9, D - 1, null);
-    box(M, 1, 0, 1, W - 1, 0, D - 1, "Spruce Planks");
-    const glas = ["Light Blue Stained Glass", "Yellow Stained Glass", "Red Stained Glass"];
-    for (let z = 3, i = 0; z <= D - 3; z += 4, i++) for (const x of [0, W]) for (let y = 3; y <= 7; y++) M.set(x, y, z, glas[i % 3]);
-    for (let z = 2; z <= D - 2; z += 4) for (const x of [-1, W + 1]) for (let y = 1; y <= 6; y++) M.set(x, y, z, SB); // Strebepfeiler
-    dach(M, 0, W, 0, D, 10, "Spruce Stairs", SB);
-    for (let z = 6; z <= 16; z += 2) for (const x of [2, 3, 4, 6, 7, 8]) M.set(x, 1, z, "Spruce Stairs");          // Bänke
-    for (let z = 2; z <= D - 1; z++) M.set(5, 1, z, "Red Carpet");
-    box(M, 3, 1, 2, 7, 1, 2, "Block of Quartz"); [3, 5, 7].forEach(x => M.set(x, 2, 2, "Candle"));               // Altar
-    for (let y = 4; y <= 8; y++) for (let x = 4; x <= 6; x++) M.set(x, y, 0, glas[(x + y) % 3]);                // Fenster hinten
-    // Turm vorn (Süden), Eingang im Turm
-    const tz0 = D, tz1 = D + 4, tx0 = 3, tx1 = 7;
-    box(M, tx0, 1, tz0, tx1, 22, tz1, SB); box(M, tx0 + 1, 1, tz0 + 1, tx1 - 1, 22, tz1 - 1, null);
-    for (let y = 1; y <= 3; y++) { M.set(5, y, tz1, null); M.set(5, y, tz0, null); }
-    for (let y = 1; y <= 2; y++) M.set(5, y, D, null);
-    for (let y = 17; y <= 19; y++) { M.set(5, y, tz0, null); M.set(5, y, tz1, null); M.set(tx0, y, tz0 + 2, null); M.set(tx1, y, tz0 + 2, null); } // Glockenstube
-    box(M, tx0 + 1, 16, tz0 + 1, tx1 - 1, 16, tz1 - 1, "Spruce Planks"); M.set(5, 19, tz0 + 2, "Bell");
-    for (let i = 0; i < 3; i++) { const y = 23 + i * 2; ring(M, tx0 + i, tz0 + i, tx1 - i, tz1 - i, y, y + 1, "Spruce Planks"); } // Turmhelm
-    box(M, 5, 29, tz0 + 2, 5, 30, tz0 + 2, "Spruce Planks"); M.set(5, 31, tz0 + 2, "Block of Gold");
-    for (let x = 2; x <= 8; x++) for (let i = 0; i < 2; i++) M.set(x, 0 - i, D + 6 + i, "Stone Brick Stairs"); // Treppe zum Sockel
-    return M;
-  }
-
-
   /* ---------- Taverne mit Durchgang ---------- */
   function taverne(){
     const M = Model(), W = 14, D = 10, SB = "Stone Bricks", SP = "Spruce Planks";
@@ -390,15 +362,6 @@ window.HAUS = (() => {
     schneeBoden(M, -3, -3, 17, 18);
     return verschoenern(M);
   }
-  function kirchePlus(){
-    const M = kirche();
-    for (let z = 28; z <= 34; z++) for (let x = 4; x <= 6; x++) M.set(x, -1, z, "Cobblestone");                 // Weg zur Treppe
-    [[2, 29], [8, 29], [2, 33], [8, 33]].forEach(([x, z]) => { box(M, x, 0, z, x, 2, z, "Spruce Fence"); M.set(x, 3, z, "Soul Lantern"); });
-    [[-4, 6], [-4, 12], [-4, 18]].forEach(([x, z], i) => { M.set(x, 0, z, "Cobblestone Stairs"); M.set(x, 1, z, i === 1 ? "Candle" : "Stone Button"); }); // kleiner Friedhof
-    if (window.SANTA) [[-6, 24], [15, 22]].forEach(([x, z]) => M.put(window.SANTA.tanne(11, false), x, -1, z));
-    for (let z = -2; z <= 36; z++) for (let x = -8; x <= 19; x++) if (!M.get(x, -1, z) && !M.get(x, 0, z)) M.set(x, -1, z, hash(x, 0, z) < 0.1 ? "Packed Ice" : "Snow Block");
-    return verschoenern(M);
-  }
   function schmiedePlus(){
     const M = schmiede();
     M.set(7, 1, 5, "Anvil"); M.set(9, 1, 6, "Stonecutter"); box(M, 11, 0, 2, 13, 2, 6, null);
@@ -502,9 +465,6 @@ window.HAUS = (() => {
     { id: "baeckerei", kat: "baeckerei", kind: "haus", name: "Bäckerei", m: baeckereiPlus, kurz: "Bäckerei mit Fachwerk-Obergeschoss, Erker, Kuchen im Schaufenster, Blumenkästen, Bank vor der Tür, vier Backöfen und rauchendem Schornstein.",
       schritte: ["Fundament 9 × 11, Wände 2 dick: außen Stone Bricks, innen Spruce Planks.", "Vorn Tür in der Mitte, Schaufenster mit Cakes auf Spruce Slabs.", "Hinten eine Reihe Furnaces als Backöfen, Hay Bales und Brown Wool als Mehlsäcke.", "Schornstein aus Bricks über den Öfen, oben Hay Bale und Campfire.", "Obergeschoss als Fachwerk (Dark Oak Log + Calcite), Erker mit Fenster an der Ostseite, Dach aus Spruce Stairs mit Schneeresten.", "Vorn Blumenkästen (Spruce Trapdoor), Bank, Barrel mit Kuchen und ein Schild mit goldener Brezel."],
       tipp: "Campfire auf einer Hay Bale: der Rauch steigt etwa 24 statt 10 Blöcke, sieht nach echtem Ofenbetrieb aus. Cakes auf Slabs wirken wie eine Auslage.", quelle: Q("Campfire", "Campfire") },
-    { id: "kirche", kat: "kirche", kind: "haus", name: "Kirche", m: kirchePlus, kurz: "Erhöhte Steinkirche mit Strebepfeilern, bunten Glasfenstern, Bänken, Altar mit Kerzen und Glockenturm mit Bell und goldener Spitze. Davor ein Weg mit Laternen, Tannen und ein kleiner Friedhof.",
-      schritte: ["Sockel aus Stone Bricks 1 hoch, Treppe davor, die Kirche steht erhöht.", "Schiff 11 × 21, Wände Stone Bricks 9 hoch, Strebepfeiler außen alle 4 Blöcke.", "Glasfenster abwechselnd Light Blue, Yellow und Red Stained Glass.", "Dach aus Spruce Stairs, Giebel aus Stone Bricks.", "Innen Bänke aus Spruce Stairs, roter Teppich, Altar aus Block of Quartz mit Candles.", "Turm 5 × 5 vorn, Eingang unten, Glockenstube mit Bell, Helm aus Spruce Planks, Block of Gold oben."],
-      tipp: "Eine Bell läutet beim Anklicken oder per Redstone-Signal. Candles (Licht 3 je Kerze) schmelzen keinen Schnee.", quelle: Q("Bell", "Bell") },
     { id: "taverne", kat: "marktplatz", kind: "haus", name: "Taverne mit Durchgang", m: tavernePlus, kurz: "Breite Fachwerk-Taverne mit überbautem Durchgang: links Schankraum mit Fässern, rechts Tische und Kamin, oben Gästezimmer, davor ein Biergarten.",
       schritte: ["Fundament 15 × 11, in der Mitte 3 breit Cobblestone als Gasse.", "Erdgeschoss links und rechts mit 2 dicken Wänden, Durchgang 4 hoch frei lassen.", "Über dem Durchgang eine Decke aus Stone Bricks, das Obergeschoss läuft durch.", "Schanktheke aus Spruce Slabs mit Barrels, Tische aus Fence + Trapdoor, Stairs als Stühle.", "Kamin aus Bricks mit Campfire, Schornstein bis übers Dach.", "Schild und Laterne über dem Durchgang."],
       tipp: "Ein Tisch aus Spruce Fence mit Spruce Trapdoor obendrauf, Stairs als Stühle davor.", quelle: null },

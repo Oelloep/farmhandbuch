@@ -5,10 +5,10 @@ window.XMAS_DATA = {
   intro: "Alles fürs Weihnachtsdorf: Werkzeuge zum Planen, Baupläne Schicht für Schicht und Deko-Ideen. Einfach gehalten, mit Bildern statt langen Texten.",
   steckbrief: [
     { k: "Lage", v: "Frozen Ocean, Snowy Taiga und Taiga, ca. 15 bis 20 min per Boot von der Base" },
-    { k: "Aufteilung", v: "Markt mit Eisbahn in der Mitte, Speicherstadt und Taverne am Hafen im Osten, Toy Shop im Süden, Diagonalhaus links vom Markt, Kirche oben links, Kuppel ganz im Westen" },
+    { k: "Aufteilung", v: "Markt mit Eisbahn in der Mitte, Speicherstadt und Taverne am Hafen im Osten, Toy Shop im Süden, Diagonalhaus links vom Markt, Kirche nördlich in zweiter Reihe mit der Längsseite zum Markt, Kuppel ganz im Westen" },
     { k: "Stil", v: "Kompakt und verwinkelt, 2 bis 3 Geschosse, sehr hohe Dächer, Wände 2 Blöcke dick" },
     { k: "Palette", v: "Spruce und Stone Bricks, Akzente nach Haus" },
-    { k: "Geplant", v: "Hafen mit Stegen, Kirche erhöht, Taverne mit Durchgang, Bäckerei, Toy Shop, Schmiede, Fischerei, festgefrorenes Segelschiff" },
+    { k: "Geplant", v: "Hafen mit Stegen, Kirche mit Uhrturm, Taverne mit Durchgang, Bäckerei, Toy Shop, Schmiede, Fischerei, festgefrorenes Segelschiff" },
     { k: "Großprojekt", v: "Weihnachtsmann-Kuppel, angelehnt an „Weihnachtsmann & Co. KG“" }
   ],
   projekte: [

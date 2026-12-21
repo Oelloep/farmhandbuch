@@ -11,7 +11,13 @@
     "Block of Iron": ["#d8d8d8", "plain"], "Block of Redstone": ["#a81c0c", "noise"], "Redstone Lamp": ["#c27a3a", "lamp"], "Red Terracotta": ["#8f3d2e", "noise"],
     "White Terracotta": ["#d1b2a1", "noise"], "Brick Stairs": ["#966253", "bricks"], "Cobblestone Stairs": ["#7a7a7a", "noise"], "Green Wool": ["#546d1b", "noise"],
     "Stone Button": ["#8a8a8a", "plain"], "Brown Concrete": ["#603b1f", "plain"], "Cyan Concrete": ["#157788", "plain"], "Purple Wool": ["#7a2aad", "noise"],
-    "Oak Boat": ["#a2834f", "planks"], "Mangrove Stairs": ["#7a3a33", "planks"], "Mangrove Planks": ["#763631", "planks"], "Smoker": ["#5a5450", "noise"], "Cauldron": ["#3c3c3c", "plain"], "Cyan Terracotta": ["#565b5b", "noise"], "Stripped Dark Oak Log": ["#5a4128", "log"], "Coarse Dirt": ["#77553b", "noise"], "Dark Oak Fence": ["#3f2a14", "planks"], "Dark Oak Slab": ["#432b14", "planks"], "Light Blue Terracotta": ["#716c89", "noise"], "Glowstone": ["#d9b35a", "lamp"], "Detector Rail": ["#8a6a50", "plain"], "Smooth Quartz": ["#ece6df", "plain"], "Quartz Stairs": ["#ece6df", "plain"]
+    "Oak Boat": ["#a2834f", "planks"], "Mangrove Stairs": ["#7a3a33", "planks"], "Mangrove Planks": ["#763631", "planks"], "Smoker": ["#5a5450", "noise"], "Cauldron": ["#3c3c3c", "plain"], "Cyan Terracotta": ["#565b5b", "noise"], "Stripped Dark Oak Log": ["#5a4128", "log"], "Coarse Dirt": ["#77553b", "noise"], "Dark Oak Fence": ["#3f2a14", "planks"], "Dark Oak Slab": ["#432b14", "planks"], "Light Blue Terracotta": ["#716c89", "noise"], "Glowstone": ["#d9b35a", "lamp"], "Detector Rail": ["#8a6a50", "plain"], "Smooth Quartz": ["#ece6df", "plain"], "Quartz Stairs": ["#ece6df", "plain"],
+    // Kirche
+    "Chiseled Stone Bricks": ["#8a8a88", "ring"], "Polished Diorite": ["#c0c1c3", "plain"], "Tuff Bricks": ["#62675f", "bricks"], "Polished Deepslate": ["#48484a", "plain"], "Deepslate Tiles": ["#37373a", "bricks"],
+    "Deepslate Tile Slab": ["#37373a", "bricks"], "Deepslate Brick Stairs": ["#474749", "bricks"], "Stone Brick Wall": ["#7b7b7a", "bricks"], "Cobblestone Wall": ["#7a7a7a", "noise"],
+    "Dark Oak Door": ["#4a3018", "tuer"], "Iron Chain": ["#3a4150", "bars"], "Lightning Rod": ["#c26b4c", "plain"], "Chiseled Quartz Block": ["#e8e2d8", "ring"], "Gravel": ["#847f7e", "noise"],
+    "Blue Stained Glass": ["#3444c0", "glas"], "Green Stained Glass": ["#4f7a2c", "glas"], "Lime Stained Glass": ["#7fc832", "glas"], "Orange Stained Glass": ["#e08030", "glas"],
+    "Purple Stained Glass": ["#7a3db8", "glas"], "Magenta Stained Glass": ["#c050d8", "glas"]
   };
   const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
   Object.entries(C).forEach(([k, [h, pat]], i) => {
@@ -29,6 +35,11 @@
     if (pat === "snow") { g.fillStyle = "rgba(120,140,170,.18)"; g.fillRect(0, 12, 16, 4); }
     if (pat === "ice") { g.fillStyle = "rgba(255,255,255,.35)"; [[2, 3], [3, 2], [4, 1], [9, 12], [10, 11], [11, 10]].forEach(([x, y]) => g.fillRect(x, y, 2, 1)); }
     if (pat === "lamp") { g.fillStyle = "#5a3a1e"; for (let k = 0; k < 16; k++) { g.fillRect(k, 0, 1, 1); g.fillRect(0, k, 1, 1); g.fillRect(k, 15, 1, 1); g.fillRect(15, k, 1, 1); } g.fillRect(7, 2, 2, 12); g.fillRect(2, 7, 12, 2); }
-    T[k] = pat === "bars" ? { top: c, side: c, alpha: 0.9 } : { top: c, side: c };
+    if (pat === "ring") { [2, 5].forEach(a => { g.fillRect(a, a, 16 - 2 * a, 1); g.fillRect(a, 15 - a, 16 - 2 * a, 1); g.fillRect(a, a, 1, 16 - 2 * a); g.fillRect(15 - a, a, 1, 16 - 2 * a); }); }
+    if (pat === "tuer") { [0, 7, 15].forEach(x => g.fillRect(x, 0, 1, 16)); g.fillRect(0, 4, 16, 1); g.fillRect(0, 11, 16, 1); g.fillStyle = "#c9c9c9"; g.fillRect(12, 8, 2, 1); }
+    if (pat === "glas") { for (let q = 0; q < 16; q++) { g.fillRect(q, 0, 1, 1); g.fillRect(q, 15, 1, 1); g.fillRect(0, q, 1, 1); g.fillRect(15, q, 1, 1); } g.fillStyle = "rgba(255,255,255,.6)"; [[3, 4], [4, 3], [5, 2]].forEach(([x, y]) => g.fillRect(x, y, 1, 1)); }
+    T[k] = pat === "bars" ? { top: c, side: c, alpha: 0.9 } : pat === "glas" ? { top: c, side: c, alpha: 0.88 } : { top: c, side: c };
+    if (/(Fence|Wall|Chain|Rod)$/.test(k)) T[k].post = true;      // schmal zeichnen
+    if (/Slab$/.test(k)) T[k].half = true;
   });
 })();
