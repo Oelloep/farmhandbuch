@@ -140,69 +140,41 @@
   // Punkt auf einer Turmseite: Seite 0 Süden, 1 Westen, 2 Norden, 3 Osten; u nach rechts (von außen gesehen), t = Abstand vor der Wand
   const turm = (k, u, y, t) => { const d = 4 + t; return k === 0 ? [CX + u, y, TZ + d] : k === 1 ? [CX - d, y, TZ + u] : k === 2 ? [CX - u, y, TZ - d] : [CX + d, y, TZ - u]; };
   function gesims(K, y, seiten = [0, 1, 3]){
-    seiten.forEach(k => { for (let u = -5; u <= 5; u++) { const [x, , z] = turm(k, u, y, 1); if (z >= 25 || seiten.includes(2)) K.set(x, y, z, Math.abs(u) === 5 ? CH : u % 2 ? ST : HELL); } });
+    seiten.forEach(k => { for (let u = -5; u <= 5; u++) { const [x, , z] = turm(k, u, y, 1); if (z >= 25 || seiten.includes(2)) K.set(x, y, z, HELL); } });
   }
-  function uhr(K, k){                                          // Zifferblatt 5 × 5 hinterleuchtet, Ring steht 1 Block vor
+  function uhr(K, k){                                          // Zifferblatt 5 × 5 aus Wolle, quadratischer Holzrahmen steht 1 Block vor
     for (let u = -3; u <= 3; u++) for (let v = -3; v <= 3; v++) {
-      const d = Math.hypot(u, v), y = 19 + v;
-      if (d <= 2.9) { K.set(...turm(k, u, y, 0), W); K.set(...turm(k, u, y, -1), "Glowstone"); }
-      else if (d < 3.7) K.set(...turm(k, u, y, 1), !u || !v ? "Block of Gold" : BALKEN);
-      else K.set(...turm(k, u, y, 1), CH);
+      if (Math.abs(u) === 3 || Math.abs(v) === 3) K.set(...turm(k, u, 19 + v, 1), BALKEN);
+      else K.set(...turm(k, u, 19 + v, 0), "White Wool");
     }
-    [[0, 0, "Block of Gold"], [0, 1], [0, 2], [1, 0]].forEach(([u, v, b]) => K.set(...turm(k, u, 19 + v, 0), b || "Black Concrete")); // Zeiger auf 3 Uhr
+    [[0, 0, "Block of Gold"], [0, 1], [0, 2], [1, 0]].forEach(([u, v, b]) => K.set(...turm(k, u, 19 + v, 0), b || "Black Wool")); // Zeiger auf 3 Uhr
   }
+  // Bewusst schlicht: glatte Wände, ein Fenstertyp, drei Gesimse, Pyramidendach nach einer festen Regel
   function kirchturm(K){
     mauer(K, 3, 0, 24, 11, 29, 32); box(K, 5, 1, 26, 9, 23, 30, null); box(K, 4, 25, 25, 10, 29, 31, null);
-    for (let y = 1; y <= 29; y++) for (const [x, z] of [[3, 24], [11, 24], [3, 32], [11, 32]]) K.set(x, y, z, y % 2 ? HELL : SB);    // Eckquader
+    for (const [x, z] of [[3, 24], [11, 24], [3, 32], [11, 32]]) box(K, x, 1, z, x, 29, z, PA);                      // glatte Ecken
     for (const y of [6, 15, 24]) box(K, 5, y, 26, 9, y, 30, HOLZ);
     box(K, 5, 0, 26, 9, 0, 32, PA); box(K, 4, 24, 25, 10, 24, 31, HOLZ);
-    // Strebepfeiler an den vorderen Ecken, in drei Stufen
-    for (const e of [-1, 1]) {
-      const X = CX + e * 5, Xi = CX + e * 4;
-      for (const [x, z] of [[X, 32], [X, 31], [Xi, 33], [Xi - e, 33]]) { for (let y = 1; y <= 13; y++) K.set(x, y, z, y % 5 === 0 ? HELL : stein(x, y, z)); K.set(x, 14, z, ST); }
-      for (const [x, z] of [[X + e, 32], [Xi, 34]]) { for (let y = 1; y <= 7; y++) K.set(x, y, z, y === 1 ? "Cobblestone" : stein(x, y, z)); K.set(x, 8, z, ST); }
-    }
-    gesims(K, 10); gesims(K, 15); gesims(K, 23);
-    // Schallfenster und Fenster unten
+    gesims(K, 15); gesims(K, 23);
+    // Überall dasselbe Spitzbogenfenster wie am Langhaus
     for (const k of [1, 3]) spitzfenster(K, FENSTER[k === 3 ? 3 : 0], 4, (u, y, t) => turm(k, u, y, t - 1));
-    for (const k of [1, 3]) for (const u of [-2, 0, 2]) for (let y = 12; y <= 13; y++) { K.set(...turm(k, u, y, 0), null); K.set(...turm(k, u, y, -1), u ? (y === 12 ? B : L) : y === 12 ? R : Y); }
+    spitzfenster(K, FENSTER[0], 8, (u, y, t) => turm(0, u, y, t - 1));
     for (const k of [0, 1, 3]) uhr(K, k);
-    // Große Fensterrose über dem Hauptportal, heller Steinring davor
-    for (let u = -3; u <= 3; u++) for (let v = -3; v <= 3; v++) {
-      const d = u * u + v * v, y = 11 + v;
-      if (d <= 5) { K.set(...turm(0, u, y, 0), null); K.set(...turm(0, u, y, 1), null); K.set(...turm(0, u, y, -1), d === 0 ? Y : d === 1 ? R : d === 2 ? O : d === 4 ? L : (u + v) % 2 && Math.abs(u) === 2 ? B : P); }
-      else if (d <= 10 && Math.abs(u) < 3) K.set(...turm(0, u, y, 1), !u ? CH : HELL);
-    }
-    // Glockenstube: offene Bögen, Glocken am Balken
+    // Glockenstube: eine offene Bogenöffnung je Seite, eine Glocke
     for (const k of [0, 1, 2, 3]) {
       for (let u = -1; u <= 1; u++) for (let y = 25; y <= 28; y++) K.set(...turm(k, u, y, 0), y === 25 ? ZAUN : null);
       K.set(...turm(k, -1, 28, 0), ST); K.set(...turm(k, 1, 28, 0), ST);
-      if (k !== 2) for (const u of [-2, 2]) { for (let y = 24; y <= 27; y++) K.set(...turm(k, u, y, 1), y === 24 ? CH : "Stone Brick Wall"); K.set(...turm(k, u, 28, 1), ST); }
-      if (k !== 2) { for (const u of [-1, 1]) K.set(...turm(k, u, 29, 1), "Deepslate Brick Stairs"); K.set(...turm(k, 0, 29, 1), CH); }
     }
-    box(K, 4, 29, TZ, 10, 29, TZ, BALKEN); for (const x of [5, 7, 9]) K.set(x, 28, TZ, "Bell");
+    box(K, 4, 29, TZ, 10, 29, TZ, BALKEN); K.set(CX, 28, TZ, "Bell");
     gesims(K, 30, [0, 1, 2, 3]); box(K, 3, 30, 24, 11, 30, 32, HOLZ);
-    // Helm: achteckig, unten ausgestellt, mit dunklen Bändern
-    const H = 16, r = i => i === 0 ? 5.4 : i === 1 ? 4.7 : 4.3 * (1 - (i - 1) / (H - 0.5)) + 0.35;
-    const drin = (dx, dz, i) => i <= H && Math.max(Math.abs(dx), Math.abs(dz), (Math.abs(dx) + Math.abs(dz)) * 0.72) <= r(i);
-    for (let i = 0; i <= H; i++) for (let dx = -5; dx <= 5; dx++) for (let dz = -5; dz <= 5; dz++) {
-      if (!drin(dx, dz, i)) continue;
-      const frei = !drin(dx + 1, dz, i) || !drin(dx - 1, dz, i) || !drin(dx, dz + 1, i) || !drin(dx, dz - 1, i) || !drin(dx, dz, i + 1) || !drin(dx + 1, dz, i + 1) || !drin(dx - 1, dz, i + 1) || !drin(dx, dz + 1, i + 1) || !drin(dx, dz - 1, i + 1); if (!frei) continue;
-      K.set(CX + dx, 31 + i, TZ + dz, i % 5 === 4 ? "Deepslate Tiles" : dachstein(dx, i, dz, !drin(dx, dz, i + 1)));
-    }
-    // Ziergiebel mit Buntglas auf jeder Seite, Ecktürmchen mit Laterne
-    for (const k of [0, 1, 2, 3]) {
-      for (let v = 0; v <= 4; v++) { const b = v < 2 ? 2 : v < 3 ? 1 : 0; for (let u = -b; u <= b; u++) K.set(...turm(k, u, 31 + v, 1), Math.abs(u) === b ? (v === 4 ? "Block of Gold" : ST) : SB); }
-      K.set(...turm(k, 0, 32, 1), R); K.set(...turm(k, 0, 33, 1), Y); K.set(...turm(k, 0, 32, 0), "Glowstone"); K.set(...turm(k, 0, 33, 0), "Glowstone");
-    }
-    for (const dx of [-5, 5]) for (const dz of [-5, 5]) [CH, SB, PA, "Stone Brick Wall", "Lantern"].forEach((b, i) => K.set(CX + dx, 31 + i, TZ + dz, b));
-    K.set(CX, 48, TZ, "Block of Gold"); K.set(CX, 49, TZ, "Block of Gold"); K.set(CX, 50, TZ, "Lightning Rod");
-    // Hauptportal: gestufter Rahmen mit Giebel
-    for (let u = -1; u <= 1; u++) { for (let y = 1; y <= 4; y++) { K.set(CX + u, y, 32, null); K.set(CX + u, y, 31, u === 0 ? (y < 3 ? "Dark Oak Door" : y === 3 ? Y : O) : y < 3 ? BALKEN : R); } }
+    // Dach: quadratische Ringe 11, 9, 7, 5, 3 breit, jeder 3 hoch, danach die Spitze. Innen greift jeder Ring 1 Block tiefer.
+    for (let r = 5; r >= 1; r--) for (let h = r === 5 ? 0 : -1; h < 3; h++) for (let a = -r; a <= r; a++) for (let c = -r; c <= r; c++)
+      if (Math.max(Math.abs(a), Math.abs(c)) === r) K.set(CX + a, 31 + (5 - r) * 3 + h, TZ + c, h === 2 ? DST : HOLZ);
+    box(K, CX, 45, TZ, CX, 47, TZ, HOLZ); box(K, CX, 48, TZ, CX, 49, TZ, "Block of Gold"); K.set(CX, 50, TZ, "Lightning Rod");
+    // Portal: Nische mit Tür, zwei Laternen
+    for (let u = -1; u <= 1; u++) for (let y = 1; y <= 4; y++) { K.set(CX + u, y, 32, null); K.set(CX + u, y, 31, u === 0 ? (y < 3 ? "Dark Oak Door" : y === 3 ? Y : O) : y < 3 ? BALKEN : R); }
     K.set(CX - 1, 4, 32, ST); K.set(CX + 1, 4, 32, ST);
-    for (const u of [-2, 2]) { for (let y = 1; y <= 4; y++) { K.set(CX + u, y, 33, y === 1 ? PD : y === 4 ? CH : HELL); } K.set(CX + u, 1, 34, PD); K.set(CX + u, 2, 34, "Stone Brick Wall"); K.set(CX + u, 3, 34, "Stone Brick Wall"); K.set(CX + u, 4, 34, CH); }
-    for (const z of [33, 34]) { for (const u of [-2, 2]) K.set(CX + u, 5, z, ST); for (const u of [-1, 0, 1]) K.set(CX + u, 5, z, z === 34 ? (u ? "Spruce Leaves" : "Red Wool") : SB); for (const u of [-1, 0, 1]) K.set(CX + u, 6, z, u ? ST : CH); K.set(CX, 7, z, ST); }
-    K.set(CX, 4, 34, "Lantern");
+    for (const u of [-3, 3]) { K.set(CX + u, 4, 33, ZAUN); K.set(CX + u, 3, 33, "Lantern"); }
     // Durchgang vom Turm ins Langhaus, Leiter bis zu den Glocken
     for (let z = 23; z <= 25; z++) for (let u = -1; u <= 1; u++) for (let y = 1; y <= 4; y++) K.set(CX + u, y, z, y === 4 && u ? ST : null);
     for (let z = 23; z <= 25; z++) for (let y = 7; y <= 8; y++) K.set(CX, y, z, null);
@@ -256,10 +228,10 @@
     const fuss = []; K.each((x, y, z) => { if (y <= 1) fuss.push([x, z]); });
     fuss.forEach(([x, z]) => { for (let dx = -1; dx <= 1; dx++) for (let dz = -1; dz <= 1; dz++) if (!G.get(x + dx, 1, z + dz)) G.set(x + dx, 1, z + dz, hash(x + dx, 1, z + dz) < 0.5 ? "Cobblestone" : hash(z, x + dx, dz) < 0.3 ? "Mossy Stone Bricks" : SB); });
     // Stufen und Wege: Seitenportal zum Markt, Turmportal nach vorn
-    for (let z = 10; z <= 14; z++) G.set(21, 1, z, ST); for (let x = 4; x <= 10; x++) G.set(x, 1, 36, ST);
+    for (let z = 10; z <= 14; z++) G.set(21, 1, z, ST); for (let x = 4; x <= 10; x++) G.set(x, 1, 34, ST);
     const weg = (x, z) => G.set(x, 0, z, hash(x, 1, z) < 0.45 ? "Cobblestone" : hash(x, 2, z) < 0.5 ? "Andesite" : "Gravel");
     for (let z = 10; z <= 14; z++) for (let x = 21; x <= 27; x++) weg(x, z);
-    for (let x = 5; x <= 9; x++) for (let z = 36; z <= 41; z++) weg(x, z);
+    for (let x = 5; x <= 9; x++) for (let z = 34; z <= 41; z++) weg(x, z);
     // Niedrige Kirchhofmauer auf der Marktseite, Pfosten mit Laternen am Durchgang
     for (let z = -4; z <= 38; z++) if (z < 10 || z > 14) { const pf = z === 9 || z === 15 || (z + 4) % 7 === 0; G.set(25, 1, z, pf ? SB : "Cobblestone Wall"); if (pf) { G.set(25, 2, z, "Stone Brick Slab"); if (z === 9 || z === 15) { G.set(25, 2, z, "Stone Brick Wall"); G.set(25, 3, z, "Lantern"); } } }
     // Rückseite: Friedhof und Tannen, damit die Längsseite zum Markt frei bleibt
@@ -272,24 +244,25 @@
   const IT = window.HAUS.items, krippe = IT.findIndex(i => i.id === "krippe");
   IT.splice(krippe < 0 ? IT.length : krippe, 0, { id: "kirche", kat: "kirche", kind: "haus", gross: true, name: "Kirche", m: kirche,
     insp: "Gotische Dorfkirchen allgemein, Aufbau nach Öllöps Wunsch vom 21.12.",
-    kurz: "Medieval-Kirche aus gemischtem Stein und Dark Oak: hohes Spitzdach, 9 × 9 Turm mit drei beleuchteten Uhren, Glockenstube und Helm, Fensterrosen und Spitzbogenfenster aus Buntglas, Seitenportal zum Marktplatz. Innen Bänke, Altar, Orgelempore, Taufkapelle und Kronleuchter.",
-    fakten: [["Größe", "Langhaus 15 × 25 (vorher 11 × 21), Turm 9 × 9 (vorher 5 × 5). Mit Turm 33 lang, dazu Strebepfeiler, Portale und Querhaus."], ["Höhe", "First 26, Turmspitze 51 Blöcke über dem Schnee (vorher 32). Das kommt vom steilen Dach und vom Helm."],
-      ["Lage", "Im Schichtplan ist der Turm unten und die Marktseite rechts. Im Dorf ist die Kirche um 90° gedreht: Turm im Westen, Altar im Osten, Längsseite mit Seitenportal zum Marktplatz."], ["Schichten", "Schicht 1 = Schnee und Wege, 2 = Sockel, ab 3 Mauern, 12 bis 27 Dach, 18 bis 24 Uhren, ab 33 Turmhelm."]],
+    kurz: "Medieval-Kirche aus Stein und Dark Oak mit hohem Spitzdach, Buntglasfenstern und schlichtem 9 × 9 Turm mit drei Uhren und Glocke. Seitenportal zum Marktplatz. Innen Bänke, Altar, Orgelempore, Taufkapelle und Kronleuchter.",
+    fakten: [["Größe", "Langhaus 15 × 25, Turm 9 × 9, zusammen 33 lang. First 26 hoch, Turmspitze 51 über dem Schnee."],
+      ["Lage", "Im Schichtplan ist der Turm unten und die Marktseite rechts. Im Dorf ist die Kirche um 90° gedreht: Turm im Westen, Altar im Osten, Längsseite mit Seitenportal zum Marktplatz."],
+      ["Schichten", "1 Schnee und Wege, 2 Sockel, 3 bis 13 Mauern, 12 bis 27 Dach, 18 bis 24 Uhren, 26 bis 31 Glockenstube, 33 bis 52 Turmdach."],
+      ["Einfacher bauen", "Du kannst in Etappen bauen: erst Mauern, dann Dach, dann Turm, zuletzt innen. Jede Etappe sieht für sich schon fertig aus."]],
     schritte: [
-      "Abstecken: Langhaus 15 × 25, Turm 9 × 9 direkt davor, in der Mitte beider Längsseiten ein 7 breites Querhaus, das 3 Blöcke vorsteht. Sockel 1 hoch und überall 1 Block breiter als die Mauern.",
-      "Mauern 2 dick, 11 hoch. Unten Cobblestone, Mossy Stone Bricks und Andesite mischen, oben vor allem Stone Bricks mit Cracked Stone Bricks, Andesite und Tuff Bricks.",
-      "Tiefe: Strebepfeiler alle 4 Blöcke, unten 2 vorstehend, ab Höhe 6 nur noch 1. Sockelleiste aus Stone Brick Slabs, unter der Traufe ein Gesims aus Polished Diorite und Dark Oak Log im Wechsel.",
-      "Fenster 3 breit mit Spitzbogen: die äußere Mauerlage offen lassen, das Buntglas in die innere Lage setzen. So liegt es 1 Block tief. Unten Stone Brick Stairs als Fensterbank, oben Deepslate Brick Stairs als Bogen.",
-      "Querhaus zum Markt: Portal mit Dark Oak Door, darüber die Fensterrose (5 × 5) in der inneren Lage, Giebel mit Block of Gold. Gegenüber die Taufkapelle mit Fenstern statt Tür.",
-      "Spitzdach: die ersten zwei Schritte flach (1 hoch), dann 2 hoch pro Schritt. Unten Planks, oben Stairs mit der hohen Seite zum First. Giebelkanten aus Stone Brick Stairs, First aus Deepslate Tiles. Polished Diorite Stairs sind der Schnee. Zwei kleine Gauben je Seite.",
-      "Turm in vier Geschossen mit Gesims dazwischen: Portal mit großer Fensterrose, kleine Fenster an den Seiten, Uhr, Glockenstube. Ecken abwechselnd Polished Diorite und Stone Bricks.",
-      "Uhr auf drei Seiten: Zifferblatt 5 × 5 aus White Stained Glass, dahinter eine Lage Glowstone, dann leuchtet sie nachts. Zeiger Black Concrete, Ring aus Dark Oak Log 1 Block vorstehend, Block of Gold bei 12, 3, 6 und 9.",
-      "Glockenstube mit offenen Bögen, drei Bells unter einem Balken. Leiter im Turm bis ganz nach oben, vom ersten Geschoss geht es auf die Orgelempore.",
-      "Turmhelm achteckig, 17 Schichten, mit Bändern aus Deepslate Tiles, vier Ziergiebeln und Ecktürmchen mit Laternen.",
-      "Innen: Boden im Schachbrett, sechs Bankreihen aus Dark Oak Stairs, roter Teppich, Dachstuhl aus Dark Oak, zwei Kronleuchter an Iron Chains.",
-      "Chor 1 Block erhöht: Altar aus Quartz mit Candles und Gold, dahinter das große Fenster mit dem Stern. Orgel aus Blocks of Iron auf der Empore.",
-      "Außen: Weg zum Markt, niedrige Mauer aus Cobblestone Walls, Friedhof und hohe Tannen auf der Rückseite, damit die Längsseite frei bleibt."
+      "Umriss legen (Schicht 1 und 2): Schichtplan auf Schicht 2 stellen und den Sockel genau so nachlegen. Er ist überall 1 Block breiter als die Mauern.",
+      "Mauern hochziehen (Schicht 3 bis 13): 2 Blöcke dick. Nimm vor allem Stone Bricks und streu Andesite, Cobblestone und Cracked Stone Bricks ein. Die genaue Verteilung ist egal, nur Stone Bricks geht auch.",
+      "Fenster aussparen: alle Fenster sind 3 breit und gleich gebaut. Äußere Mauerlage offen lassen, Buntglas in die innere Lage setzen. Farben aus dem Plan oder frei wählen.",
+      "Strebepfeiler: alle 4 Blöcke einer außen an die Wand, unten 2 Blöcke vorstehend, ab Schicht 9 nur noch 1.",
+      "Querhaus in der Mitte der Längsseiten: 7 breit, 3 Blöcke vorstehend. Zum Markt mit Tür und runder Fensterrose, auf der Rückseite ohne Tür.",
+      "Dach (Schicht 12 bis 27): außen anfangen. Erst zweimal 1 hoch und 1 nach innen, dann immer 2 hoch und 1 nach innen, bis sich beide Seiten treffen. Unten Planks, oben Stairs mit der hohen Seite zur Mitte. Die weißen Stairs sind Schnee und können weg.",
+      "Turm: ein glatter Kasten 9 × 9, Wände 2 dick, Ecken aus Polished Andesite. Drei helle Ringe aus Polished Diorite teilen ihn in Schicht 17, 25 und 32. Innen eine Ladder bis nach oben.",
+      "Uhr auf drei Seiten: 5 × 5 White Wool, Zeiger aus Black Wool, Mitte Block of Gold. Drumherum ein quadratischer Rahmen aus Dark Oak Log, 1 Block vorstehend.",
+      "Glockenstube: auf jeder Seite eine Öffnung 3 breit, Dark Oak Fence als Geländer, Bell unter den Balken.",
+      "Turmdach, eine Regel: quadratischer Ring 11 breit, 3 hoch. Dann 9, 7, 5 und 3 breit, jeder wieder 3 hoch. Obere Reihe immer Dark Oak Stairs. Oben in der Mitte 2 Planks, 2 Blocks of Gold und der Lightning Rod.",
+      "Innen: erst Boden und Teppich, dann Bänke aus Dark Oak Stairs, Holzpfeiler, Altar und Kronleuchter. Die Orgelempore zum Schluss.",
+      "Außen: Weg zum Markt, niedrige Mauer aus Cobblestone Walls, Tannen auf die Rückseite, damit die Längsseite frei bleibt."
     ],
-    tipp: "Der Lightning Rod oben zieht Blitze im Umkreis von 128 Blöcken an, kann aber Brennbares direkt daneben anzünden. Deshalb sitzt er auf 2 Blocks of Gold und nicht direkt auf dem Holz. In der Materialliste zählt eine Tür als 2 Blöcke (4 = 2 Türen). Eine Bell läutet beim Anklicken oder per Redstone-Signal.",
+    tipp: "Bau ein Gerüst aus Scaffolding oder Dirt um den Turm, bevor du über Schicht 13 gehst. Lass die 2 Blocks of Gold unter dem Lightning Rod nicht weg: Ein Einschlag kann Holz direkt daneben anzünden. In der Materialliste zählt eine Tür als 2 Blöcke (4 = 2 Türen).",
     quelle: { text: "Minecraft Wiki: Lightning Rod", url: "https://minecraft.wiki/w/Lightning_Rod" } });
 })();
