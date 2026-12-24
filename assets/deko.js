@@ -89,7 +89,7 @@ window.DEKO_VIEW = (() => {
 
   const CATS = [
     { id: "exterior", name: "Exterior", d: "Gebäude und Deko draußen: Spielzeugfabrik, Schmiede, Schneemann, Laternen." },
-    { id: "interior", name: "Interior", d: "Innenausbau: Wohnstube, Kamin, Festtafel, Adventskranz." },
+    { id: "interior", name: "Interior", d: "Innenausbau: Fabrikhalle, Geschenk-Shop, bewegtes Fließband, Wohnstube, Kamin, Festtafel, Adventskranz." },
     { id: "kirche", name: "Kirche", d: "Kirche mit Uhrturm in zweiter Reihe am Markt und die Krippe daneben." },
     { id: "baeckerei", name: "Bäckerei", d: "Bäckerei mit Fachwerk und das Lebkuchenhaus." },
     { id: "marktplatz", name: "Marktplatz", d: "Taverne, Marktstände, Eislaufbahn und der große Baum." },
@@ -97,7 +97,7 @@ window.DEKO_VIEW = (() => {
     { id: "santa", name: "Weihnachtsmann & Co. KG", d: "Die Glaskuppel und alles drumherum: Achterbahn, Startbahn, Schlitten." },
     { id: "iceracing", name: "Ice-Racing-Strecke", d: "Bootsrennen auf Eis mit Boxengasse und Startampel." }
   ];
-  const LV = { diagonalhaus: 3, segelschiff: 3, speicher: 3, kirche: 3, toyshop: 3, taverne: 3, achterbahn: 3, rennbahn: 3, startampel: 2, wohnstube: 2, steg: 2, eislaufbahn: 2, lebkuchen: 2, startbahn: 2, baeckerei: 2, schmiede: 2, fischerei: 2, speicher: 2, leuchtturm: 2 };
+  const LV = { "fabrik-innen": 3, geschenkmaschine: 2, fliessband: 3, "shop-innen": 2, "kuppel-innen": 3, diagonalhaus: 3, segelschiff: 3, speicher: 3, kirche: 3, toyshop: 3, taverne: 3, achterbahn: 3, rennbahn: 3, startampel: 2, wohnstube: 2, steg: 2, eislaufbahn: 2, lebkuchen: 2, startbahn: 2, baeckerei: 2, schmiede: 2, fischerei: 2, speicher: 2, leuchtturm: 2 };
   const LVN = ["", "Einsteiger", "Fortgeschritten", "Profi"];
   const lv = i => LV[i.id] || (i.gross ? 3 : i.kind === "haus" ? 2 : 1);
   const lvBadge = n => `<span class="badge lv lv${n}" title="Niveau">${LVN[n]}</span>`;
