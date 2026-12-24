@@ -1,21 +1,24 @@
-# Farm-Handbuch
+# Server-Wiki
 
-Interne, nur lesende Seite für unseren Minecraft-Server (Java 26.3): Farmen mit Bauplänen, Tipps und Top 10.
-Reines HTML, CSS und JavaScript, ohne Build-Schritt. Läuft lokal per Doppelklick auf `index.html` und auf Vercel.
+Wiki für unseren Minecraft-Server (Java 26.3): Server-Infos, Projekte, Farmen, Baupläne mit drehbarem 3D-Modell und Wissen.
+Reines HTML, CSS und JavaScript, ohne Build-Schritt. Läuft lokal per Doppelklick auf `index.html` und auf Vercel (Push auf `main` = live).
 
-## Ordner
-- `index.html`: Gerüst der Seite
-- `assets/style.css`: Aussehen
-- `assets/app.js`: Darstellung (Bauplan-Viewer, 3D, Listen)
-- `assets/textures.js`: eigene 16×16-Pixeltexturen, per Code gezeichnet (keine Spieldateien)
-- `data/farms.js`: alle Farmen (hier pflegen)
-- `data/tipps.js`: Tipps (hier pflegen)
-- `data/weihnachten.js`: Weihnachtsdorf (Steckbrief, Werkzeuge, Tipps, eigene Baupläne in `bauten`, gleiches Format wie Farmen)
-- `data/dorf.js`: Lageplan des Weihnachtsdorfs (Position, Drehung, Status fertig/im Bau/geplant je Gebäude). Daraus entstehen die Draufsicht-Karte und das 3D-Dorf (`#xmas-dorf`). Wenn etwas fertig gebaut ist: `status: "fertig"` setzen und pushen.
-- `assets/vendor/three-orbit.min.js`: three.js 0.187 (MIT-Lizenz) mit OrbitControls, nur für das 3D-Dorf, wird erst beim Öffnen geladen.
-- `assets/geo.js` + `assets/xmas.js`: Weihnachtsdorf-Übersicht und Kuppel-Generator (`#xmas-kuppel`)
-- `assets/santa-model.js` + `assets/santa.js`: Weihnachtsmann-Kuppel (`#xmas-santa`), Modell wird im Browser gerechnet
-- `assets/deko.js`: Deko-Baupläne (`#xmas-deko`)
+**Repo und Seite sind öffentlich.** Koordinaten, Namen und Serveradresse nur eintragen, wenn das für alle okay ist.
+
+## Inhalte pflegen (`data/`)
+- `server.js`: Steckbrief, Regeln, Orte, Mods. Leeres erscheint als „fehlt noch“.
+- `projekte.js`: Projekte mit Status. Neues Projekt = neuer Eintrag.
+- `nav.js`: linke Leiste.
+- `farms.js`, `tipps.js`, `wiki.js`: Farmen, Tipps, Hotkeys und Begriffe.
+- `weihnachten.js`, `dorf.js`: Weihnachtsdorf, Lageplan und Baustatus (daraus kommt der Fortschrittsbalken).
+
+## Technik (`assets/`)
+- `style.css`: Aussehen. Alle Farben stehen oben als Variablen, dunkel und hell. Vorbild: minecraft.net und Minecraft Wiki.
+- `app.js`: Leiste, Routen (`#seite/abschnitt`), Farm-Seiten. `wiki.js`: Start, Server, Projekte, Bau-Tipps, Wissen.
+- `view3d.js`: 3D-Ansicht (`V3.show`). Neue Blockform (z. B. Slab, Fence) in `boxes()` ergänzen. Richtung von Stairs ohne `dir` ist geschätzt.
+- `deko.js`: Bauanleitungen. Innenräume hängen über `ZU` als Reiter am Gebäude.
+- `textures.js`, `extratex.js`: eigene 16×16-Pixeltexturen, keine Spieldateien.
+- `vendor/three.min.js`: three.js 0.188 (MIT) mit OrbitControls, als klassisches Skript gebündelt (esbuild, IIFE, `THREE3D`). `fonts/`: Noto Sans und Jersey 15 (OFL).
 
 ## Eine Farm hinzufügen
 In `data/farms.js` einen Eintrag in `farms` ergänzen.

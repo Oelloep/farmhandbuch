@@ -87,9 +87,21 @@ window.DEKO_VIEW = (() => {
     { id: "tanne", kat: "marktplatz", name: "Tannenbaum", kurz: "Höhe frei wählbar, mit oder ohne Girlanden und Kugeln.", m: null, tipp: "Selbst gesetzte Spruce Leaves verrotten nie, auch ohne Stamm." }
   ].map(i => ({ kind: "deko", ...i })).concat(window.HAUS ? window.HAUS.items : [], SANTA_ITEMS(), window.RENNBAHN ? window.RENNBAHN.items : []);
 
+  // Innenräume und Einzelteile stehen als Reiter beim Gebäude, nicht als eigene Kategorie
+  const WOHN = ["wohn-gross", "wohn-mittel", "wohn-klein"];
+  const ZU = { "fabrik-innen": ["toyshop"], geschenkmaschine: ["toyshop"], fliessband: ["toyshop"], "shop-innen": ["toyshop"], nussknacker: ["toyshop"], geschenkestapel: ["toyshop"],
+    "kuppel-innen": ["xmas-santa"], wohnstube: WOHN, kamin: WOHN, festtafel: WOHN, adventskranz: WOHN };
+  ITEMS.forEach(i => { if (ZU[i.id]) i.zu = ZU[i.id]; });
+  const teileVon = id => Object.keys(ZU).filter(k => ZU[k].includes(id)).map(k => ITEMS.find(i => i.id === k)).filter(Boolean);
+  // Reiter: Gebäude und alles, was hineingehört. root = Id des Gebäudes, sel = offene Seite
+  function tabs(root, sel){
+    const T = teileVon(root); if (!T.length) return "";
+    const { esc } = window.HB, r = ITEMS.find(i => i.id === root), h = r ? "deko-" + root : root;
+    return `<nav class="tabs" aria-label="Teile dieses Gebäudes"><a href="#${h}"${sel === root ? ' aria-current="page"' : ""}>${r ? "Gebäude" : "Kuppel"}</a>${T.map(i => `<a href="#deko-${esc(i.id)}"${sel === i.id ? ' aria-current="page"' : ""}>${esc(i.name)}</a>`).join("")}</nav>`;
+  }
+
   const CATS = [
-    { id: "exterior", name: "Exterior", d: "Gebäude und Deko draußen: Spielzeugfabrik, Schmiede, Schneemann, Laternen." },
-    { id: "interior", name: "Interior", d: "Innenausbau: Wohnstube, Kamin, Festtafel, Adventskranz." },
+    { id: "exterior", name: "Gebäude und Deko", d: "Spielzeugfabrik mit Einrichtung, Schmiede, Wohnhäuser, Schneemann, Laternen." },
     { id: "kirche", name: "Kirche", d: "Kirche mit Uhrturm in zweiter Reihe am Markt und die Krippe daneben." },
     { id: "baeckerei", name: "Bäckerei", d: "Bäckerei mit Fachwerk und das Lebkuchenhaus." },
     { id: "marktplatz", name: "Marktplatz", d: "Taverne, Marktstände, Eislaufbahn und der große Baum." },
@@ -97,52 +109,54 @@ window.DEKO_VIEW = (() => {
     { id: "santa", name: "Weihnachtsmann & Co. KG", d: "Die Glaskuppel und alles drumherum: Achterbahn, Startbahn, Schlitten." },
     { id: "iceracing", name: "Ice-Racing-Strecke", d: "Bootsrennen auf Eis mit Boxengasse und Startampel." }
   ];
-  const LV = { diagonalhaus: 3, segelschiff: 3, speicher: 3, kirche: 3, toyshop: 3, taverne: 3, achterbahn: 3, rennbahn: 3, startampel: 2, wohnstube: 2, steg: 2, eislaufbahn: 2, lebkuchen: 2, startbahn: 2, baeckerei: 2, schmiede: 2, fischerei: 2, speicher: 2, leuchtturm: 2 };
+  const LV = { "fabrik-innen": 3, geschenkmaschine: 2, fliessband: 3, "shop-innen": 2, "kuppel-innen": 3, diagonalhaus: 3, segelschiff: 3, speicher: 3, kirche: 3, toyshop: 3, taverne: 3, achterbahn: 3, rennbahn: 3, startampel: 2, wohnstube: 2, steg: 2, eislaufbahn: 2, lebkuchen: 2, startbahn: 2, baeckerei: 2, schmiede: 2, fischerei: 2, speicher: 2, leuchtturm: 2 };
   const LVN = ["", "Einsteiger", "Fortgeschritten", "Profi"];
   const lv = i => LV[i.id] || (i.gross ? 3 : i.kind === "haus" ? 2 : 1);
   const lvBadge = n => `<span class="badge lv lv${n}" title="Niveau">${LVN[n]}</span>`;
-  const card = i => { const { esc } = window.HB; return `<a class="card" data-lv="${lv(i)}" href="#deko-${esc(i.id)}"><canvas class="th" data-th="deko:${esc(i.id)}" aria-hidden="true"></canvas><h3>${esc(i.name)}</h3><p>${esc(i.kurz)}</p><span class="row">${lvBadge(lv(i))}<span class="badge">${i.kind === "haus" ? "Gebäude" : "Deko"}</span><span class="badge no">ungeprüft</span></span></a>`; };
+  const card = i => { const { esc } = window.HB; return `<a class="card" data-lv="${lv(i)}" href="#deko-${esc(i.id)}"><canvas class="th" data-th="deko:${esc(i.id)}" aria-hidden="true"></canvas><h3>${esc(i.name)}</h3><p>${esc(i.kurz)}</p><span class="row">${lvBadge(lv(i))}${(n => n ? `<span class="badge">+ ${n} Innenpläne</span>` : "")(teileVon(i.id).length)}</span></a>`; };
   // Alle Kategorien mit Schnellnavigation, optional mit Karte der Kuppel bei Weihnachtsmann & Co. KG
   function cats(extra = {}){
-    const { esc } = window.HB;
-    return `<div class="lvfilter" role="group" aria-label="Nach Niveau filtern">Niveau: ${["Alle", ...LVN.slice(1)].map((t, n) => `<button data-lvf="${n}" aria-pressed="${n === 0}">${t}</button>`).join("")}<span>Einsteiger: kleine Deko, Fortgeschritten: Häuser, Profi: Großprojekte mit Redstone oder viel Material.</span></div><nav class="catnav" aria-label="Kategorien">${CATS.map(c => `<a href="#" data-jump="kat-${c.id}">${esc(c.name)}</a>`).join("")}</nav>` +
-      CATS.map(c => `<section class="kat" id="kat-${c.id}"><h2 class="sec">${esc(c.name)}</h2><p class="katd">${esc(c.d)}</p><div class="cards">${extra[c.id] || ""}${ITEMS.filter(i => i.kat === c.id).map(card).join("")}</div></section>`).join("");
+    const { esc } = window.HB, own = ITEMS.filter(i => !i.zu), n = id => own.filter(i => i.kat === id).length + (extra[id] ? 1 : 0);
+    return `<div class="filters"><div class="chips" role="group" aria-label="Bereich"><button class="chip" data-kat="" aria-pressed="true">Alle <b>${own.length + Object.keys(extra).length}</b></button>${CATS.map(c => `<button class="chip" data-kat="${c.id}" aria-pressed="false">${esc(c.name)} <b>${n(c.id)}</b></button>`).join("")}</div>
+      <div class="seg" role="group" aria-label="Niveau">${["Alle", ...LVN.slice(1)].map((t, k) => `<button data-lvf="${k}" aria-pressed="${k === 0}">${t}</button>`).join("")}</div></div>` +
+      CATS.map(c => `<section class="kat" id="kat-${c.id}"><h2 class="sec">${esc(c.name)}</h2><p class="katd">${esc(c.d)}</p><div class="cards">${extra[c.id] || ""}${own.filter(i => i.kat === c.id).map(card).join("")}</div></section>`).join("") + `<p class="leer" hidden>In diesem Bereich gibt es nichts mit diesem Niveau.</p>`;
   }
-  function lvFilter(){
-    document.querySelectorAll("[data-lvf]").forEach(b => b.onclick = () => {
-      const n = +b.dataset.lvf; document.querySelectorAll("[data-lvf]").forEach(x => x.setAttribute("aria-pressed", x === b));
+  function jumpers(){
+    let kat = (location.hash.split("/")[1] || ""), n = 0; if (!CATS.some(c => c.id === kat)) kat = "";
+    const draw = () => {
+      document.querySelectorAll("[data-kat]").forEach(b => b.setAttribute("aria-pressed", b.dataset.kat === kat));
+      document.querySelectorAll("[data-lvf]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.lvf === n));
       document.querySelectorAll(".kat .card[data-lv]").forEach(c => c.hidden = n > 0 && +c.dataset.lv !== n);
-      document.querySelectorAll(".kat").forEach(k => k.hidden = !k.querySelector(".card:not([hidden])"));
-    });
+      let da = 0; document.querySelectorAll(".kat").forEach(k => { k.hidden = (kat && k.id !== "kat-" + kat) || !k.querySelector(".card:not([hidden])"); if (!k.hidden) da++; });
+      const l = document.querySelector(".leer"); if (l) l.hidden = da > 0;
+    };
+    document.querySelectorAll("[data-kat]").forEach(b => b.onclick = () => { kat = b.dataset.kat; draw(); });
+    document.querySelectorAll("[data-lvf]").forEach(b => b.onclick = () => { n = +b.dataset.lvf; draw(); });
+    draw();
   }
-  function jumpers(){ lvFilter(); document.querySelectorAll("[data-jump]").forEach(a => a.onclick = e => { e.preventDefault(); const t = document.getElementById(a.dataset.jump); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); }); }
-  let cur = null, L = null, part = null, lo = 0, hi = 0, layer = 0, turn = 0, sel = "schneemann", treeH = 14, treeDeko = true;
+  // Bereiche als Kacheln für die Übersicht
+  const bereiche = () => { const { esc } = window.HB; return `<div class="cards">${CATS.map(c => { const L = ITEMS.filter(i => i.kat === c.id && !i.zu), v = L.find(i => i.gross) || L.find(i => i.kind === "haus") || L[0]; return `<a class="card" href="#xmas-deko/${c.id}"><canvas class="th" data-th="${c.id === "santa" ? "santa" : "deko:" + v.id}" aria-hidden="true"></canvas><h3>${esc(c.name)}</h3><p>${esc(c.d)}</p><span class="row"><span class="badge">${L.length + (c.id === "santa" ? 1 : 0)} Baupläne</span></span></a>`; }).join("")}</div>`; };
+  let von = "", cur = null, L = null, R3 = null, part = null, lo = 0, hi = 0, layer = 0, sel = "schneemann", treeH = 14, treeDeko = true;
   // Übersicht: jede Deko und jedes Gebäude als eigene Karte
   function list(){
-    const { main } = window.HB;
+    const { esc, main } = window.HB;
     main.innerHTML = `<a class="back" href="#weihnachtsdorf">← Weihnachtsdorf</a>
-    <div class="head"><div><h2>Bauanleitungen Weihnachtsdorf</h2><p>Jedes Stück einzeln, mit Schichtplan, 3D-Ansicht und Materialliste. Eigene Entwürfe im Dorfstil, nicht im Spiel getestet.</p></div></div>${cats()}`;
+    <div class="head"><div><h2>Bauanleitungen Weihnachtsdorf</h2><p>Jedes Stück einzeln, mit drehbarem 3D-Modell, Schichtplan und Materialliste. Eigene Entwürfe, nicht im Spiel getestet.</p></div></div>${cats({ santa: (window.XMAS_DATA.projekte || []).map(w => `<a href="#${esc(w.id)}" class="card" data-lv="3"><canvas class="th" data-th="santa" aria-hidden="true"></canvas><h3>${esc(w.name)}</h3><p>${esc(w.kurz)}</p><span class="row">${lvBadge(3)}<span class="badge">+ ${teileVon("xmas-santa").length} Innenplan</span></span></a>`).join("") })}`;
     jumpers();
   }
   function view(id){
     const { esc, main } = window.HB;
     const it = ITEMS.find(i => i.id === id); if (!it) return list();
-    sel = it.id; layer = 0; turn = 0; part = it.teile ? it.teile[0] : null;
+    sel = it.id; layer = 0; L = null; part = it.teile ? it.teile[0] : null;
     document.title = it.name + " · Server-Wiki";
-    const kat = CATS.find(c => c.id === it.kat);
+    const root = it.zu ? (it.zu.includes(von) ? von : it.zu[0]) : it.id; von = root;
+    const kat = CATS.find(c => c.id === (ITEMS.find(i => i.id === root) || { kat: "santa" }).kat);
     main.innerHTML = `<a class="back" href="#xmas-deko">← Bauanleitungen${kat ? " · " + esc(kat.name) : ""}</a>
     <div class="head"><div><h2>${esc(it.name)}</h2><p>${esc(it.kurz)}</p></div>
-      <div class="badges">${lvBadge(lv(it))}${kat ? `<span class="badge">${esc(kat.name)}</span>` : ""}<span class="badge">${it.kind === "haus" ? "Gebäude" : "Deko"}</span><span class="badge no">ungeprüft</span><span class="badge">Java 26.3</span></div></div>
-    ${it.gag ? `<div class="gag"><strong>Geheimraum Ü18 (Augenzwinkern)</strong><p>${esc(it.gag)}</p></div>` : ""}
-    ${it.fakten ? `<div class="facts">${it.fakten.map(([k, v]) => `<div class="fact"><strong>${esc(k)}</strong><span>${esc(v)}</span></div>`).join("")}</div>` : ""}
+      <div class="badges">${lvBadge(lv(it))}<span class="badge no">ungeprüft</span></div></div>
+    ${tabs(root, it.id)}
+    ${it.stand ? `<p class="stand"><strong>Stand im Spiel:</strong> ${esc(it.stand)}</p>` : ""}
     ${it.extra ? it.extra() : ""}
-    <details class="help"><summary>So liest du den Bauplan</summary><ul>
-      <li>Links siehst du eine Schicht von oben. Norden ist oben, die Vorderseite unten. Schicht 1 ist die unterste.</li>
-      <li>Mit ▲ und ▼ oder dem Regler gehst du Schicht für Schicht nach oben. Blass dargestellt ist die Schicht darunter, zur Orientierung.</li>
-      <li>Block antippen zeigt den Namen und die Position (Spalte von Westen, Reihe von Norden).</li>
-      <li>Rechts die 3D-Ansicht bis zur gewählten Schicht, mit „Drehen“ von allen Seiten.</li>
-      <li>Die Materialliste zählt alles, auch Schnee und Deko drumherum. Stairs, Trapdoors und Lever haben eine Richtung, die der Plan nicht zeigt: im Zweifel an der 3D-Ansicht orientieren.</li>
-    </ul></details>
     <div class="panel" id="d-tree" hidden><div class="flds">
       <label class="fld"><span>Höhe</span><input type="range" id="d-h" min="8" max="30" value="${treeH}"><small id="d-hv"></small></label>
       <label class="chk"><input type="checkbox" id="d-deko" ${treeDeko ? "checked" : ""}> Girlanden und Kugeln</label></div></div>
@@ -150,13 +164,24 @@ window.DEKO_VIEW = (() => {
     ${it.teile ? `<p class="lbl" style="margin:0 0 6px">Was willst du bauen? Schichten und Material passen sich an.</p><div class="chips" role="group" aria-label="Bauabschnitt">${it.teile.map(t => `<button class="chip" data-teil="${esc(t.id)}" aria-current="${t === part}">${esc(t.name)}</button>`).join("")}</div><p class="note" id="d-teilinfo"></p>` : ""}
     <div class="panel">
       <div class="gviews">
-        <div><p class="lbl">Schicht von oben (Norden oben, Vorderseite unten). Blass = Schicht darunter</p><canvas id="d-grid" class="lgrid" role="img" aria-label="Schichtplan"></canvas></div>
-        <div><p class="lbl">3D bis zu dieser Schicht <button class="btn sm" id="d-turn">Drehen ↻</button></p><canvas id="iso" role="img" aria-label="3D-Vorschau"></canvas></div>
+        <div><p class="lbl"><span>Schicht von oben, Norden oben</span><button class="btn sm" type="button" data-gross>Plan größer</button></p><canvas id="d-grid" class="lgrid" role="img" aria-label="Schichtplan"></canvas></div>
+        <div><p class="lbl">3D-Modell: ziehen dreht, Mausrad zoomt, rechte Maustaste verschiebt</p><div id="v3"></div></div>
       </div>
       <div class="lay" id="d-layname"></div>
       <div class="pick" id="d-pick">Block antippen für den Namen.</div>
       <div class="ctrl"><button class="btn" id="d-dn" aria-label="Schicht runter">▼</button><input type="range" id="d-rng" min="0" value="0" aria-label="Schicht"><button class="btn" id="d-up" aria-label="Schicht hoch">▲</button></div>
       <div class="legend" id="d-legend"></div>
+    </div>
+    <div style="margin-top:18px">
+    <details class="help"><summary>So liest du den Bauplan</summary><ul>
+      <li><strong>3D-Modell:</strong> Mit der Maus ziehen dreht, das Mausrad zoomt (vorher einmal ins Modell klicken), mit der rechten Maustaste verschieben. Am Handy antippen, dann ein Finger zum Drehen, zwei zum Zoomen. Das Symbol oben rechts öffnet das Vollbild.</li>
+      <li><strong>Bis Schicht</strong> zeigt den Bau so, wie er nach dieser Schicht aussieht. <strong>Nur Schicht</strong> zeigt eine einzelne Ebene, <strong>Alles</strong> den fertigen Bau.</li>
+      <li><strong>Schichtplan:</strong> eine Ebene von oben. Norden ist oben, die Vorderseite unten, Schicht 1 ist die unterste. Blass ist die Schicht darunter.</li>
+      <li>Block anklicken zeigt Name und Position (Spalte von Westen, Reihe von Norden).</li>
+      <li>Stairs, Trapdoors und Lever haben im Plan keine Richtung. Im 3D-Modell ist die Richtung der Stairs aus den Nachbarblöcken geschätzt und kann falsch sein.</li>
+    </ul></details>
+    ${it.gag ? `<div class="gag"><strong>Geheimraum Ü18 (Augenzwinkern)</strong><p>${esc(it.gag)}</p></div>` : ""}
+    ${it.fakten ? `<div class="facts">${it.fakten.map(([k, v]) => `<div class="fact"><strong>${esc(k)}</strong><span>${esc(v)}</span></div>`).join("")}</div>` : ""}
     </div>
     <div class="cols"><div class="panel"><h3>Material</h3><div id="d-mat"></div></div><div class="panel">${it.schritte ? `<h3>Bauablauf</h3><ol class="steps">${it.schritte.map(t => `<li>${esc(t)}</li>`).join("")}</ol>` : ""}<h3>Tipp</h3><p id="d-tipp"></p>${it.quelle ? `<p><a class="src" href="${esc(it.quelle.url)}" target="_blank" rel="noopener">${esc(it.quelle.text)} ↗</a></p>` : ""}${it.insp ? `<p class="note"><strong>Inspiration:</strong> ${esc(it.insp)}. Eigener Entwurf, nichts 1:1 übernommen.</p>` : ""}<p class="note">Mechanik-Hinweise nach Minecraft Wiki (Java), nicht im Spiel getestet.</p></div></div>`;
     const $ = id => document.getElementById(id);
@@ -165,12 +190,11 @@ window.DEKO_VIEW = (() => {
     main.querySelectorAll("[data-teil]").forEach(b => b.onclick = () => { part = it.teile.find(t => t.id === b.dataset.teil); main.querySelectorAll("[data-teil]").forEach(x => x.setAttribute("aria-current", x === b)); load(); });
     $("d-rng").oninput = () => setL(+$("d-rng").value);
     $("d-up").onclick = () => setL(layer + 1); $("d-dn").onclick = () => setL(layer - 1);
-    $("d-turn").onclick = () => { turn = (turn + 1) % 4; iso(); };
     $("d-grid").onclick = e => {
       const c = $("d-grid"), r = c.getBoundingClientRect(), cs = r.width / L.W, x = Math.floor((e.clientX - r.left) / cs), z = Math.floor((e.clientY - r.top) / cs);
       const b = L.L[layer]?.[z]?.[x]; $("d-pick").textContent = b ? `${b}, Spalte ${x + 1} von Westen, Reihe ${z + 1} von Norden` : "Luft";
     };
-    window.HB.isoObserve($("iso"), iso);
+    window.HB.isoObserve($("d-grid").parentElement, () => L && grid());
     load();
   }
   function load(){
@@ -190,7 +214,7 @@ window.DEKO_VIEW = (() => {
     $("d-rng").min = lo; $("d-rng").max = hi;
     const cnt = {}; L.L.flat(2).forEach(b => { if (b) cnt[b] = (cnt[b] || 0) + 1; }); const { esc, icon } = window.HB;
     $("d-mat").innerHTML = `<table><tbody>${Object.entries(cnt).sort((a, b) => b[1] - a[1]).map(([b, n]) => `<tr><td><i class="mi" style="background-image:url(${icon(b)})"></i>${esc(b)}</td><td class="n">${n}</td></tr>`).join("")}</tbody></table>`;
-    setL(it.start != null ? it.start : hi);
+    R3 = null; setL(it.start != null ? it.start : hi);
   }
   function setL(l){
     layer = Math.max(lo, Math.min(l, hi));
@@ -204,18 +228,13 @@ window.DEKO_VIEW = (() => {
     const c = document.getElementById("d-grid"), { W, D } = L, cs = Math.min(48, c.parentElement.clientWidth / Math.max(W, D)), dpr = window.devicePixelRatio || 1;
     c.style.width = W * cs + "px"; c.style.height = D * cs + "px"; c.width = Math.round(W * cs * dpr); c.height = Math.round(D * cs * dpr);
     const g = c.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.imageSmoothingEnabled = false;
-    g.fillStyle = "#f4f1ea"; g.fillRect(0, 0, W * cs, D * cs);
+    g.fillStyle = window.HB.dark() ? "#1c1a19" : "#efedeb"; g.fillRect(0, 0, W * cs, D * cs);
     for (let z = 0; z < D; z++) for (let x = 0; x < W; x++) {
       const b = L.L[layer][z][x], u = layer > 0 ? L.L[layer - 1][z][x] : null;
       if (b) { g.globalAlpha = 1; g.drawImage(window.HB.tex(b).top, x * cs, z * cs, cs, cs); } else if (u) { g.globalAlpha = 0.22; g.drawImage(window.HB.tex(u).top, x * cs, z * cs, cs, cs); }
-      g.globalAlpha = 1; g.strokeStyle = "rgba(0,0,0,.12)"; g.strokeRect(x * cs, z * cs, cs, cs);
+      g.globalAlpha = 1; g.strokeStyle = window.HB.dark() ? "rgba(255,255,255,.09)" : "rgba(0,0,0,.12)"; g.strokeRect(x * cs, z * cs, cs, cs);
     }
   }
-  function iso(){
-    const cv = document.getElementById("iso"); if (!cv || !L) return;
-    const names = [...new Set(L.L.flat(2).filter(Boolean))], ch = {}, leg = {};
-    names.forEach((b, i) => { const k = String.fromCharCode(48 + i); ch[b] = k; leg[k] = { block: b }; });
-    window.HB.drawIso(cv, { E: L.L.map(l => ({ raster: l.map(r => r.map(b => b ? ch[b] : ".").join("")) })), leg, layer, turn });
-  }
-  return { view, list, ITEMS, CATS, cats, jumpers, lv, LVN };
+  function iso(){ if (L) window.V3.show("v3", { ...(R3 = R3 || window.HB.raster(L.L)), layer, lo, hi, onLayer: setL }); }
+  return { view, list, ITEMS, CATS, bereiche, tabs, teileVon, lv, LVN };
 })();

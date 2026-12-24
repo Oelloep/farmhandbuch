@@ -80,7 +80,7 @@ window.PAL_VIEW = (() => {
   function view(){
     ensureTex();
     const { esc, main } = window.HB;
-    main.innerHTML = `<a class="back" href="#bauen">← Bauen</a>
+    main.innerHTML = `<a class="back" href="#bauen">← Bau-Tipps</a>
     <div class="head"><div><h2>Block-Paletten</h2><p>Farbe wählen und passende Blöcke bekommen. Darunter fertige Paletten für typische Stile. Alles englische Blocknamen aus Java 26.3.</p></div><div class="badges"><span class="badge">Werkzeug</span></div></div>
     <div class="panel pgen">
       <div class="pgen-l"><h3>Palette aus einer Farbe</h3>
@@ -95,7 +95,7 @@ window.PAL_VIEW = (() => {
     const run = () => {
       const list = generate(color);
       document.getElementById("p-out").innerHTML = strip(list) + copyBtn(list);
-      window.HB.drawIso(document.getElementById("p-wall"), { ...wall(list), layer: 6, turn: 0 });
+      window.HB.drawIso(document.getElementById("p-wall"), { ...wall(list), layer: 6, turn: 0, maxH: 320 });
     };
     document.getElementById("p-col").oninput = e => { color = e.target.value; run(); };
     main.querySelectorAll(".sw").forEach(b => b.onclick = () => { color = b.dataset.c; document.getElementById("p-col").value = color; run(); });

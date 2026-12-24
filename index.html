@@ -1,36 +1,36 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Server-Wiki</title>
-<meta name="claude:search" content="Internes Bauhandbuch für einen Survival-Server: Farmen mit Bauplänen Ebene für Ebene in Draufsicht und drehbarer 3D-Ansicht, Schritt-für-Schritt-Anleitung, Materialliste und Rohstoffe, dazu Bau- und Interieur-Tipps, Lifehacks und eine Top-10-Liste verbreiteter Farmen. Grüne Kopfleiste, Pixel-Schrift, Blöcke mit eigenen Pixeltexturen.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<meta name="description" content="Wiki für unseren Minecraft-Server: Farmen, Baupläne mit 3D-Modell, Projekte und Wissen.">
+<meta name="theme-color" content="#171615">
+<script>try { const t = localStorage.getItem("wiki-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <div class="top"><h1><a href="#start">Server-Wiki</a></h1><span>Farmen, Baupläne und Wissen für unseren Minecraft-Server</span>
-      <div class="suche" id="suche" role="search"><input type="search" id="q-all" placeholder="Suchen … (Taste /)" aria-label="Im ganzen Wiki suchen" autocomplete="off"><div class="qres" id="q-res" role="listbox" hidden></div></div></div>
-    <nav aria-label="Bereiche">
-      <button data-go="start" id="n-start">Start</button>
-      <button data-go="farmen" id="n-farmen">Farmen</button>
-      <button data-go="bauen" id="n-bauen">Bauen</button>
-      <button data-go="weihnachtsdorf" id="n-weihnachtsdorf">Weihnachtsdorf</button>
-      <button data-go="wissen" id="n-wissen">Wissen</button>
-      <button data-go="base" id="n-base">Base <small>später</small></button>
-    </nav>
-  </div>
+<a class="skip" href="#main" id="skip">Zum Inhalt</a>
+<header class="topbar">
+  <button class="iconbtn" id="menu" aria-label="Menü" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button>
+  <a class="logo" href="#start"><i id="logo" aria-hidden="true"></i>Server-Wiki</a>
+  <div class="suche" id="suche" role="search"><input type="search" id="q-all" placeholder="Farm, Block oder Bauplan suchen" aria-label="Im ganzen Wiki suchen" autocomplete="off"><kbd aria-hidden="true">/</kbd><div class="qres" id="q-res" role="listbox" hidden></div></div>
+  <button class="iconbtn" id="theme" aria-label="Hell oder dunkel" title="Hell oder dunkel"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2a6 6 0 1 0 0 12z" fill="currentColor"/><circle cx="8" cy="8" r="6"/></svg></button>
 </header>
-<div class="warnbar"><div class="wrap"><strong>Nichts hier ist im Spiel getestet.</strong> Mechaniken stammen aus dem Minecraft Wiki (Java 26.3), Layouts und Raten sind ungeprüft. Ungeprüftes ist gelb markiert.</div></div>
-<main class="wrap" id="main"><p>Lädt …</p></main>
-<footer>
-  <div class="wrap">
-    <p>Stand 21.12.2026 · Java 26.3 · Inhalte pflegen: <code>data/farms.js</code>, <code>data/tipps.js</code> und <code>data/weihnachten.js</code> (Dorf-Lageplan und Status: <code>data/dorf.js</code>), Anleitung in der README.</p>
+<div class="shell">
+  <nav class="side" id="side" aria-label="Wiki"></nav>
+  <div class="scrim" id="scrim" hidden></div>
+  <div class="col">
+    <main id="main" tabindex="-1"><p>Lädt …</p></main>
+    <footer>
+      <p>Mechanik nach Minecraft Wiki (Java 26.3). Baupläne und Raten sind nicht im Spiel getestet, solange „ungeprüft“ dransteht.</p>
+      <p>Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft genehmigt oder mit ihnen verbunden.</p>
+    </footer>
   </div>
-</footer>
+</div>
+<script src="data/nav.js"></script>
+<script src="data/server.js"></script>
+<script src="data/projekte.js"></script>
 <script src="data/farms.js"></script>
 <script src="data/tipps.js"></script>
 <script src="data/weihnachten.js"></script>
@@ -39,6 +39,7 @@
 <script src="assets/textures.js"></script>
 <script src="assets/extratex.js"></script>
 <script src="assets/geo.js"></script>
+<script src="assets/view3d.js"></script>
 <script src="assets/xmas.js"></script>
 <script src="assets/santa-model.js"></script>
 <script src="assets/santa.js"></script>
@@ -47,6 +48,7 @@
 <script src="assets/medieval.js"></script>
 <script src="assets/kirche.js"></script>
 <script src="assets/dorfbauten.js"></script>
+<script src="assets/interieur.js"></script>
 <script src="assets/dorf.js"></script>
 <script src="assets/paletten.js"></script>
 <script src="assets/deko.js"></script>

@@ -2,7 +2,7 @@
    bauten: Baupläne im selben Format wie die Farmen (legende, ebenen, schritte). Erscheinen unter #bau-<id>.
    Alles ungetestet, bis es im Spiel gebaut wurde (geprueft: false). Stand 16.12.2026, Java 26.3. */
 window.XMAS_DATA = {
-  intro: "Alles fürs Weihnachtsdorf: Werkzeuge zum Planen, Baupläne Schicht für Schicht und Deko-Ideen. Einfach gehalten, mit Bildern statt langen Texten.",
+  intro: "Lageplan, Baupläne Schicht für Schicht und Tipps zu Schnee, Licht und Deko.",
   steckbrief: [
     { k: "Lage", v: "Frozen Ocean, Snowy Taiga und Taiga, ca. 15 bis 20 min per Boot von der Base" },
     { k: "Aufteilung", v: "Markt mit Eisbahn in der Mitte, Speicherstadt und Taverne am Hafen im Osten, Toy Shop im Süden, Diagonalhaus links vom Markt, Kirche nördlich in zweiter Reihe mit der Längsseite zum Markt, Kuppel ganz im Westen" },
@@ -18,11 +18,6 @@ window.XMAS_DATA = {
     { id: "xmas-kuppel", th: "kuppel", name: "Kuppel-Generator", kurz: "Kuppel, Kugel, Schneekugel, Kreis oder Turm: Durchmesser eingeben, Schichtplan und Materialliste bekommen.", status: "fertig", icon: "Light Blue Stained Glass" },
     { id: "", name: "Dach-Generator", kurz: "Steile Satteldächer mit Stairs und Slabs, passend zu euren hohen Dächern.", status: "kommt", icon: "Spruce Planks" },
     { id: "", name: "Materialrechner", kurz: "Stacks, Shulker Boxes und Rohstoffe für ganze Projekte.", status: "kommt", icon: "Chest" }
-  ],
-  bereiche: [
-    
-    
-    
   ],
   tipps: [
     { kategorie: "Schnee und Eis", eintraege: [

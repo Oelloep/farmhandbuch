@@ -1,5 +1,6 @@
 /* 3D-Dorf: alle Bauprojekte als Voxel-Modell, drehen, zoomen, anklicken. Nutzt three.js (MIT, assets/vendor). */
-import * as THREE from "./vendor/three-orbit.min.js";
+window.DORF3D = (() => {
+const THREE = window.THREE3D;
 
 const N = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
 // Ecken je Fläche (gegen den Uhrzeigersinn von außen gesehen)
@@ -43,7 +44,7 @@ function geo(vox, farbe, durchsichtig){
   return g;
 }
 
-export function start(box, W, ui){
+function start(box, W, ui){
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -154,3 +155,5 @@ export function start(box, W, ui){
     else { controls.target.set(-20, 0, 10); cam.position.set(140, 260, 330); }
     dirty = true; } };
 }
+return { start };
+})();

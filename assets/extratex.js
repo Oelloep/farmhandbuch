@@ -17,7 +17,12 @@
     "Deepslate Tile Slab": ["#37373a", "bricks"], "Deepslate Brick Stairs": ["#474749", "bricks"], "Stone Brick Wall": ["#7b7b7a", "bricks"], "Cobblestone Wall": ["#7a7a7a", "noise"],
     "Dark Oak Door": ["#4a3018", "tuer"], "Iron Chain": ["#3a4150", "bars"], "Lightning Rod": ["#c26b4c", "plain"], "Chiseled Quartz Block": ["#e8e2d8", "ring"], "Gravel": ["#847f7e", "noise"],
     "Blue Stained Glass": ["#3444c0", "glas"], "Green Stained Glass": ["#4f7a2c", "glas"], "Lime Stained Glass": ["#7fc832", "glas"], "Orange Stained Glass": ["#e08030", "glas"],
-    "Purple Stained Glass": ["#7a3db8", "glas"], "Magenta Stained Glass": ["#c050d8", "glas"]
+    "Purple Stained Glass": ["#7a3db8", "glas"], "Magenta Stained Glass": ["#c050d8", "glas"],
+    // Innenräume (Fabrikhalle, Geschenk-Shop, Kuppel)
+    "Polished Blackstone Slab": ["#35313a", "band"], "Polished Blackstone Bricks": ["#302c33", "bricks"], "Waxed Block of Copper": ["#c06b4f", "plain"], "Waxed Cut Copper": ["#bf6a50", "cut"],
+    "Waxed Copper Bulb": ["#e0a05a", "lamp"], "Copper Chest": ["#b5654b", "ring"], "Smithing Table": ["#3a3b48", "plain"], "Cartography Table": ["#6b5138", "planks"], "Fletching Table": ["#c9b482", "planks"],
+    "Dark Oak Trapdoor": ["#4b3016", "tuer"], "Sticky Piston": ["#7f9a55", "ring"], "Red Wool Stairs": ["#a12722", "noise"], "Brown Wool Stairs": ["#724728", "noise"], "Green Carpet": ["#546d1b", "noise"], "Green Wool Slab": ["#546d1b", "noise"],
+    "Bookshelf": ["#8a6a3e", "bricks"], "Spruce Door": ["#6b4f2f", "tuer"], "Birch Slab": ["#c0af79", "planks"], "Birch Stairs": ["#c0af79", "planks"], "Spruce Fence Gate": ["#6b4f2f", "bars"]
   };
   const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
   Object.entries(C).forEach(([k, [h, pat]], i) => {
@@ -35,11 +40,14 @@
     if (pat === "snow") { g.fillStyle = "rgba(120,140,170,.18)"; g.fillRect(0, 12, 16, 4); }
     if (pat === "ice") { g.fillStyle = "rgba(255,255,255,.35)"; [[2, 3], [3, 2], [4, 1], [9, 12], [10, 11], [11, 10]].forEach(([x, y]) => g.fillRect(x, y, 2, 1)); }
     if (pat === "lamp") { g.fillStyle = "#5a3a1e"; for (let k = 0; k < 16; k++) { g.fillRect(k, 0, 1, 1); g.fillRect(0, k, 1, 1); g.fillRect(k, 15, 1, 1); g.fillRect(15, k, 1, 1); } g.fillRect(7, 2, 2, 12); g.fillRect(2, 7, 12, 2); }
+    if (pat === "cut") { [7, 15].forEach(q => { g.fillRect(0, q, 16, 1); g.fillRect(q, 0, 1, 16); }); }
+    if (pat === "band") { [3, 7, 11, 15].forEach(x => g.fillRect(x, 0, 1, 16)); }
     if (pat === "ring") { [2, 5].forEach(a => { g.fillRect(a, a, 16 - 2 * a, 1); g.fillRect(a, 15 - a, 16 - 2 * a, 1); g.fillRect(a, a, 1, 16 - 2 * a); g.fillRect(15 - a, a, 1, 16 - 2 * a); }); }
     if (pat === "tuer") { [0, 7, 15].forEach(x => g.fillRect(x, 0, 1, 16)); g.fillRect(0, 4, 16, 1); g.fillRect(0, 11, 16, 1); g.fillStyle = "#c9c9c9"; g.fillRect(12, 8, 2, 1); }
     if (pat === "glas") { for (let q = 0; q < 16; q++) { g.fillRect(q, 0, 1, 1); g.fillRect(q, 15, 1, 1); g.fillRect(0, q, 1, 1); g.fillRect(15, q, 1, 1); } g.fillStyle = "rgba(255,255,255,.6)"; [[3, 4], [4, 3], [5, 2]].forEach(([x, y]) => g.fillRect(x, y, 1, 1)); }
     T[k] = pat === "bars" ? { top: c, side: c, alpha: 0.9 } : pat === "glas" ? { top: c, side: c, alpha: 0.88 } : { top: c, side: c };
     if (/(Fence|Wall|Chain|Rod)$/.test(k)) T[k].post = true;      // schmal zeichnen
     if (/Slab$/.test(k)) T[k].half = true;
+    if (/Carpet$/.test(k)) T[k].flat = true;
   });
 })();
