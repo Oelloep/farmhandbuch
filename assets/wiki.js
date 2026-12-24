@@ -33,39 +33,61 @@ window.WIKI_VIEW = (() => {
       <text x="50" y="108" font-size="11" text-anchor="middle" fill="currentColor">flach</text><text x="170" y="108" font-size="11" text-anchor="middle" fill="currentColor">Rahmen vor, Fenster zurück</text></svg>`
   };
 
+  const STATUS = { "Idee": "s0", "geplant": "s0", "im Bau": "s1", "fertig": "s2" };
+  // Fortschritt des Dorfs aus data/dorf.js (Status in der Datei, nicht die Änderung im eigenen Browser)
+  const stand = () => { const G = window.DORF.gebaeude, n = s => G.filter(g => g.status === s).length; return { ges: G.length, fertig: n("fertig"), bau: n("im Bau") }; };
+  function projektKarte(p){
+    const { esc } = window.HB, s = p.dorf ? stand() : null, tag = p.hash ? "a" : "div";
+    return `<${tag} class="card proj${p.hash ? "" : " off"}"${p.hash ? ` href="#${esc(p.hash)}"` : ""}>${p.bild ? `<img class="th" src="${esc(p.bild)}" alt="" loading="lazy">` : ""}<h3>${esc(p.name)}</h3><p>${esc(p.kurz)}</p>
+      ${s ? `<div class="balken" role="img" aria-label="${s.fertig} fertig, ${s.bau} im Bau, ${s.ges} insgesamt"><i class="f" style="width:${s.fertig / s.ges * 100}%"></i><i class="b" style="width:${s.bau / s.ges * 100}%"></i></div><p class="note">${s.fertig} fertig, ${s.bau} im Bau, ${s.ges - s.fertig - s.bau} geplant</p>` : ""}
+      <span class="row"><span class="badge ${STATUS[p.status] || ""}">${esc(p.status)}</span></span></${tag}>`;
+  }
   function start(){
-    const { esc, main } = window.HB, D = window.FARM_DATA, X = window.XMAS_DATA;
-    const need = D.farms.filter(f => f.brauchen).slice(0, 4);
+    const { esc, main } = window.HB, D = window.FARM_DATA, S = window.SERVER;
+    const need = D.farms.filter(f => f.brauchen).slice(0, 4), I = window.DEKO_VIEW.ITEMS;
     main.innerHTML = `
-    <section class="hero"><div class="snow light" aria-hidden="true"></div>
+    <section class="hero bild"><img src="assets/img/dorf.jpg" alt="Unser Weihnachtsdorf als 3D-Modell" width="1600" height="640">
       <div><h2>${esc(W.start.titel)}</h2><p>${esc(W.start.text)}</p>
-      <div class="herobtns"><a class="btn pri" href="#einstieg" data-jump="einstieg">Neu hier? Los geht's</a><a class="btn" href="#weihnachtsdorf">Weihnachtsdorf</a></div><p class="herohint">Tipp: Mit der Taste <kbd>/</kbd> oder oben rechts alles durchsuchen.</p></div>
-      <canvas class="th herothumb" data-th="santa" aria-hidden="true"></canvas>
+      <div class="herobtns"><a class="btn pri" href="#start/einstieg">Neu hier? Los geht's</a><a class="btn" href="#weihnachtsdorf">Zum Weihnachtsdorf</a></div></div>
     </section>
     <div class="tiles">
-      ${[["farmen", "Farmen", `${D.farms.length} Farmen mit Bauplan oder Kurzinfo`, "Hopper"], ["bauen", "Bauen", "Bau-Tipps, Generatoren und Deko", "Spruce Planks"], ["weihnachtsdorf", "Weihnachtsdorf", `${(window.DEKO_VIEW?.ITEMS || []).length} Baupläne in 8 Bereichen, Achterbahn, Ice-Racing`, "Snow Block"], ["wissen", "Wissen", "Hotkeys, Alltagshilfen, Mechanik", "Lectern"]]
+      ${[["server", "Server", "Regeln, Orte und Mods", "Grass Block"], ["farmen", "Farmen", `${D.farms.length} Farmen mit Anleitung`, "Hopper"], ["xmas-deko", "Baupläne", `${I.length} Bauten mit 3D-Modell`, "Crafting Table"], ["wissen", "Wissen", "Hotkeys, Begriffe, Mechanik", "Lectern"]]
         .map(([h, t, d, b]) => `<a class="tile" href="#${h}"><i style="background-image:url(${window.HB.icon(b)})"></i><strong>${t}</strong><span>${d}</span></a>`).join("")}
     </div>
+    <h2 class="sec">Projekte</h2>
+    <div class="cards breit">${window.PROJEKTE.map(projektKarte).join("")}</div>
+    <h2 class="sec">Diese Farmen fehlen uns noch</h2>
+    <div class="cards">${need.map(f => `<a class="card" href="#farm-${esc(f.id)}">${f.ebenen ? `<canvas class="th" data-th="farm:${esc(f.id)}" aria-hidden="true"></canvas>` : ""}<h3>${esc(f.name)}</h3><p>${esc(f.kurz)}</p></a>`).join("")}</div>
     <div class="cols">
-      <div class="panel" id="einstieg"><h3>Neu auf dem Server? So fängst du an</h3><ol class="path">
-        <li><div><a href="#wissen">Hotkeys und Begriffe</a><span>Tastatur-Spickzettel, F3-Kombis und was Chunk, Tick oder Silk Touch heißt.</span></div></li>
-        <li><div><a href="#farmen">Erste Farm bauen</a><span>Mit dem grünen Abzeichen „Einsteiger“ anfangen, zum Beispiel Zuckerrohr oder Kelp.</span></div></li>
-        <li><div><a href="#bauen">Schöner bauen</a><span>Bau-Tipps gegen Kisten-Häuser und Block-Paletten für passende Farben.</span></div></li>
-        <li><div><a href="#weihnachtsdorf">Beim Weihnachtsdorf mitmachen</a><span>Kleine Deko wie Schneemann oder Laternen geht in einer Viertelstunde.</span></div></li>
-        <li><div><a href="#wissen">Mechanik verstehen</a><span>Kurze Kniffe, warum eine Farm plötzlich nichts liefert.</span></div></li>
+      <div class="panel" id="s-einstieg"><h3>Neu auf dem Server? So fängst du an</h3><ol class="path">
+        <li><div><a href="#server">Server kennenlernen</a><span>Version, Regeln, wichtige Orte und erlaubte Mods.</span></div></li>
+        <li><div><a href="#wissen">Hotkeys und Begriffe</a><span>Tastatur-Spickzettel und was Chunk, Tick oder Silk Touch heißt.</span></div></li>
+        <li><div><a href="#farmen">Erste Farm bauen</a><span>Mit „Einsteiger“ anfangen, zum Beispiel Zuckerrohr oder Kelp.</span></div></li>
+        <li><div><a href="#xmas-deko">Beim Weihnachtsdorf mitmachen</a><span>Kleine Deko wie Schneemann oder Laterne ist ein guter Anfang.</span></div></li>
       </ol></div>
-      <div class="panel"><h3>Schnellzugriff</h3><p class="note" style="margin-top:0">Für alle, die wissen, was sie suchen.</p><div class="quick">
-        ${[["xmas-kuppel", "Werkzeug", "Kuppel-Generator"], ["paletten", "Werkzeug", "Block-Paletten"], ["top10", "Farmen", "Top 10 Farmen"], ["deko-toyshop", "Großprojekt", "Spielzeugfabrik"], ["deko-achterbahn", "Großprojekt", "Achterbahn"], ["deko-rennbahn", "Großprojekt", "Ice-Racing-Strecke"], ["xmas-santa", "Großprojekt", "Weihnachtsmann-Kuppel"], ["wissen", "Wissen", "F3-Kombis"], ["farm-slime", "Farm", "Slime-Farm"], ["farm-trading", "Farm", "Trading-Halle"]].map(([h, b, t]) => `<a href="#${h}"><b>${b}</b>${t}</a>`).join("")}
-      </div></div>
-    </div>
-    <div class="cols">
-      <div class="panel"><h3>Server-Infos</h3><table><tbody>${W.start.server.map(s => `<tr><td style="width:10em"><strong>${esc(s.k)}</strong></td><td>${s.v ? esc(s.v) : '<span class="badge no">fehlt noch</span>'}</td></tr>`).join("")}</tbody></table>
-        <p class="note">Was noch fehlt, trägt Öllöp in <code>data/wiki.js</code> nach.</p></div>
-      <div class="panel"><h3>Diese Farmen brauchen wir</h3><div class="mini">${need.map(f => `<a href="#farm-${esc(f.id)}">${f.ebenen ? `<canvas class="th sm" data-th="farm:${esc(f.id)}" aria-hidden="true"></canvas>` : `<div class="th sm thinfo" aria-hidden="true"><b>Kurzinfo</b><small>kein Bauplan</small></div>`}<span>${esc(f.name)}</span></a>`).join("")}</div></div>
-    </div>
-    <h2 class="sec">Schnell nachschauen</h2>
-    <div class="tips">${[W.hotkeys.find(h => /Pick Block/.test(h.t)), { k: "F3 + G", t: W.f3[0].t }, (window.TIPPS ? window.TIPPS.flatMap(c => c.eintraege || []).find(t => t && /Hopper mit Strom/.test(t.titel || "")) : null) || W.alltag[0]].map(x => x.titel ? tipCard(x) : `<div class="tip"><h3><kbd>${esc(x.k)}</kbd></h3><p>${esc(x.t)}</p><a href="#wissen">Alle Hotkeys</a></div>`).join("")}</div>`;
-    if (window.DEKO_VIEW) window.DEKO_VIEW.jumpers();
+      <div class="panel"><h3>Server-Infos</h3>${infoTab(S.steckbrief)}<p class="note"><a href="#server">Alles zum Server</a></p></div>
+    </div>`;
+  }
+  const FEHLT = '<span class="badge no">fehlt noch</span>';
+  const infoTab = L => { const { esc } = window.HB; return `<table><tbody>${L.map(s => `<tr><td class="k">${esc(s.k)}</td><td>${s.v ? esc(s.v) : FEHLT}</td></tr>`).join("")}</tbody></table>`; };
+  const leer = (was, bsp) => `<div class="leerbox"><strong>${was}</strong><span>${bsp}</span></div>`;
+  function server(){
+    const { esc, main } = window.HB, S = window.SERVER, ja = { true: '<span class="badge s2">erlaubt</span>', false: '<span class="badge s3">verboten</span>', null: '<span class="badge no">nicht geklärt</span>' };
+    const pos = o => o.x == null ? "" : `${o.x} / ${o.y ?? "~"} / ${o.z}`;
+    // Portal-Umrechnung: 1 Block im Nether = 8 Blöcke in der Overworld
+    const portal = o => o.x == null || o.dim === "End" ? "" : o.dim === "Nether" ? `Overworld ${o.x * 8} / ${o.z * 8}` : `Nether ${Math.floor(o.x / 8)} / ${Math.floor(o.z / 8)}`;
+    main.innerHTML = `<div class="head"><div><h2>Unser Server</h2><p>Was für alle gilt, die hier spielen. Stand ${esc(S.stand)}.</p></div></div>
+    <div class="cols"><div class="panel"><h3>Steckbrief</h3>${infoTab(S.steckbrief)}</div>
+      <div class="panel"><h3>Mods</h3><table><tbody>${S.mods.map(m => `<tr><td class="k">${esc(m.name)}</td><td>${esc(m.zweck)}</td><td>${ja[m.erlaubt]}</td></tr>`).join("")}</tbody></table><p class="note">Client-Mods, der Server selbst ist Vanilla.</p></div></div>
+    <h2 class="sec" id="s-regeln">Regeln</h2>
+    ${S.regeln.length ? `<ol class="regeln">${S.regeln.map(r => `<li><strong>${esc(r.titel)}</strong><span>${esc(r.text)}</span></li>`).join("")}</ol>` : leer("Noch keine Regeln eingetragen", "Zum Beispiel: Griefing, Farmen mitbenutzen, Creeper-Löcher zumachen, erlaubte Mods.")}
+    <h2 class="sec" id="s-orte">Wichtige Orte</h2>
+    ${S.orte.length ? `<div class="panel"><table class="stack"><thead><tr><th>Ort</th><th>Art</th><th>Koordinaten (x / y / z)</th><th>Portal-Ziel (x / z)</th><th>Info</th></tr></thead><tbody>${S.orte.map(o => `<tr><td data-l="Ort"><strong>${esc(o.name)}</strong></td><td data-l="Art">${esc(o.art)}${o.dim && o.dim !== "Overworld" ? ", " + esc(o.dim) : ""}</td><td data-l="Koordinaten">${pos(o)}</td><td data-l="Portal-Ziel">${portal(o)}</td><td data-l="Info">${esc(o.info)}</td></tr>`).join("")}</tbody></table></div>` : leer("Noch keine Orte eingetragen", "Zum Beispiel: Spawn, Bases, Weihnachtsdorf, Nether-Portale, Gemeinschaftsfarmen. Das Portal-Ziel rechnet die Seite dann selbst aus.")}`;
+  }
+  function projekte(){
+    const { main } = window.HB, P = window.PROJEKTE;
+    main.innerHTML = `<div class="head"><div><h2>Projekte</h2><p>Woran wir gerade bauen und was als Nächstes kommt.</p></div></div>
+    ${[["Im Bau", ["im Bau"]], ["Ideen und Geplantes", ["geplant", "Idee"]], ["Fertig", ["fertig"]]].map(([t, st]) => { const L = P.filter(p => st.includes(p.status)); return L.length ? `<h2 class="sec">${t}</h2><div class="cards breit">${L.map(projektKarte).join("")}</div>` : ""; }).join("")}`;
   }
 
   function bauen(){
@@ -76,10 +98,9 @@ window.WIKI_VIEW = (() => {
       { h: "xmas-deko", th: "deko:toyshop", t: "Bauanleitungen Weihnachtsdorf", d: `${(window.DEKO_VIEW?.ITEMS || []).length} Baupläne von Laterne bis Spielzeugfabrik, nach Niveau filterbar` },
       { h: "xmas-santa", th: "santa", t: "Weihnachtsmann-Kuppel", d: "Großprojekt mit Interior und Außenanlagen" }
     ];
-    main.innerHTML = `<div class="head"><div><h2>Bauen</h2><p>Werkzeuge, Baupläne und Tipps, damit Bauten nicht nach Kiste aussehen.</p></div></div>
+    main.innerHTML = `<div class="head"><div><h2>Bau-Tipps</h2><p>Werkzeuge und Tipps, damit Bauten nicht nach Kiste aussehen.</p></div></div>
     <h2 class="sec">Werkzeuge und Baupläne</h2>
-    <div class="cards">${tools.map(t => `<a class="card" href="#${t.h}"><canvas class="th" data-th="${t.th}" aria-hidden="true"></canvas><h3>${esc(t.t)}</h3><p>${esc(t.d)}</p></a>`).join("")}
-      <div class="card off"><span class="th none" aria-hidden="true">⌂</span><h3>Dach-Generator</h3><p>Steile Satteldächer mit Stairs und Slabs.</p><span class="row"><span class="badge no">kommt</span></span></div></div>
+    <div class="cards">${tools.map(t => `<a class="card" href="#${t.h}"><canvas class="th" data-th="${t.th}" aria-hidden="true"></canvas><h3>${esc(t.t)}</h3><p>${esc(t.d)}</p></a>`).join("")}</div>
     <h2 class="sec">Bau-Tipps</h2>
     <div class="tips">${W.bautipps.map(t => tipCard(t, t.bild)).join("")}</div>
     ${(window.TIPPS || []).filter(k => k.kategorie !== "Lifehacks").map((k, i) => `<h2 class="sec">${esc(k.kategorie)}</h2><div class="tips">${k.eintraege.map(t => tipCard(t, null, i + 1)).join("")}</div>`).join("")}`;
@@ -117,11 +138,11 @@ window.WIKI_VIEW = (() => {
       <div class="panel"><h3>F3 + Taste</h3><table><tbody>${W.f3.map(h => `<tr><td style="width:6em"><kbd>F3</kbd> + <kbd>${esc(h.k)}</kbd></td><td>${esc(h.t)}</td></tr>`).join("")}</tbody></table>
         <p class="note">Quellen: ${W.hotkeyQuellen.map(q => `<a href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.text)}</a>`).join(" · ")}</p></div>
     </div>
-    <h2 class="sec">Begriffe kurz erklärt</h2>
+    <h2 class="sec" id="s-begriffe">Begriffe kurz erklärt</h2>
     <div class="gloss">${(W.begriffe || []).map(b => `<div><strong>${esc(b.k)}</strong><span>${esc(b.t)}</span></div>`).join("")}</div>
-    <h2 class="sec">Alltagshilfen</h2>
+    <h2 class="sec" id="s-alltag">Alltagshilfen</h2>
     <div class="tips">${W.alltag.map(t => tipCard(t, null, 2)).join("")}</div>
-    ${(window.TIPPS || []).filter(k => k.kategorie === "Lifehacks").map(k => `<h2 class="sec">Mechanik-Kniffe</h2><div class="tips">${k.eintraege.map(t => tipCard(t, null, 3)).join("")}</div>`).join("")}`;
+    ${(window.TIPPS || []).filter(k => k.kategorie === "Lifehacks").map(k => `<h2 class="sec" id="s-mechanik">Mechanik-Kniffe</h2><div class="tips">${k.eintraege.map(t => tipCard(t, null, 3)).join("")}</div>`).join("")}`;
     const kb = document.getElementById("kb"), info = document.getElementById("kinfo");
     const draw = () => {
       kb.innerHTML = ROWS.map(r => `<div class="kr">${r.map(([k, w = 1]) => { const i = k ? keyInfo(k) : null;
@@ -136,5 +157,5 @@ window.WIKI_VIEW = (() => {
     document.getElementById("k-f3").onclick = () => mode(true);
     draw();
   }
-  return { tipCard, start, bauen, wissen };
+  return { tipCard, start, server, projekte, bauen, wissen };
 })();

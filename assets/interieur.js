@@ -369,7 +369,5 @@
     return it;
   });
   window.HAUS.items.push(...items);
-  const fab = window.HAUS.items.find(i => i.id === "toyshop");
-  if (fab) fab.kurz += " Aktuelle Einrichtung: siehe „Fabrikhalle innen“ und „Geschenk-Shop innen“.";
   window.INTERIEUR = { items, halle, shop, kuppel, umlauf, FN, FS, FO };
 })();

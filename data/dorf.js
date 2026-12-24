@@ -4,7 +4,7 @@
    k = Drehung in 90°-Schritten im Uhrzeigersinn: 0 Vorderseite Süden, 1 Westen, 2 Norden, 3 Osten.
    status: "fertig", "im Bau" oder "geplant". Wenn etwas fertig ist, hier umstellen und pushen. */
 window.DORF = {
-  stand: "21.12.2026",
+  stand: "24.12.2026",
   // Küstenlinie: x der Kaikante abhängig von z (Meer liegt östlich davon)
   kueste: [[118, -190], [118, 40], [112, 110], [100, 190], [92, 260]],
   gebaeude: [
@@ -23,16 +23,16 @@ window.DORF = {
     { id: "stand-kerzen", x: -26, z: -10, k: 3, status: "geplant" },
     { id: "lichterbogen", x: 40, z: 28, k: 1, status: "geplant" },
     { id: "diagonalhaus", x: -66, z: -4, k: 0, status: "geplant" },
-    { id: "toyshop", x: 8, z: 98, k: 2, status: "geplant" },
+    { id: "toyshop", x: 8, z: 98, k: 2, status: "im Bau" },
     { id: "lebkuchen-haus", x: -56, z: 46, k: 1, status: "geplant" },
     { id: "baeckerei", x: -58, z: 92, k: 2, status: "geplant" },
     { id: "schmiede", x: -96, z: 98, k: 2, status: "geplant" },
     { id: "wohn-klein", x: -112, z: 20, k: 3, status: "geplant" },
     { id: "wohn-mittel", x: -112, z: 52, k: 3, status: "geplant" },
     { id: "wohn-gross", x: -132, z: 92, k: 2, status: "geplant" },
-    { id: "kirche", x: -3, z: -47, k: 1, status: "geplant" },   // zweite Reihe hinter den Ständen, Längsseite zum Markt
+    { id: "kirche", x: -3, z: -47, k: 1, status: "im Bau" },   // zweite Reihe hinter den Ständen, Längsseite zum Markt
     { id: "krippe", x: -34, z: -58, k: 0, status: "geplant" },
-    { id: "kuppel", name: "Weihnachtsmann & Co. KG (Kuppel Ø41)", x: -205, z: -10, k: 0, status: "geplant" },
+    { id: "kuppel", name: "Weihnachtsmann & Co. KG (Kuppel Ø41)", x: -205, z: -10, k: 0, status: "im Bau" },
     { id: "achterbahn", x: -245, z: -10, k: 0, status: "geplant" },
     { id: "startbahn", x: -205, z: 50, k: 0, status: "geplant" },
     { id: "geschenkwuerfel", x: -180, z: 22, k: 0, status: "geplant" },

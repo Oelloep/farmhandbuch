@@ -22,8 +22,7 @@ window.XMAS_VIEW = (() => {
     { name: "Leuchtturm Ø 9", o: { form: "turm", d: 9, h: 20, dicke: 1, gefuellt: false, mat: "Stone Bricks" } },
     { name: "Eisbahn Ø 21", o: { form: "kreis", d: 21, dicke: 1, gefuellt: true, mat: "Packed Ice" } }
   ];
-  const ISO_MAX = 40000;
-  let S = { ...PRESETS[0].o }, R = null, layer = 0, turn = 0, play = null;
+  let S = { ...PRESETS[0].o }, R = null, layer = 0, play = null;
 
   const stacks = n => { const s = Math.floor(n / 64), r = n % 64; return s ? `${s} Stacks${r ? " + " + r : ""}` : `${n}`; };
   const shulker = n => (n / 1728).toFixed(n > 1728 ? 1 : 2).replace(".", ",");
@@ -33,25 +32,20 @@ window.XMAS_VIEW = (() => {
   function hub(){
     const { esc, icon, main } = window.HB;
     main.innerHTML = `
-    <div class="xhero"><div class="snow" aria-hidden="true"></div>
-      <h2>Weihnachtsdorf</h2><p>${esc(X.intro)}</p></div>
+    <section class="hero bild"><img src="assets/img/dorf.jpg" alt="" width="1600" height="640"><div><h2>Weihnachtsdorf</h2><p>${esc(X.intro)}</p><div class="herobtns"><a class="btn pri" href="#xmas-dorf">Dorf in 3D ansehen</a><a class="btn" href="#xmas-deko">Bauanleitungen</a></div></div></section>
     <h2 class="sec">Lageplan</h2>
-    <div class="panel dorfplan"><a class="btn d3go" href="#xmas-dorf">Dorf in 3D ansehen</a>${window.DORFPLAN ? window.DORFPLAN.svg() : ""}<p class="note">Draufsicht aus den echten Bauplänen, 1 Pixel = 1 Block. Gebäude anklicken für die Bauanleitung. ${window.DORFPLAN ? window.DORFPLAN.legende() : ""} Lage nach eurer Skizze: Markt in der Mitte, Speicherstadt und Taverne am Hafen, Toy Shop im Süden, Kirche in zweiter Reihe nördlich vom Markt mit der Längsseite zum Platz. Abstände sind Vorschläge.</p></div>
+    <div class="panel dorfplan">${window.DORFPLAN ? window.DORFPLAN.svg() : ""}<p class="note">Draufsicht aus den echten Bauplänen, 1 Pixel = 1 Block. Gebäude anklicken für die Bauanleitung. ${window.DORFPLAN ? window.DORFPLAN.legende() : ""} Lage nach eurer Skizze: Markt in der Mitte, Speicherstadt und Taverne am Hafen, Toy Shop im Süden, Kirche in zweiter Reihe nördlich vom Markt mit der Längsseite zum Platz. Abstände sind Vorschläge.</p></div>
     <h2 class="sec">Bauanleitungen nach Bereich</h2>
-    ${window.DEKO_VIEW ? window.DEKO_VIEW.cats({ santa: (X.projekte || []).map(w => `<a href="#${esc(w.id)}" class="card" data-lv="3"><canvas class="th" data-th="santa" aria-hidden="true"></canvas><h3>${esc(w.name)}</h3><p>${esc(w.kurz)}</p><span class="row"><span class="badge lv lv3">Profi</span><span class="badge">Kuppel</span><span class="badge no">${esc(w.status)}</span></span></a>`).join("") }) : ""}
+    ${window.DEKO_VIEW.bereiche()}
     <h2 class="sec">Werkzeuge</h2>
-    <div class="cards">${X.werkzeuge.map(w => `<${w.id ? `a href="#${esc(w.id)}"` : "div"} class="card${w.id ? "" : " off"}">
+    <div class="cards">${X.werkzeuge.filter(w => w.id).map(w => `<${w.id ? `a href="#${esc(w.id)}"` : "div"} class="card${w.id ? "" : " off"}">
       ${w.th ? `<canvas class="th" data-th="${esc(w.th)}" aria-hidden="true"></canvas>` : `<span class="th none" aria-hidden="true"><i style="background-image:url(${icon(w.icon)})"></i></span>`}
       <h3>${esc(w.name)}</h3><p>${esc(w.kurz)}</p>
       <span class="row"><span class="badge${w.status === "fertig" ? "" : " no"}">${esc(w.status)}</span></span></${w.id ? "a" : "div"}>`).join("")}</div>
-    <h2 class="sec">Bauanleitungen und Ideen</h2>
-    <div class="cards">${X.bereiche.map(b => `<${b.id ? `a href="#${esc(b.id)}"` : "div"} class="card${b.id ? "" : " off"}">${b.th ? `<canvas class="th" data-th="${esc(b.th)}" aria-hidden="true"></canvas>` : ""}<h3>${esc(b.name)}</h3><p>${esc(b.kurz)}</p><span class="row"><span class="badge no">${esc(b.status)}</span></span></${b.id ? "a" : "div"}>`).join("")}
-      ${X.bauten.map(f => `<a class="card" href="#bau-${esc(f.id)}"><h3>${esc(f.name)}</h3><p>${esc(f.kurz)}</p><span class="row"><span class="badge">Bauplan</span><span class="badge no">ungeprüft</span></span></a>`).join("")}</div>
     ${(X.tipps || []).map((k, ci) => `<h2 class="sec">${esc(k.kategorie)}</h2><div class="tips">${k.eintraege.map(t => window.WIKI_VIEW.tipCard(t, null, ci)).join("")}</div>`).join("")}
     <h2 class="sec">Dorf-Steckbrief</h2>
     <div class="panel"><table><tbody>${X.steckbrief.map(s => `<tr><td style="width:9em"><strong>${esc(s.k)}</strong></td><td>${esc(s.v)}</td></tr>`).join("")}</tbody></table>
       <p class="note">Stand der Planung vom 14.12.2026. Maße sind Vorschläge.</p></div>`;
-    if (window.DEKO_VIEW) window.DEKO_VIEW.jumpers();
   }
 
   /* ---------- Kuppel-Generator ---------- */
@@ -79,8 +73,8 @@ window.XMAS_VIEW = (() => {
     </div>
     <div class="panel">
         <div class="gviews">
-          <div><p class="lbl">Schicht von oben (Norden oben). Blass = Schicht darunter, rote Linien = Mitte</p><div class="gridwrap"><canvas id="g-grid" class="lgrid" role="img" aria-label="Schichtplan"></canvas></div></div>
-          <div><p class="lbl">3D bis zu dieser Schicht <button class="btn sm" id="g-turn">Drehen ↻</button></p><canvas id="iso" role="img" aria-label="3D-Vorschau"></canvas><p class="note" id="g-isonote"></p></div>
+          <div><p class="lbl"><span>Schicht von oben, rote Linien = Mitte</span><button class="btn sm" type="button" data-gross>Plan größer</button></p><div class="gridwrap"><canvas id="g-grid" class="lgrid" role="img" aria-label="Schichtplan"></canvas></div></div>
+          <div><p class="lbl">3D-Modell: ziehen dreht, Mausrad zoomt, rechte Maustaste verschiebt</p><div id="v3"></div></div>
         </div>
         <div class="lay" id="g-layname"></div>
         <div class="pick" id="g-pick">Block antippen: zeigt Spalte, Reihe und Abstand zur Mitte.</div>
@@ -131,7 +125,7 @@ window.XMAS_VIEW = (() => {
       R = window.GEO.build(S);
       S.d = R.d; S.dicke = R.dicke; if (S.form === "kugel") S.cut = R.cut; if (S.form === "kuppel" || S.form === "turm") S.h = R.h;
       sync();
-      layer = keepLayer ? Math.min(layer, R.layers.length - 1) : 0;
+      layer = keepLayer ? Math.min(layer, R.layers.length - 1) : R.layers.length - 1;
       $("g-rng").max = R.layers.length - 1;
       facts(); mat(); setL(layer);
     };
@@ -149,7 +143,6 @@ window.XMAS_VIEW = (() => {
     $("g-rng").oninput = () => { stop(); setL(+$("g-rng").value); };
     $("g-up").onclick = () => { stop(); setL(layer + 1); };
     $("g-dn").onclick = () => { stop(); setL(layer - 1); };
-    $("g-turn").onclick = () => { turn = (turn + 1) % 4; iso(); };
     $("g-play").onclick = () => {
       if (play) return stop();
       let l = layer >= R.layers.length - 1 ? 0 : layer;
@@ -165,7 +158,7 @@ window.XMAS_VIEW = (() => {
       $("g-pick").textContent = `Spalte ${x + 1}, Reihe ${z + 1}: ${on ? S.mat : "frei lassen"}. Von der Mitte ${dir(ox, "Osten", "Westen")}, ${dir(oz, "Süden", "Norden")}.`;
       grid(x, z);
     };
-    window.HB.isoObserve($("iso"), iso);
+    window.HB.isoObserve($("g-grid").parentElement, () => R && grid());
     recalc(false);
   }
   function stop(){ if (play) { clearInterval(play); play = null; const b = document.getElementById("g-play"); if (b) b.textContent = "▶ Aufbau abspielen"; } }
@@ -209,8 +202,8 @@ window.XMAS_VIEW = (() => {
     const d = R.d, W = Math.max(c.parentElement.clientWidth, d * 5), cs = W / d, dpr = window.devicePixelRatio || 1;
     c.style.width = W + "px"; c.style.height = W + "px"; c.width = Math.round(W * dpr); c.height = Math.round(W * dpr);
     const g = c.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.imageSmoothingEnabled = false;
-    const dark = matchMedia("(prefers-color-scheme: dark)").matches && document.documentElement.dataset.theme !== "light";
-    g.fillStyle = dark ? "#1a1713" : "#f4f1ea"; g.fillRect(0, 0, W, W);
+    const dark = window.HB.dark();
+    g.fillStyle = dark ? "#1c1a19" : "#efedeb"; g.fillRect(0, 0, W, W);
     const t = window.HB.tex(S.mat).top, cur = R.layers[layer].grid, below = layer > 0 ? R.layers[layer - 1].grid : null;
     for (let z = 0; z < d; z++) for (let x = 0; x < d; x++) {
       if (cur[z][x]) { g.globalAlpha = 1; g.fillStyle = dark ? "#3a4a5a" : "#9fb8cc"; g.fillRect(x * cs, z * cs, cs, cs); g.drawImage(t, x * cs, z * cs, cs, cs); }
@@ -225,13 +218,9 @@ window.XMAS_VIEW = (() => {
     if (sx !== undefined) { g.strokeStyle = "#f2c230"; g.lineWidth = 3; g.strokeRect(sx * cs + 1, sz * cs + 1, cs - 2, cs - 2); }
   }
   function iso(){
-    const cv = document.getElementById("iso"); if (!cv || !R) return;
-    let n = 0; for (let y = 0; y <= layer; y++) n += R.layers[y].n;
-    const note = document.getElementById("g-isonote");
-    if (n > ISO_MAX) { cv.style.height = "0px"; note.textContent = `3D bei über ${ISO_MAX.toLocaleString("de-DE")} Blöcken ausgeblendet, damit die Seite flüssig bleibt. Die Schichten stimmen trotzdem.`; return; }
-    note.textContent = "";
-    const E = R.layers.map((l, i) => ({ name: "Schicht " + (i + 1), raster: l.grid.map(r => r.map(v => v ? "#" : ".").join("")) }));
-    window.HB.drawIso(cv, { E, leg: { "#": { block: S.mat } }, layer, turn, cull: true });
+    if (!R) return;
+    R.E = R.E || R.layers.map(l => ({ raster: l.grid.map(r => r.map(v => v ? "#" : ".").join("")) }));
+    window.V3.show("v3", { E: R.E, leg: { "#": { block: S.mat } }, layer, onLayer: l => { stop(); setL(l); } });
   }
   return { hub, kuppel };
 })();

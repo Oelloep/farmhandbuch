@@ -3,15 +3,7 @@
 window.WIKI = {
   start: {
     titel: "Unser Server-Wiki",
-    text: "Alles, was man auf unserem Server wissen muss: Farmen mit Bauplänen, Bau-Tipps, Hotkeys und unsere Projekte wie das Weihnachtsdorf.",
-    // Von Öllöp auszufüllen. Leere Werte werden als „fehlt noch“ angezeigt.
-    server: [
-      { k: "Version", v: "Java 26.3 (Vanilla-Server)" },
-      { k: "Mods", v: "Bei Öllöp laufen Sodium, Voxy, Litematica (nur Client, Server ist Vanilla). Was erlaubt ist, fehlt noch." },
-      { k: "Simulation Distance", v: "Planung mit 10 Chunks (Server-Wert nicht bestätigt)" },
-      { k: "Regeln", v: "" },
-      { k: "Wichtige Orte", v: "" }
-    ]
+    text: "Farmen, Baupläne mit 3D-Modell, Projekte und alles, was man auf unserem Server wissen muss."
   },
   // Standardbelegung Java 26.3, beschriftet wie auf einer deutschen Tastatur (QWERTZ).
   // tasten = Tasten auf dem Spickzettel (Namen wie in assets/wiki.js, ROWS). Quelle: Minecraft Wiki "Controls" und de.minecraft.wiki "Steuerung".

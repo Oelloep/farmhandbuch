@@ -73,25 +73,7 @@ window.HAUS = (() => {
         }
       }
     }
-    // Zwei Fertigungsstraßen (Ost nach West), Spielzeug auf dem Band
-    const toys = ["Red Wool", "Yellow Concrete", "Light Blue Wool", "Lime Concrete", "Pink Wool", "Purple Wool"];
-    for (const z of [6, 13]) for (let x = 3; x <= 26; x++) {
-      M.set(x, 1, z, x % 3 ? "Smooth Stone Slab" : "Iron Bars");
-      M.set(x, 2, z, x % 3 === 1 ? toys[(x + z) % toys.length] : "Black Carpet");
-    }
-    // Stationen über dem Band: Stanze (Piston), Lackierer (Dispenser), Prüfer (Observer)
-    [[6, "Piston"], [12, "Dispenser"], [18, "Observer"], [24, "Piston"]].forEach(([x, b]) => { for (const z of [6, 13]) { M.set(x, 4, z, b); M.set(x, 3, z - 1, "Iron Bars"); M.set(x, 4, z - 1, "Iron Bars"); M.set(x, 3, z + 1, "Iron Bars"); M.set(x, 4, z + 1, "Iron Bars"); } });
-    // Werkstatt-Ecke: Teddy-Näherei mit Looms und Wolle, Holzwerkstatt mit Stonecutter
-    [[2, 9], [3, 9], [4, 9]].forEach(([x, z]) => M.set(x, 1, z, "Loom")); M.set(2, 1, 10, "Brown Wool"); M.set(3, 1, 10, "White Wool"); M.set(2, 2, 10, "Brown Wool");
-    [[28, 9], [29, 9]].forEach(([x, z]) => M.set(x, 1, z, "Crafting Table")); M.set(30, 1, 9, "Stonecutter"); M.set(28, 1, 11, "Anvil"); box(M, 29, 1, 11, 30, 2, 11, "Spruce Log");
-    // Verpackung am Ostende: Geschenke, Kisten, Trichter-Rutsche
-    for (const z of [5, 12]) { M.set(27, 2, z + 1, "Hopper"); M.set(27, 1, z + 1, "Chest"); }
-    [[28, 3], [29, 3], [30, 3], [28, 16], [29, 16], [30, 17]].forEach(([x, z], i) => { M.set(x, 1, z, i % 2 ? "Red Wool" : "Green Wool"); if (i % 3 === 0) M.set(x, 2, z, "Yellow Wool"); });
-    // Galerie mit Büro an der Nordwand, Leiter hoch
-    box(M, 1, 6, 1, W - 1, 6, 3, "Spruce Planks"); for (let x = 1; x < W; x++) M.set(x, 7, 4, x % 2 ? "Spruce Fence" : "Iron Bars"); M.set(16, 7, 4, null);
-    for (let y = 1; y <= 6; y++) M.set(16, y, 5, "Ladder"); M.set(16, 7, 5, null);
-    M.set(10, 7, 2, "Lectern"); M.set(20, 7, 2, "Lectern"); M.set(12, 7, 1, "Chiseled Bookshelf"); M.set(13, 7, 1, "Chiseled Bookshelf"); M.set(22, 7, 2, "Chest");
-    for (let x = 4; x <= 28; x += 8) for (const z of [8, 15]) { M.set(x, 12, z, "Iron Bars"); M.set(x, 11, z, "Lantern"); }
+    // Einrichtung der Halle: eigene Pläne in assets/interieur.js (Reiter auf der Seite des Gebäudes)
     // Schornsteine mit Zuckerstangen-Ringen, Rauch per Hay Bale + Campfire
     for (const [cx, cz] of [[3, -2], [8, -2]]) { box(M, cx - 1, 0, cz - 1, cx + 1, 0, cz + 1, SB); for (let y = 1; y <= 24; y++) for (let dz = -1; dz <= 1; dz++) for (let dx = -1; dx <= 1; dx++) if (dx || dz) M.set(cx + dx, y, cz + dz, y > 18 ? ((y % 2) ? "Red Concrete" : "White Concrete") : BR); M.set(cx, 23, cz, "Hay Bale"); M.set(cx, 24, cz, "Campfire"); }
     // Verladerampe Ost: Plattform, Dach auf Pfosten, Schienen hinaus, Schlitten zum Beladen
@@ -444,23 +426,21 @@ window.HAUS = (() => {
   const SK = { text: "Idee: Sportskeeda, 7 best Minecraft Christmas build designs", url: "https://www.sportskeeda.com/minecraft/7-best-minecraft-christmas-build-designs" };
   const items = [
     { id: "toyshop", kat: "exterior", kind: "haus", name: "Spielzeugfabrik mit Toy Shop", m: spielzeugfabrik, gross: true,
-      kurz: "Große Spielzeugfabrik (33 × 21) mit Sheddach aus Glas, zwei Fertigungsstraßen, Teddy-Näherei, Verpackung, Büro-Galerie, Verladerampe mit Schlitten und rauchenden Zuckerstangen-Schornsteinen. Vorne dran der Toy Shop mit Fachwerk, Schaufenstern und geheimem Ü18-Keller.",
+      stand: "Außen schon zu etwa 80 % gebaut, mit Abweichungen: Die Halle ist 4 bis 5 Blöcke höher und der Shop ist ein rotes Geschenk mit grüner Schleife. Dieser Plan zeigt noch den ersten Entwurf.",
+      kurz: "Große Spielzeugfabrik (33 × 21) mit Sheddach aus Glas, Verladerampe mit Schlitten und rauchenden Zuckerstangen-Schornsteinen. Vorne dran der Toy Shop mit Fachwerk, Schaufenstern und geheimem Ü18-Keller.",
       gag: "Der Ü18-Keller unter dem Laden ist ein Witz: Schild „Nur für Erwachsene“, drinnen nur Spielzeug für große Kinder: Modelleisenbahn, Brettspiel, eine Wand voller Bedienungsanleitungen und zwei Barrels mit der Aufschrift „Steuererklärung“. Schildtexte zum Beispiel „Achtung: extrem langweiliges Erwachsenenspielzeug“ und „Eintritt erst ab 18 Jahren Steuerpflicht“.",
       schritte: [
         "Fläche ebnen, etwa 60 × 50 mit Schnee drumherum. Halle 33 × 21, Boden im Schachbrett aus Polished Andesite und Smooth Stone.",
         "Wände 12 hoch aus Bricks, unten 2 Reihen Stone Bricks als Sockel. Alle 4 Blöcke ein Pfeiler aus Stone Bricks, dazwischen hohe Fenster (7 Glass übereinander).",
         "Sheddach: 4 Zähne à 5 Blöcke. Jeder Zahn hat vorne (Norden) eine senkrechte Glaswand mit Dark-Oak-Log-Sprossen und fällt nach Süden mit Spruce Stairs ab. Die Giebeldreiecke an Ost und West mit Bricks schließen.",
-        "Zwei Fertigungsstraßen quer durch die Halle: Smooth Stone Slab mit Iron Bars als Rollen, obendrauf Black Carpet als Band und bunte Wolle als Spielzeug.",
-        "Über jedem Band vier Stationen auf Iron-Bars-Gestellen: Piston (Stanze), Dispenser (Lackierer), Observer (Prüfer), Piston. Reine Deko, keine Schaltung nötig.",
-        "Ecken: Teddy-Näherei mit Looms und Wolle (Westen), Holzwerkstatt mit Crafting Tables, Stonecutter und Anvil (Osten), Verpackung mit Hopper über Chest und Geschenkstapeln.",
-        "Galerie an der Nordwand auf Höhe 6: Büro mit Lecterns und Bücherregalen, Geländer aus Fence und Iron Bars, Leiter in der Mitte. Lanterns an Iron Bars von der Decke hängen lassen.",
+        "Innen: erst fertig bauen, wenn Dach und Fenster stehen. Dann oben auf den Reiter „Fabrikhalle innen“ wechseln.",
         "Zwei Schornsteine (3 × 3, 24 hoch) hinter der Halle, oben rot-weiß wie Zuckerstangen, Hay Bale + Campfire für hohen Rauch.",
         "Verladerampe im Osten: Plattform aus Stone Bricks, Vordach aus Spruce Slabs auf Spruce Logs, Rail-Gleis nach draußen, Barrels und Geschenke, daneben der Schlitten.",
         "Toy Shop vorn (15 × 11): Erdgeschoss Stone Bricks mit 8 Schaufenstern, Obergeschoss Fachwerk (Dark Oak Log + Calcite), breite Tür und Durchgang in die Halle, Ladenschild aus Red Concrete mit Gold.",
         "Hinter der Theke die Spruce Trapdoor, Leiter runter in den Ü18-Keller (9 × 9).",
         "Zum Schluss: zwei Nussknacker-Wachen am Eingang, Weg aus Cobblestone, Soul Lanterns, Tannen und Schnee drumherum."
       ],
-      tipp: "Erst die Halle als Rohbau, dann das Sheddach Zahn für Zahn von Norden. Die Stationen über dem Band sind reine Optik. Wer will, setzt echte Hopper-Ketten für eine Sortieranlage ein. Schilder machen den Keller-Gag: an die Falltür „Privat. Wirklich.“",
+      tipp: "Erst die Halle als Rohbau, dann das Sheddach Zahn für Zahn von Norden. Schilder machen den Keller-Gag: an die Falltür „Privat. Wirklich.“",
       quelle: { text: "Idee Sheddach: Wikipedia, Sheddach", url: "https://de.wikipedia.org/wiki/Sheddach" } },
     { id: "baeckerei", kat: "baeckerei", kind: "haus", name: "Bäckerei", m: baeckereiPlus, kurz: "Bäckerei mit Fachwerk-Obergeschoss, Erker, Kuchen im Schaufenster, Blumenkästen, Bank vor der Tür, vier Backöfen und rauchendem Schornstein.",
       schritte: ["Fundament 9 × 11, Wände 2 dick: außen Stone Bricks, innen Spruce Planks.", "Vorn Tür in der Mitte, Schaufenster mit Cakes auf Spruce Slabs.", "Hinten eine Reihe Furnaces als Backöfen, Hay Bales und Brown Wool als Mehlsäcke.", "Schornstein aus Bricks über den Öfen, oben Hay Bale und Campfire.", "Obergeschoss als Fachwerk (Dark Oak Log + Calcite), Erker mit Fenster an der Ostseite, Dach aus Spruce Stairs mit Schneeresten.", "Vorn Blumenkästen (Spruce Trapdoor), Bank, Barrel mit Kuchen und ein Schild mit goldener Brezel."],

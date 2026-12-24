@@ -169,8 +169,7 @@ window.DORF_VIEW = (() => {
     const chip = (k, t) => `<label class="chip"><input type="checkbox" data-opt="${k}" ${opt[k] ? "checked" : ""}> ${t}</label>`;
     const n = s => W.teile.filter(t => t.status === s).length;
     main.innerHTML = `<div id="d3page"><a class="back" href="#weihnachtsdorf">← Weihnachtsdorf</a>
-      <h2>Das Weihnachtsdorf in 3D</h2>
-      <p class="lead">Alle Bauprojekte an ihrem Platz nach eurer Skizze. Drehen, zoomen, Gebäude anklicken und direkt zur Bauanleitung springen. Fertig: <strong>${n("fertig")}</strong> · im Bau: <strong>${n("im Bau")}</strong> · geplant: <strong>${n("geplant")}</strong></p>
+      <div class="head"><div><h2>Das Weihnachtsdorf in 3D</h2><p>Alle Bauprojekte an ihrem Platz nach eurer Skizze. Drehen, zoomen, Gebäude anklicken und direkt zur Bauanleitung springen. Fertig: <strong>${n("fertig")}</strong> · im Bau: <strong>${n("im Bau")}</strong> · geplant: <strong>${n("geplant")}</strong></p></div></div>
       <div class="d3bar">${chip("fertig", "Fertige")}${chip("geplant", "Geplante")}${chip("geist", "Geplantes durchsichtig")}${chip("namen", "Namen")}
         <button class="btn sm" data-ans="oben">Von oben</button><button class="btn sm" data-ans="schraeg">Schräg</button> ${window.DORFPLAN.legende()}</div>
       <div class="d3box" id="d3box"><p class="d3load">3D-Dorf lädt …</p></div>
@@ -202,7 +201,7 @@ window.DORF_VIEW = (() => {
     });
     const gl = (() => { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { return false; } })();
     if (!gl) { box.innerHTML = `<p class="d3load">Dein Browser kann kein WebGL, deshalb gibt es hier nur den Lageplan.</p>${window.DORFPLAN.svg()}`; return; }
-    import(new URL("assets/dorf3d.js", location.href).href).then(mod => {
+    window.V3.lib().then(() => window.DORF3D || window.V3.script("dorf3d.js")).then(() => window.DORF3D).then(mod => {
       if (!box.isConnected) return;
       box.querySelector(".d3load")?.remove();
       V = mod.start(box, W, ui);

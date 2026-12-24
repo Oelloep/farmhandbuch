@@ -1,7 +1,6 @@
 /* Projektseite Weihnachtsmann-Kuppel (#xmas-santa). Modell aus assets/santa-model.js, 3D aus app.js (window.HB). */
 window.SANTA_VIEW = (() => {
-  let size = 41, P = null, sel = "alle", cur = null, layer = 0, turn = 0, play = null, pick = null;
-  const ISO_MAX = 30000;
+  let size = 41, P = null, sel = "alle", cur = null, layer = 0, play = null, pick = null;
   const de = n => n.toLocaleString("de-DE");
   const stacks = n => { const s = Math.floor(n / 64), r = n % 64; return s ? `${s} × 64${r ? " + " + r : ""}` : `${n}`; };
   const half = v => { const a = Math.abs(v); return Number.isInteger(a) ? String(a) : (Math.floor(a) ? Math.floor(a) + "½" : "½"); };
@@ -37,22 +36,11 @@ window.SANTA_VIEW = (() => {
     P = window.SANTA.build(size);
     main.innerHTML = `<a class="back" href="#weihnachtsdorf">← Weihnachtsdorf</a>
     <div class="head"><div><h2>Weihnachtsmann-Kuppel</h2><p>Die Werkstatt-Kuppel aus „Weihnachtsmann &amp; Co. KG“, nachempfunden: Glaskuppel mit Rahmenmuster, drinnen Spielzeugmaschine, Computer, Werkbank, Packstation, Tannen und Sternwaage.</p></div>
-      <div class="badges"><span class="badge no">ungeprüft</span><span class="badge">Java 26.3</span></div></div>
-    <div class="unk"><h3>Ehrlich gesagt</h3><ul>
-      <li>Nach Screenshots aus der Serie frei nachempfunden. Echte Maße gibt es nicht, Farben und Proportionen sind meine Übersetzung in Blöcke.</li>
-      <li>Nichts davon ist im Spiel gebaut. Kuppel und Teile sind automatisch auf Überschneidungen geprüft, Optik und Begehbarkeit nicht.</li>
-      <li>Stairs, Lever und Shelf haben eine Richtung, die der Plan nur beschreibt (Block antippen).</li>
-      <li>Monster wie Zombies spawnen bei Licht 0. Die Kuppel ist innen groß, deshalb den Boden zusätzlich beleuchten. Wie dunkel es unter dem Glas nachts wirklich wird, ist nicht getestet.</li>
-    </ul></div>
+      <div class="badges"><span class="badge no">ungeprüft</span></div></div>
+    ${window.DEKO_VIEW.tabs("xmas-santa", "xmas-santa")}
     <div class="seg" role="group" aria-label="Größe">${window.SANTA.SIZES.map(s => `<button data-size="${s}" aria-pressed="${s === size}">Ø ${s}</button>`).join("")}</div>
     <div class="facts" style="margin-top:14px" id="s-facts"></div>
-    <h2 class="sec">Ansichten</h2>
-    <div class="cols" style="margin-top:0">
-      <div class="panel"><h3>Von Süden (Eingang, mit Außenanlagen)</h3><canvas id="s-south" class="elev" role="img" aria-label="Ansicht von Süden"></canvas><p class="note">Band etwas über der halben Höhe, darüber Zacken mit Punkten, darunter Sechseck-Rahmen. Oben Schnee.</p></div>
-      <div class="panel"><h3>Lageplan mit Außenanlagen</h3><canvas id="s-site" class="elev" role="img" aria-label="Lageplan"></canvas><p class="note"></p></div>
-      <div class="panel"><h3>Grundriss innen</h3><canvas id="s-plan" class="elev" role="img" aria-label="Grundriss"></canvas><p class="note">Norden oben. Zahlen siehe Liste unten, Eingang im Süden.</p></div>
-    </div>
-    <h2 class="sec">Schichtplan</h2>
+    <h2 class="sec">3D-Modell und Schichtplan</h2>
     <p class="lbl" style="margin:0 0 6px">In der Kuppel</p>
     <div class="chips" role="group" aria-label="Bauteil innen">${parts().map(t => `<button class="chip" data-part="${t.id}" aria-current="${t.id === sel}">${esc(t.name)}</button>`).join("")}</div>
     <p class="lbl" style="margin:0 0 6px">Außenanlagen (eigene Bauten neben der Kuppel)</p>
@@ -60,8 +48,8 @@ window.SANTA_VIEW = (() => {
     <p class="note" id="s-partinfo"></p>
     <div class="panel">
       <div class="gviews">
-        <div><p class="lbl">Schicht von oben (Norden oben). Blass = Schicht darunter</p><div class="gridwrap"><canvas id="s-grid" class="lgrid" role="img" aria-label="Schichtplan"></canvas></div></div>
-        <div><p class="lbl">3D bis zu dieser Schicht <button class="btn sm" id="s-turn">Drehen ↻</button></p><canvas id="iso" role="img" aria-label="3D-Vorschau"></canvas><p class="note" id="s-isonote"></p></div>
+        <div><p class="lbl"><span>Schicht von oben, Norden oben</span><button class="btn sm" type="button" data-gross>Plan größer</button></p><div class="gridwrap"><canvas id="s-grid" class="lgrid" role="img" aria-label="Schichtplan"></canvas></div></div>
+        <div><p class="lbl">3D-Modell: ziehen dreht, Mausrad zoomt, rechte Maustaste verschiebt</p><div id="v3"></div></div>
       </div>
       <div class="lay" id="s-layname"></div>
       <div class="pick" id="s-pick">Block antippen: Name, Hinweis und Position.</div>
@@ -73,17 +61,29 @@ window.SANTA_VIEW = (() => {
       </div>
       <div class="legend" id="s-legend"></div>
     </div>
+    <div style="margin-top:18px"></div>
+    <div class="unk"><h3>Ehrlich gesagt</h3><ul>
+      <li>Nach Screenshots aus der Serie frei nachempfunden. Echte Maße gibt es nicht, Farben und Proportionen sind meine Übersetzung in Blöcke.</li>
+      <li>Nichts davon ist im Spiel gebaut. Kuppel und Teile sind automatisch auf Überschneidungen geprüft, Optik und Begehbarkeit nicht.</li>
+      <li>Stairs, Lever und Shelf haben eine Richtung, die der Plan nur beschreibt (Block antippen).</li>
+      <li>Monster wie Zombies spawnen bei Licht 0. Die Kuppel ist innen groß, deshalb den Boden zusätzlich beleuchten. Wie dunkel es unter dem Glas nachts wirklich wird, ist nicht getestet.</li>
+    </ul></div>
     <div class="cols">
       <div class="panel"><h3>Material <span id="s-matname" class="note"></span></h3><div id="s-mat"></div></div>
       <div class="panel"><h3>Bauabschnitte</h3><ol class="howto" id="s-steps"></ol></div>
+    </div>
+    <h2 class="sec">Ansichten</h2>
+    <div class="cols" style="margin-top:0">
+      <div class="panel"><h3>Von Süden (Eingang, mit Außenanlagen)</h3><canvas id="s-south" class="elev" role="img" aria-label="Ansicht von Süden"></canvas><p class="note">Band etwas über der halben Höhe, darüber Zacken mit Punkten, darunter Sechseck-Rahmen. Oben Schnee.</p></div>
+      <div class="panel"><h3>Lageplan mit Außenanlagen</h3><canvas id="s-site" class="elev" role="img" aria-label="Lageplan"></canvas><p class="note"></p></div>
+      <div class="panel"><h3>Grundriss innen</h3><canvas id="s-plan" class="elev" role="img" aria-label="Grundriss"></canvas><p class="note">Norden oben. Zahlen siehe Liste unten, Eingang im Süden.</p></div>
     </div>`;
     const $ = id => document.getElementById(id);
     document.querySelectorAll("[data-size]").forEach(b => b.onclick = () => { size = +b.dataset.size; stop(); view(); });
-    document.querySelectorAll("[data-part]").forEach(b => b.onclick = () => { sel = b.dataset.part; stop(); document.querySelectorAll("[data-part]").forEach(x => x.setAttribute("aria-current", x === b)); load(0); });
+    document.querySelectorAll("[data-part]").forEach(b => b.onclick = () => { sel = b.dataset.part; stop(); document.querySelectorAll("[data-part]").forEach(x => x.setAttribute("aria-current", x === b)); load(1e9); });
     $("s-rng").oninput = () => { stop(); setL(+$("s-rng").value); };
     $("s-up").onclick = () => { stop(); setL(layer + 1); };
     $("s-dn").onclick = () => { stop(); setL(layer - 1); };
-    $("s-turn").onclick = () => { turn = (turn + 1) % 4; iso(); };
     $("s-play").onclick = () => {
       if (play) return stop();
       let l = layer >= cur.L.length - 1 ? 0 : layer; setL(l); $("s-play").textContent = "■ Stopp";
@@ -102,8 +102,8 @@ window.SANTA_VIEW = (() => {
       grid();
     };
     facts(); views(); steps();
-    window.HB.isoObserve($("iso"), iso);
-    load(0);
+    window.HB.isoObserve($("s-grid").parentElement, () => cur && grid());
+    load(1e9);
   }
 
   function load(l){
@@ -135,8 +135,8 @@ window.SANTA_VIEW = (() => {
     const { W, D, L } = cur, cs0 = Math.min(Math.max(c.parentElement.clientWidth / Math.max(W, D * 0.6), 5), 28), Wp = W * cs0, Hp = D * cs0, dpr = window.devicePixelRatio || 1;
     c.style.width = Wp + "px"; c.style.height = Hp + "px"; c.width = Math.round(Wp * dpr); c.height = Math.round(Hp * dpr);
     const g = c.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.imageSmoothingEnabled = false;
-    const dark = matchMedia("(prefers-color-scheme: dark)").matches && document.documentElement.dataset.theme !== "light";
-    g.fillStyle = dark ? "#1a1713" : "#f4f1ea"; g.fillRect(0, 0, Wp, Hp);
+    const dark = window.HB.dark();
+    g.fillStyle = dark ? "#1c1a19" : "#efedeb"; g.fillRect(0, 0, Wp, Hp);
     const T = b => window.HB.tex(b).top;
     for (let z = 0; z < D; z++) for (let x = 0; x < W; x++) {
       const b = L[layer][z][x], u = layer > 0 ? L[layer - 1][z][x] : null;
@@ -151,17 +151,7 @@ window.SANTA_VIEW = (() => {
     if (sel === "alle" || sel === "site") { const mx = (P.c - cur.B.x0 + 0.5) * cs0, mz = (P.c - cur.B.z0 + 0.5) * cs0; g.strokeStyle = "#d12a2a"; g.lineWidth = 2; g.beginPath(); g.moveTo(mx, 0); g.lineTo(mx, Hp); g.moveTo(0, mz); g.lineTo(Wp, mz); g.stroke(); }
     if (pick) { g.strokeStyle = "#f2c230"; g.lineWidth = 3; g.strokeRect(pick[0] * cs0 + 1, pick[1] * cs0 + 1, cs0 - 2, cs0 - 2); }
   }
-  function iso(){
-    const cv = document.getElementById("iso"); if (!cv || !cur) return;
-    let n = 0; for (let y = 0; y <= layer; y++) n += cur.L[y].flat().filter(Boolean).length;
-    const note = document.getElementById("s-isonote");
-    if (n > ISO_MAX) { cv.style.height = "0px"; note.textContent = "3D ab hier ausgeblendet, zu viele Blöcke."; return; }
-    note.textContent = "";
-    const names = [...new Set(cur.L.flat(2).filter(Boolean))], ch = {}, leg = {};
-    names.forEach((b, i) => { const k = String.fromCharCode(48 + i); ch[b] = k; leg[k] = { block: b }; });
-    const E = cur.L.map(l => ({ raster: l.map(r => r.map(b => b ? ch[b] : ".").join("")) }));
-    window.HB.drawIso(cv, { E, leg, layer, turn, cull: true });
-  }
+  function iso(){ if (cur) window.V3.show("v3", { ...(cur.R3 = cur.R3 || window.HB.raster(cur.L)), layer, onLayer: l => { stop(); setL(l); } }); }
   // Ansichten: von Süden (vorderster Block je Spalte) und Grundriss Schicht 2 mit Nummern
   function views(){
     const { L, B, W, D } = P.SITE.layers(), H = L.length, dpr = window.devicePixelRatio || 1;
@@ -184,7 +174,7 @@ window.SANTA_VIEW = (() => {
     const topView = (id, M, Bx, labels, ring) => {
       const w = Bx.x1 - Bx.x0 + 1, h = Bx.z1 - Bx.z0 + 1;
       draw(id, w, h, (g, cs) => {
-        g.fillStyle = "#f4f1ea"; g.fillRect(0, 0, w * cs, h * cs);
+        g.fillStyle = window.HB.dark() ? "#1c1a19" : "#efedeb"; g.fillRect(0, 0, w * cs, h * cs);
         const top = {}; M.each((x, y, z, b) => { const k = x + "," + z; if (!top[k] || top[k][0] < y) top[k] = [y, b]; });
         for (const k in top) { const [x, z] = k.split(",").map(Number); g.globalAlpha = top[k][0] === 0 && !ring ? 0.4 : 1; g.drawImage(window.HB.tex(top[k][1]).top, (x - Bx.x0) * cs, (z - Bx.z0) * cs, cs, cs); }
         g.globalAlpha = 1;

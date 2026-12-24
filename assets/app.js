@@ -7,7 +7,7 @@ const ARROW = {N:"↑", S:"↓", O:"→", W:"←"}, ROT = {N:0, O:90, S:180, W:2
 const DIRNAME = {N:"Nord", S:"Süd", O:"Ost", W:"West"};
 const KAT = ["Farben & Deko", "Ressourcen", "Mobs", "Villager", "Essen"];
 
-let F = null, E = [], layer = 0, step = 0, turn = 0, full = false, filter = "", onlyNeed = false;
+let F = null, FL = null, E = [], layer = 0, step = 0, full = false, filter = "", onlyNeed = false;
 
 function tex(name){ return T.blocks[name] || T.blocks["Stone Bricks"]; }
 function icon(name){ const t = tex(name); return T.url(t.icon || t.top); }
@@ -24,10 +24,10 @@ function farmCard(f){
     ${f.ebenen ? `<canvas class="th" data-th="farm:${esc(f.id)}" aria-hidden="true"></canvas>` : `<span class="th none" aria-hidden="true">${blocks.length ? "" : "ⓘ"}</span>`}
     ${blocks.length ? `<span class="ic">${blocks.map(b => `<i style="background-image:url(${icon(b)})" title="${esc(b)}"></i>`).join("")}</span>` : ""}
     <h3>${esc(f.name)}</h3><p>${esc(f.kurz)}</p>
-    <span class="row">${f.schwierigkeit ? (n => `<span class="badge lv lv${n}">${["", "Einsteiger", "Fortgeschritten", "Profi"][n]}</span>`)(/^einfach/i.test(f.schwierigkeit) ? 1 : /^mittel/i.test(f.schwierigkeit) ? 2 : 3) : ""}<span class="badge">${art}</span>${f.geprueft ? '<span class="badge">geprüft</span>' : '<span class="badge no">ungeprüft</span>'}${f.brauchen ? '<span class="badge">brauchen wir</span>' : ""}${f.video ? '<span class="badge yt">▶ Video</span>' : ""}</span></a>`;
+    <span class="row">${f.schwierigkeit ? (n => `<span class="badge lv lv${n}">${["", "Einsteiger", "Fortgeschritten", "Profi"][n]}</span>`)(/^einfach/i.test(f.schwierigkeit) ? 1 : /^mittel/i.test(f.schwierigkeit) ? 2 : 3) : ""}${f.ebenen ? "" : `<span class="badge">${art}</span>`}${f.geprueft ? '<span class="badge">geprüft</span>' : ""}${f.brauchen ? '<span class="badge">brauchen wir</span>' : ""}${f.video ? '<span class="badge yt">▶ Video</span>' : ""}</span></a>`;
 }
 function viewFarmen(){
-  main.innerHTML = `<div class="tools"><input type="search" id="q" placeholder="Farm suchen, z. B. Wolle oder Slime" value="${esc(filter)}" aria-label="Farm suchen"><label><input type="checkbox" id="need" ${onlyNeed ? "checked" : ""}> Nur was wir brauchen</label><a class="btn" href="#top10">Top 10 Farmen</a></div><div id="list"></div>`;
+  main.innerHTML = `<div class="head"><div><h2>Farmen</h2><p>Jede Farm mit Schritt-für-Schritt-Anleitung, drehbarem 3D-Modell und Materialliste.</p></div></div><div class="tools"><input type="search" id="q" placeholder="Farm suchen, z. B. Wolle oder Slime" value="${esc(filter)}" aria-label="Farm suchen"><label><input type="checkbox" id="need" ${onlyNeed ? "checked" : ""}> Nur was wir brauchen</label></div><div id="list"></div>`;
   const list = document.getElementById("list");
   const draw = () => {
     const q = filter.trim().toLowerCase();
@@ -89,14 +89,12 @@ function viewBau(f){
     <div><span>Schwierigkeit</span><strong>${esc(f.schwierigkeit || "–")}</strong></div>
     <div><span>Ebenen</span><strong>${f.ebenen.length}</strong></div>
   </div>
-  ${vidBox(f)}
-  ${unkBox(f)}
   <div class="viewer">
     <div class="panel">
       ${f.ausbau ? `<div class="seg" role="group" aria-label="Umfang"><button id="m1" aria-pressed="${!full}">Ein Modul</button><button id="m2" aria-pressed="${full}">${esc(f.ausbau.label)}</button></div>${full ? `<p class="note">${esc(f.ausbau.text)}</p>` : ""}` : ""}
       <div class="views${full ? " one" : ""}">
         <div><p class="lbl">Draufsicht dieser Ebene (Norden oben, blass = Ebene darunter)</p><div class="gridwrap"><div class="grid${full ? " wide" : ""}" id="grid"></div></div></div>
-        <div><p class="lbl">3D bis zu dieser Ebene <button class="btn" id="turn" style="min-height:36px;padding:0 10px;margin-left:6px">Drehen ↻</button></p><canvas id="iso" role="img" aria-label="3D-Ansicht der Farm"></canvas></div>
+        <div><p class="lbl">3D-Modell: ziehen dreht, Mausrad zoomt, rechte Maustaste verschiebt</p><div id="v3"></div></div>
       </div>
       <div class="lay" id="layname"></div>
       <div class="pick" id="pick">Block antippen für Details.</div>
@@ -113,6 +111,7 @@ function viewBau(f){
       <div class="ctrl"><button class="btn" id="prev">Zurück</button><button class="btn pri" id="next">Weiter</button></div>
     </div>
   </div>
+  <div style="margin-top:18px">${vidBox(f)}${unkBox(f)}</div>
   <div class="cols" id="mat"></div>`;
   const $ = id => document.getElementById(id);
   $("rng").oninput = () => setLayer(+$("rng").value);
@@ -120,11 +119,9 @@ function viewBau(f){
   $("dn").onclick = () => setLayer(Math.max(layer - 1, 0));
   $("prev").onclick = () => setStep(step - 1);
   $("next").onclick = () => setStep(step + 1);
-  $("turn").onclick = () => { turn = (turn + 1) % 4; isoFarm(); };
   if (f.ausbau) { $("m1").onclick = () => { full = false; viewBau(f); }; $("m2").onclick = () => { full = true; viewBau(f); }; }
   document.querySelectorAll("#steps li").forEach((li, i) => li.onclick = () => setStep(i));
   drawMat();
-  isoRedraw = isoFarm; isoObs.disconnect(); isoObs.observe($("iso"));
   setStep(Math.min(step, f.schritte.length - 1));
 }
 function drawMat(){
@@ -226,15 +223,11 @@ function drawIso(cv, M){
   });
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
 }
-const isoFarm = () => drawIso(document.getElementById("iso"), F && { E, leg: F.legende, layer, turn });
+const isoFarm = () => F && window.V3.show("v3", { E, leg: F.legende, layer, onLayer: setLayer });
 let isoRedraw = null;
 const isoObs = new ResizeObserver(() => isoRedraw && isoRedraw());
 
-/* ---------- Tipps, Top 10, später ---------- */
-function viewTipps(){
-  main.innerHTML = `<div class="head"><div><h2>Tipps</h2><p>Bauen, Einrichten und kleine Kniffe. Gestaltungstipps sind Geschmack, Mechanik-Tipps haben eine Quelle.</p></div></div>
-  ${TIPPS.map(k => `<h2 class="sec">${esc(k.kategorie)}</h2><div class="tips">${k.eintraege.map(t => `<div class="tip"><h3>${esc(t.titel)}</h3><p>${esc(t.text)}</p>${t.quelle ? `<a href="${esc(t.quelle.url)}" target="_blank" rel="noopener">${esc(t.quelle.text)}</a>` : ""}</div>`).join("")}</div>`).join("")}`;
-}
+/* ---------- Top 10 ---------- */
 function viewTop(){
   const L = D.top10 || [];
   main.innerHTML = `<div class="head"><div><h2>Top 10 Farmen</h2><p>Die Farmen, die auf fast jeder Survival-Base stehen. ${esc(D.top10Hinweis || "")}</p></div></div>
@@ -244,57 +237,69 @@ function viewTop(){
   <p class="note">Quellen: ${(D.top10Quellen || []).map(q => `<a href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.text)}</a>`).join(" · ")}</p></div>`;
   for (const c of main.querySelectorAll(".stack td")) c.dataset.l = c.closest("table").rows[0].cells[c.cellIndex]?.textContent || "";
 }
-function viewSoon(name, text){
-  main.innerHTML = `<div class="soon"><h2>${esc(name)}</h2><p>${esc(text)}</p><a class="back" href="#farmen">← Zu den Farmen</a></div>`;
+/* ---------- Leiste, Theme, Routen ---------- */
+const $ = id => document.getElementById(id), root = document.documentElement, NAV = window.NAV;
+const dark = () => root.dataset.theme !== "light";
+// Ebenen [y][z][x] mit Blocknamen in das Raster-Format der 3D-Ansicht bringen
+function raster(L){
+  const ch = {}, leg = {}; let i = 0;
+  const E = L.map(l => ({ raster: l.map(r => r.map(b => { if (!b) return "."; if (!ch[b]) { ch[b] = String.fromCharCode(48 + i++); leg[ch[b]] = { block: b }; } return ch[b]; }).join("")) }));
+  return { E, leg };
 }
-
-/* ---------- Navigation ---------- */
+function menu(on){ $("side").classList.toggle("auf", on); $("scrim").hidden = !on; $("menu").setAttribute("aria-expanded", on); }
+function shell(){
+  $("logo").style.backgroundImage = `url(${T.url(tex("Grass Block").side)})`;
+  $("side").innerHTML = NAV.map(g => `<div class="navg"><p><i style="background-image:url(${icon(g.b)})" aria-hidden="true"></i>${esc(g.t)}</p><ul>${g.e.map(e => `<li><a href="#${esc(e.h)}">${esc(e.t)}</a></li>`).join("")}</ul></div>`).join("");
+  $("side").onclick = e => { if (e.target.closest("a")) menu(false); };
+  $("menu").onclick = () => menu(!$("side").classList.contains("auf")); $("scrim").onclick = () => menu(false);
+  $("skip").onclick = e => { e.preventDefault(); main.focus(); };
+  $("theme").onclick = () => { root.dataset.theme = dark() ? "light" : "dark"; try { localStorage.setItem("wiki-theme", root.dataset.theme); } catch (e) {} route(); };
+}
+// Seite -> [Eintrag in der Leiste, Titel, Darstellung]
+const dorfTitel = t => t + " · Weihnachtsdorf";
+const SEITEN = {
+  start: ["start", "", () => window.WIKI_VIEW.start()],
+  server: ["server", "Server", () => window.WIKI_VIEW.server()],
+  projekte: ["projekte", "Projekte", () => window.WIKI_VIEW.projekte()],
+  farmen: ["farmen", "Farmen", viewFarmen], top10: ["top10", "Top 10 Farmen", viewTop],
+  bauen: ["bauen", "Bau-Tipps", () => window.WIKI_VIEW.bauen()],
+  wissen: ["wissen", "Wissen", () => window.WIKI_VIEW.wissen()],
+  paletten: ["paletten", "Block-Paletten", () => window.PAL_VIEW.view()],
+  "xmas-kuppel": ["xmas-kuppel", "Kuppel-Generator", () => window.XMAS_VIEW.kuppel()],
+  weihnachtsdorf: ["weihnachtsdorf", "Weihnachtsdorf", () => window.XMAS_VIEW.hub()],
+  "xmas-dorf": ["xmas-dorf", dorfTitel("3D-Dorf"), () => window.DORF_VIEW.view()],
+  "xmas-deko": ["xmas-deko", dorfTitel("Bauanleitungen"), () => window.DEKO_VIEW.list()],
+  "xmas-santa": ["xmas-santa", dorfTitel("Weihnachtsmann-Kuppel"), () => window.SANTA_VIEW.view()]
+};
+const ALT = { tipps: "wissen", base: "projekte" };   // alte Links
 let lastH = "";
 function route(){
-  const h = location.hash.slice(1) || "start";
-  const sec = h.startsWith("farm-") || h === "top10" ? "farmen" : h === "tipps" ? "wissen" : h === "paletten" ? "bauen" : h.startsWith("xmas-") || h.startsWith("bau-") || h.startsWith("deko-") ? "weihnachtsdorf" : h;
-  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === sec ? "page" : "false"));
-  isoObs.disconnect(); isoRedraw = null;
-  if (h.startsWith("bau-")) {
-    const f = (window.XMAS_DATA?.bauten || []).find(x => x.id === h.slice(4));
-    if (!f) { location.hash = "weihnachtsdorf"; return; }
-    if (f !== F) { F = f; step = 0; layer = 0; turn = 0; full = false; }
-    document.title = f.name + " · Weihnachtsdorf";
-    viewBau(f);
-  } else if (h.startsWith("farm-")) {
-    const f = D.farms.find(x => x.id === h.slice(5));
-    if (!f) return viewFarmen();
-    if (f !== F) { F = f; step = 0; layer = 0; turn = 0; full = false; }
-    document.title = f.name + " · Server-Wiki";
-    if (f.typ === "info") viewInfo(f); else viewBau(f);
-  } else {
-    F = null; document.title = "Server-Wiki";
-    if (h === "start") window.WIKI_VIEW.start();
-    else if (h === "bauen") window.WIKI_VIEW.bauen();
-    else if (h === "wissen" || h === "tipps") window.WIKI_VIEW.wissen();
-    else if (h === "top10") viewTop();
-    else if (h === "paletten") { document.title = "Block-Paletten · Server-Wiki"; window.PAL_VIEW.view(); }
-    else if (h === "weihnachtsdorf") window.XMAS_VIEW.hub();
-    else if (h === "xmas-santa") { document.title = "Weihnachtsmann-Kuppel · Server-Wiki"; window.SANTA_VIEW.view(); }
-    else if (h === "xmas-dorf") window.DORF_VIEW.view();
-    else if (h === "xmas-deko") { document.title = "Gebäude und Deko · Server-Wiki"; window.DEKO_VIEW.list(); }
-    else if (h.startsWith("deko-")) window.DEKO_VIEW.view(h.slice(5));
-    else if (h === "xmas-kuppel") { document.title = "Kuppel-Generator · Server-Wiki"; window.XMAS_VIEW.kuppel(); }
-    else if (h === "base") viewSoon("Base", "Treehouse, Glaskuppel, Höhle und Lager folgen später.");
-    else viewFarmen();
-  }
+  let [h, ab] = (decodeURIComponent(location.hash.slice(1)) || "start").split("/"); h = ALT[h] || h;
+  isoObs.disconnect(); isoRedraw = null; F = null;
+  let nav = h, titel = "", zeig;
+  const plan = (f, n) => { nav = n; titel = f.name; zeig = () => { if (f !== FL) { FL = f; step = 0; layer = 0; full = false; } F = f; f.typ === "info" ? viewInfo(f) : viewBau(f); }; };
+  if (h.startsWith("bau-")) { const f = (window.XMAS_DATA?.bauten || []).find(x => x.id === h.slice(4)); if (f) plan(f, "xmas-deko"); }
+  else if (h.startsWith("farm-")) { const f = D.farms.find(x => x.id === h.slice(5)); if (f) plan(f, "farmen"); }
+  else if (h.startsWith("deko-")) { const it = window.DEKO_VIEW.ITEMS.find(i => i.id === h.slice(5)); if (it) { nav = (it.zu || []).includes("xmas-santa") ? "xmas-santa" : "xmas-deko"; titel = it.name; zeig = () => window.DEKO_VIEW.view(it.id); } }
+  else if (SEITEN[h]) [nav, titel, zeig] = SEITEN[h];
+  if (!zeig) { nav = ""; titel = "Nicht gefunden"; zeig = () => { main.innerHTML = `<div class="head"><div><h2>Seite nicht gefunden</h2><p>Der Link ist falsch oder die Seite wurde umbenannt. Nutze die Suche oder geh zurück zur <a href="#start">Startseite</a>.</p></div></div>`; }; }
+  document.title = titel ? titel + " · Server-Wiki" : "Server-Wiki";
+  $("side").querySelectorAll("a").forEach(a => { const x = a.getAttribute("href").slice(1); x === (ab ? nav + "/" + ab : nav) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
+  zeig();
   if (window.THUMB) window.THUMB.scan(main);
-  if (h !== lastH) window.scrollTo(0, 0);
+  const z = ab && document.getElementById("s-" + ab);
+  if (z) z.scrollIntoView(); else if (h !== lastH) window.scrollTo(0, 0);
   lastH = h;
 }
-document.querySelectorAll("nav button").forEach(b => b.onclick = () => { location.hash = b.dataset.go; });
+main.addEventListener("click", e => { const b = e.target.closest("[data-gross]"); if (b) b.textContent = b.closest(".gviews").classList.toggle("gross") ? "Plan kleiner" : "Plan größer"; });
 document.addEventListener("keydown", e => {
-  if (!F || F.typ === "info" || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  if (e.key === "Escape") menu(false);
+  if (!F || F.typ === "info" || root.classList.contains("v3voll") || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
   if (e.key === "ArrowRight") setStep(step + 1);
   if (e.key === "ArrowLeft") setStep(step - 1);
 });
-window.HB = { esc, tex, icon, main, drawIso, isoObserve: (cv, fn) => { isoRedraw = fn; isoObs.disconnect(); isoObs.observe(cv); } };
+window.HB = { esc, tex, icon, main, dark, raster, drawIso, isoObserve: (el, fn) => { isoRedraw = fn; isoObs.disconnect(); isoObs.observe(el); } };
 window.addEventListener("hashchange", route);
-route();
+shell(); route();
 if (window.SUCHE) window.SUCHE.init();
 }
