@@ -95,7 +95,9 @@
       M.box(15, 1, 20, 17, 3, 20, null);                                                // Durchgang zum Shop
       M.box(32, 2, 7, 32, 3, 13, null);                                                // Tor zur Rampe
     });
-    M.als("baender", () => { for (const z of [6, 13]) { band(M, 10, z, 13, 3); endstation(M, 22, z); portal(M, 15, z); portal(M, 19, z); } });
+    M.als("baender", () => { for (const z of [6, 13]) {
+      for (let x = 10; x <= 25; x++) for (const d of [-2, 2]) M.set(x, 0, z + d, x % 2 ? ROT : WEISS);   // rot-weiße Bodenmarkierung
+      band(M, 10, z, 13, 3); endstation(M, 22, z); portal(M, 15, z); portal(M, 19, z); } });
     M.als("maschine", () => {
       const vor = [[9, 2, 6], [9, 2, 13]].map(p => [p, M.get(...p)]);
       maschine(M, 3, 4);
@@ -179,6 +181,8 @@
       for (let z = 23; z <= 27; z++) M.set(13, 1, z, z === 25 ? "Barrel" : DP);
       M.set(12, 1, 23, DP); M.set(13, 2, 23, "Lantern"); M.set(13, 2, 26, "Candle"); geschenk(M, 13, 2, 27, 0);
       for (let z = 23; z <= 27; z++) { M.set(10, 1, z, "Barrel"); M.set(10, 2, z, REGAL); M.set(10, 3, z, REGAL); M.set(10, 4, z, z % 2 ? "Red Wool" : "White Wool"); }
+      // Rot-weiß gestreifter Baldachin direkt unter der Decke, markiert die Kasse
+      for (let z = 23; z <= 27; z++) for (const x of [12, 13]) M.set(x, 5, z, z % 2 ? "Red Wool" : "White Wool");
       // Einpack-Station an der Hallenwand (Falltür bei 12/22 bleibt frei)
       M.set(10, 1, 21, "Loom"); M.set(11, 1, 21, DP); M.set(12, 1, 21, DP); M.set(13, 1, 21, DP); M.set(11, 2, 21, "White Carpet"); M.set(13, 2, 21, "Green Wool");
       [11, 12, 13].forEach(x => M.set(x, 4, 21, REGAL));
@@ -293,7 +297,7 @@
       kurz: "Einrichtung für die Halle 33 × 21: große Geschenkemaschine im Westen, zwei bewegte Bänder, Loren im Mittelgang, Werkstätten an den Wänden, Brückenkran mit Riesengeschenk. Braucht 12 Blöcke freie Höhe.",
       teile: [
         ["maschine", "1. Maschine + Steg", "Rot mit Kupferkanten, Wände 1 dick, innen hohl. Hinter der Maschine bleiben 2 Blöcke Gang, die Westfenster bleiben frei."],
-        ["baender", "2. Bänder", "Zwei gleiche Bänder bei z = 6 und z = 13, also auf deinen jetzigen Linien. Bau erst eins und teste es."],
+        ["baender", "2. Bänder", "Zwei gleiche Bänder bei z = 6 und z = 13, also auf deinen jetzigen Linien. Bau erst eins und teste es. Daneben rot-weiße Streifen im Boden als Fabrik-Markierung."],
         ["loren", "3. Loren", "Gleis im Mittelgang, startet im Tunnel der Maschine und trifft die Rampe auf z = 10. Der Block of Redstone liegt im Boden unter der Powered Rail."],
         ["werkstaetten", "4. Werkstätten", "Alles höchstens 3 Blöcke hoch, weil die Fenster erst bei Höhe 4 anfangen."],
         ["versand", "5. Versand", "Sortier-Chests, Pack-Tische und Geschenke neben dem Tor."],
@@ -304,13 +308,13 @@
         "Maschine: Grundriss 7 × 12, Sockel Polished Blackstone Bricks, Wände Red Concrete mit einem weißen Ring, Ecken Waxed Cut Copper. Vorne das Zahnrad 1 Block vor die Wand.",
         "Kontrollsteg auf Höhe 5 mit Treppe an der Nordseite. Von dort sieht man auf beide Bänder.",
         "Ein Band nach dem Plan „Bewegtes Fließband“ bauen und testen, dann das zweite.",
-        "Gleis im Mittelgang legen. Vor dem Tor geht es eine Stufe hoch auf die Rampe.",
+        "Gleis im Mittelgang legen. Vor dem Tor geht es eine Stufe hoch auf die Rampe. Minecart with Chest sieht aus wie eine beladene Geschenke-Lore.",
         "Werkstätten an die Wände: Holz, Farbe, Papier im Norden, Näherei und Wunschzettel-Post im Süden.",
         "Kran und Lampen zum Schluss, mit Gerüst."
       ],
       tipp: "Villager nehmen sich die Arbeitsblöcke: Loom = Schäfer, Stonecutter = Steinmetz, Fletching Table = Pfeilmacher, Smithing Table = Werkzeugschmied, Lectern = Bibliothekar. So stehen sie tagsüber von selbst an ihren Stationen. Dazu ein Copper Golem: Er trägt Items aus der Copper Chest in die normalen Chests.",
-      fakten: [["Copper Golem", "Block of Copper hinstellen, Carved Pumpkin zuletzt drauf. Trägt bis zu 16 Items aus Copper Chests in Chests, die leer sind oder schon das gleiche Item haben. Mit Honeycomb wachsen, sonst wird er irgendwann zur Statue."], ["Farben", "Nur Rot, Weiß, Grün, Kupfer, dunkles Holz und Schwarz. Gelb nur als kleine Akzente."]],
-      quelle: W("Copper Golem", "Copper_Golem") },
+      fakten: [["Copper Golem", "Block of Copper hinstellen, Carved Pumpkin zuletzt drauf. Trägt bis zu 16 Items aus Copper Chests in Chests, die leer sind oder schon das gleiche Item haben. Mit Honeycomb behandeln, sonst wird er irgendwann zur Statue."], ["Farben", "Nur Rot, Weiß, Grün, Kupfer, dunkles Holz und Schwarz. Gelb nur als kleine Akzente."]],
+      insp: "Bodenmarkierung und Steg: „Factory (furnished)“ von Ordinarv (createmod.com). Rot-weiße Streifen und Kisten-Loren: „Santa's Workshop“ (mcbuild.org)", quelle: W("Copper Golem", "Copper_Golem") },
     { id: "geschenkmaschine", name: "Geschenkemaschine", m: nurMaschine, kat: "interior",
       kurz: "Rot-weiße Maschine mit Kupferkanten, Zahnrad, Trichter, Schaugläsern und zwei Band-Ausgängen. 7 × 12, etwa 12 hoch, innen hohl für die Schaltung.",
       schritte: ["Sockel und Wände 1 dick hochziehen, Ausgänge und Tunnel frei lassen.", "Hinter die Schaugläser ein Brett aus Dark Oak Planks mit Wolle als Spielzeug.", "Deckel aus Waxed Cut Copper, darauf der Trichter und die zwei Zuckerstangen-Schlote.", "Zahnrad vorne ansetzen, in der Mitte 4 Waxed Copper Bulbs.", "Wartungstür hinten, damit du an die Schaltung kommst."],
@@ -328,7 +332,7 @@
         "Start mit einem kurzen Knopfdruck (Stone Button). Stopp: ein Redstone Dust im Kreis abbauen.",
         "Seiten unten mit aufgeklappten Dark Oak Trapdoors (im Plan als ganzer Block gezeichnet) verkleiden. Die Endstation versteckt P2 und P3, die Maschine versteckt P1."
       ],
-      tipp: "Erst in einer Creative-Testwelt bauen. Ohne Redstone geht es auch als Deko: gleiche Blöcke, Pistons weglassen. Pistons klacken bei jedem Schritt, deshalb der langsame Takt.", quelle: W("Piston", "Piston") },
+      tipp: "Erst in einer Creative-Testwelt bauen. Ohne Redstone geht es auch als Deko: gleiche Blöcke, Pistons weglassen. Pistons klacken bei jedem Schritt, deshalb der langsame Takt.", insp: "Kolben-Ring aus dem Minecraft Wiki („Ring memory“), hier hochkant gestellt", quelle: W("Piston circuits, Ring memory", "Redstone_circuits/Piston#Ring_memory") },
     { id: "shop-innen", name: "Geschenk-Shop innen", m: shop, gross: true, kat: "interior",
       kurz: "Einrichtung für den Shop im roten Geschenk, innen 13 × 9. Unten Theke, Einpack-Station und Spielzeugwand (5 hoch), oben Santas Foto-Ecke, Riesen-Teddy und fahrende Modelleisenbahn (4 hoch).",
       teile: [
